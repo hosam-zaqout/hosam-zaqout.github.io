@@ -17,6 +17,7 @@
 - **🔒 مخفي (بالرابط فقط)** = حقل `unlisted: true` (checkbox في كل نماذج العناصر بلوحة التحكم، `addVisibilityBox`): له صفحة (`noindex, nofollow`) ورابط شراء، لكن خارج كل القوائم (الرئيسية عبر `isListed()`، صفحات الأقسام، التصنيفات، sitemap، llms.txt، IndexNow، العدادات). يختلف عن "مسودة" (`hidden`) التي لا تولّد صفحة أصلاً.
 - **بناء تلقائي بعد الحفظ**: دوال `autoBuild_*` (functions/index.js، `dispatchBuild`) تراقب courses/projects/products/books/section_items/custom_sections/testimonials و`site_config/main|team`، وتشغّل `build-pages.yml` عبر GitHub API (تجميع 20 ثانية، الحالة والخطأ في `build_dispatch/state`). التوكن Fine-grained (Actions R/W على مستودع الموقع فقط) في Secret Manager: `GH_DISPATCH_TOKEN`، ينتهي بعد سنة (~2027-11) — عند انتهائه يرجع البناء ساعياً فقط.
 - **فوري بدون انتظار البناء**: السعر على بطاقات القوائم أيضاً يُقرأ حياً (`LIVE_PRICES_JS` في سكربت البناء)، و السعر في صفحات العناصر يُقرأ حياً من Firestore (`src/assets/checkout.js`، عناصر `data-p="price|oldPrice|livePrice"`)؛ والعنصر الجديد (دورة/مشروع/منتج/كتاب) يُعرض فوراً من `404.html` قبل توليد صفحته. تعديل النصوص فقط ينتظر البناء الساعي.
+- صور المقالات: صور حقيقية من Wikimedia في `img/articles/photos/{slug}.webp` مع حقلي `imageCredit` و`imageCreditUrl` (تظهر تحت الصورة كـ figcaption)؛ تغيير الصورة من لوحة التحكم يحذف الإسناد تلقائياً. نُشرت كل المقالات (2026-11-30) والمؤلف «م. حسام زقوت».
 - `assets/md.js`: محوّل Markdown مشترك. الفريق (TEAM في السكربت): حسام زقوت، إسراء الطويل، فرات الطويل؛ صورهم في `img/team/{slug}.jpg` (ناقصة).
 
 ## الحاسبات `/tools/` (18 حاسبة)
@@ -26,8 +27,11 @@
 - **الأدوات المتقدمة** (مدفوعة، افتراضياً $7، السعر من لوحة التحكم ← 💳 إعدادات الدفع): منتج `products/tools-pro` (slug `advanced-tools`). بعد الدفع تكتب الدالة `grantToolsPro` في `entitlements/{uid}.toolsPro`، و`assets/tools-pro.js` يتيح الحفظ في `tool_saves/{uid}/items` وتقرير PDF (نافذة طباعة). القواعد تمنع الحفظ دون الصلاحية.
 - جداول الأسلاك (IEC 60364-5-52 B.52.4 طريقة C، و NEC 310.16 عمود 75°C) وافتراضات المنظومة الشمسية **بانتظار مراجعة حسام الهندسية**.
 
-## 3ENG CAD — محاكي الدوائر `/cad/`
-- صفحة ثابتة مكتوبة يدوياً `cad/index.html` (عربي/إنجليزي، `?lang=ar|en&c=<file>`، اللغة محفوظة في localStorage `cad-lang`) فيها مكتبة دوائر جاهزة مشروحة (مصفوفة `LIB`) وإطار للمحاكي.
+## 3ENG CAD `/cad/`
+- **`/cad/` صفحة بداية على نمط Wokwi** (`cad/index.html`، مكتوبة يدوياً، غير معقّدة، عربي/إنجليزي): «ابدأ مشروعاً جديداً» بصور لوحات حقيقية من Wikimedia (`img/cad/*.webp`، الإسناد في التذييل) تفتح `/cad/esp32/?ex=<مثال وميض>` (esp32-blink-led، blink-led، nano-blink، mega-blink، pico-blink، c3-blink)، ثم الإلكترونيات (لقطات حقيقية من أدواتنا `img/cad/shot-*.webp`)، وأمثلة جاهزة. الروابط القديمة `/cad/?c=` و`?ctz=` تتحوّل إلى `/cad/circuit/`. لا تستخدم صوراً من تصميمك — صور حقيقية مفتوحة الترخيص مع الإسناد (طلب حسام).
+
+### محاكي الدوائر `/cad/circuit/`
+- صفحة ثابتة مكتوبة يدوياً `cad/circuit/index.html` (المصدر `src/cad/circuit/index.html`) (عربي/إنجليزي، `?lang=ar|en&c=<file>`، اللغة محفوظة في localStorage `cad-lang`) فيها مكتبة دوائر جاهزة مشروحة (مصفوفة `LIB`) وإطار للمحاكي.
 - المحرك: نسخة مبنية غير معدّلة من CircuitJS1 (GPL-2، Paul Falstad و Iain Sharp) منسوخة من falstad.com إلى `cad/sim/` (`circuitjs110/` + `circuits/` + الخطوط)، مع إضافات: `circuitjs110/locale_ar.txt` (ترجمة عربية لأهم النصوص، والباقي يبقى إنجليزياً)، و`iframe.html` (شعار الشريط الجانبي)، وتعديلات CSS في `circuitjs.html`. يُحمَّل بـ `circuitjs.html?lang=ar&startCircuit=<file>.txt`.
 - الإشارة للترخيص ورابط المصدر في تذييل الصفحة إلزامية (GPL).
 - لوحة العناصر (87 عنصراً، مصفوفة `PARTS`): الإضافة تتم بتصدير الدائرة (XML) وإدراج العنصر ثم `importCircuit`. وسم XML لأي عنصر = حرف نوعه أو اسم صنفه بدون `Elm` (البوابات بدون `GateElm`)، والخصائص الناقصة تأخذ قيمها الافتراضية.
@@ -37,6 +41,7 @@
 
 ## محاكي ESP32 و Arduino `/cad/esp32/`
 - صفحة `cad/esp32/index.html` (غير معقّدة) تعرض Velxio (AGPL) من Cloud Run في إطار: خدمة `velxio` (us-central1، 4 CPU، 8Gi، no-cpu-throttling، min 0). المصدر المعدّل في `E:\3engs\velxio-src` فرع `pub`، منشور (شرط AGPL) على github.com/hosam-zaqout/3engs-velxio: بعد أي تعديل يُنشر على السيرفر: `git -C E:\3engs\velxio-src push threeengs pub:main`. برنامج 3ENG Gateway (MIT) **خاص — لا يُرفع كوده**. البناء والنشر: `powershell -ExecutionPolicy Bypass -File E:\3engs\velxio-src\deploy-3engs.ps1` في تبويب الطرفية (gcloud في `E:\3engs\gcsdk`).
+- **الإقلاع البارد ~35 ثانية** (كان ~3 دقائق): أنوية Arduino (avr، rp2040، ATTinyCore 1.4.1) مثبّتة داخل الصورة في `/opt/arduino15` (لأن `/root/.arduino15` VOLUME في الصورة الأساسية) عبر `Dockerfile.3engs(-fast)`، و`docker/entrypoint.sh` يتخطى التثبيت عند وجود `/opt/arduino15/.3engs-baked`. الصفحة توقظ الخادم فور فتحها (fetch no-cors) وتعرض شاشة انتظار بعدّاد حتى رسالة `3engs:ready`. لا تستخدم min-instances (~$230/شهر).
 - الدخول إلزامي: الصفحة ترسل Firebase ID token عبر postMessage إلى `3engs-bridge.js`، والخادم (`backend/app/threeengs_gate.py`) يتحقق ويعدّ الترجمات في `sim_usage/{uid}`: 20 أسبوعياً، و200 لمشتركي الأدوات المتقدمة، والأدمن بلا عدّ.
 - **ذاكرة الترجمة**: الكود المطابق لكود تُرجم سابقاً يُخدم من الكاش مجاناً (لا يُعدّ، ويعمل حتى بعد نفاد الرصيد). الكاش في bucket `engs-website-sim-cache` (مركّب على `/mnt/cache`، صلاحية سنة).
 - 52 مثالاً جاهزاً (مصفوفة `EX`، رابط `?ex=<id>`)، منها أمثلة خادم ويب عربية (`3engs-web-led|dht22|servo`، `3engs-softap`) في `frontend/src/data/examples-3engs.ts`. `?warm=1` للأدمن يترجم كل الأمثلة تلقائياً لملء الكاش.
