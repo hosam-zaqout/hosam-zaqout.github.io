@@ -10,7 +10,7 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, 
 // ملفات JS كاملة
 const JS = ["assets/tools.js", "assets/tools-pro.js", "assets/cad-pro.js", "assets/checkout.js", "assets/logic.js"];
 // صفحات HTML: بنعقّد السكربتات المضمّنة فيها بس (بدون src)
-const HTML = ["cad/breadboard/index.html", "cad/index.html"];
+const HTML = ["cad/breadboard/index.html", "cad/circuit/index.html"];
 
 // متوسط القوة: الأسماء العامة (window.*، onclick) بتضل زي ما هي عشان الصفحات تشتغل
 const OPTS = {

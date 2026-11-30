@@ -296,7 +296,7 @@ footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bo
 @media(max-width:600px){.person{grid-template-columns:1fr;text-align:center}.person .av{margin:auto}}
 .article{max-width:760px;margin:0 auto}
 .article .meta{color:var(--mut);font-size:.88rem;margin:6px 0 18px;display:flex;flex-wrap:wrap;gap:14px}
-.article .cover{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin-bottom:22px}
+.article .cover{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin-bottom:22px}.cover-fig{margin:0 0 22px}.cover-fig .cover{margin-bottom:6px}.cover-fig figcaption{font-size:.74rem;color:var(--mut);direction:rtl}.cover-fig figcaption a{color:inherit;text-decoration:underline}
 .prose{font-size:1.06rem;line-height:2}
 .prose h2{font-size:1.35rem;margin:28px 0 10px;color:var(--acc2)}
 .prose h3{font-size:1.12rem;margin:22px 0 8px}
@@ -1072,7 +1072,7 @@ ${bc.html}
   <h1>${esc(title)}</h1>
   <div class="meta">${author ? `<span>✍️ ${personLink(author)}</span>` : `<span>✍️ فريق ${BRAND}</span>`}${published ? `<span>📅 ${published.slice(0, 10)}</span>` : ""}<span>⏱ ${minutes} دقائق قراءة</span></div>
   ${topics.length ? `<div class="chips" style="margin-bottom:16px">${topics.map((t) => `<a class="chip" href="/topics/${t.slug}/">${esc(t.ar)}</a>`).join("")}</div>` : ""}
-  ${img ? `<img class="cover" src="${esc(img)}" alt="${esc(title)}" width="${item._w || 1200}" height="${item._h || 675}" fetchpriority="high" decoding="async">` : ""}
+  ${img ? `<figure class="cover-fig"><img class="cover" src="${esc(img)}" alt="${esc(title)}" width="${item._w || 1200}" height="${item._h || 675}" fetchpriority="high" decoding="async">${item.imageCredit ? `<figcaption>الصورة: ${item.imageCreditUrl ? `<a href="${esc(item.imageCreditUrl)}" target="_blank" rel="noopener nofollow">${esc(clean(item.imageCredit))}</a>` : esc(clean(item.imageCredit))}</figcaption>` : ""}</figure>` : ""}
   ${item.desc ? `<p class="lead">${esc(clean(item.desc))}</p>` : ""}
   <div class="prose">${body0}</div>
   ${yt ? `<section class="box" style="margin-top:20px"><h2>🎬 فيديو</h2><div class="video"><iframe src="${yt}" allow="autoplay; fullscreen" title="${esc(title)}" loading="lazy" allowfullscreen></iframe></div></section>` : ""}
@@ -1608,7 +1608,9 @@ async function main() {
   if (await writeFile("tools/index.html", toolsHub())) changed.push(`${SITE}/tools/`);
   entries.push({ loc: "/tools/", priority: 0.8 });
   entries.push({ loc: "/cad/", priority: 0.8 }); // 3ENG CAD — صفحة ثابتة مكتوبة يدوياً
+  entries.push({ loc: "/cad/circuit/", priority: 0.7 });
   entries.push({ loc: "/cad/breadboard/", priority: 0.7 });
+  entries.push({ loc: "/cad/esp32/", priority: 0.7 });
   for (const t of TOOLS) {
     if (await writeFile(`tools/${t.slug}/index.html`, toolPage(t, all))) changed.push(`${SITE}/tools/${t.slug}/`);
     entries.push({ loc: `/tools/${t.slug}/`, priority: 0.7 });

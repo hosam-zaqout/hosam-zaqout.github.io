@@ -52,6 +52,16 @@ header{display:flex;align-items:center;gap:14px;padding:0 16px;height:58px;borde
 .btn.main{background:var(--acc);color:#1a1200;border-color:var(--acc)}
 .stage{flex:1;position:relative;min-height:0}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.boot{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg)}
+.boot .card{max-width:520px}
+.boot h2{font-size:1.15rem;margin:10px 0 6px}
+.boot p{color:#c8d0e4;font-size:.92rem;line-height:1.8}
+.boot .meter{height:8px;border-radius:99px;background:#0e1528;border:1px solid var(--line);overflow:hidden;margin:16px 0 8px}
+.boot .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1s linear}
+.boot .sec{font-size:.8rem;color:var(--mut)}
+.boot .spin{width:38px;height:38px;border-radius:50%;border:4px solid #232c47;border-top-color:var(--acc);margin:0 auto;animation:bootspin 1s linear infinite}
+@keyframes bootspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.boot .spin{animation:none}}
 .gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:560px;width:100%;text-align:center}
 .card h1{font-size:1.4rem;margin-bottom:10px}
@@ -87,7 +97,7 @@ footer a{color:var(--acc)}
 <body>
 <header>
   <a class="brand" href="/cad/"><img src="/logo.jpg" alt="3ENG.s" width="34" height="34"><div><b>3ENG <span>CAD</span></b><small data-t="tagline"></small></div></a>
-  <nav class="parts" aria-label="3ENG CAD"><a href="/cad/" data-t="elec"></a><a href="/cad/esp32/" class="on" data-t="esp"></a></nav>
+  <nav class="parts" aria-label="3ENG CAD"><a href="/cad/circuit/" data-t="elec"></a><a href="/cad/esp32/" class="on" data-t="esp"></a></nav>
   <div class="spacer"></div>
   <nav class="top-links"><a href="/" data-t="home"></a><a href="/courses/" data-t="courses"></a></nav>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ar">عربي</button><button type="button" data-lang="en">English</button></div>
@@ -151,7 +161,7 @@ const T = {
     upgrade: "⭐ الأدوات المتقدمة", full: "↗ نافذة مستقلة",
     quotaT: "انتهى رصيدك الأسبوعي", quotaP: (l) => `استخدمت ${l} ترجمة هذا الأسبوع. يتجدّد الرصيد يوم الاثنين، أو اشترك في «الأدوات المتقدمة» لتحصل على حد أعلى مع حفظ المشاريع.`,
     buy: "اشترك الآن", close: "إغلاق",
-    expT: "انتهت الجلسة", expP: "أعد تحميل الصفحة لتجديد تسجيل الدخول.", reload: "إعادة التحميل",
+    expT: "انتهت الجلسة", expP: "أعد تحميل الصفحة لتجديد تسجيل الدخول.", reload: "إعادة التحميل", bootT: "جارٍ تشغيل المحاكي…", bootP: "عند أول فتح بعد فترة توقف يحتاج الخادم إلى نحو دقيقة ليعمل، وبعدها يعمل فوراً. لا تغلق الصفحة.", bootQuick: "يجري تحميل المحرر…", bootSlow: "ما زال الخادم يعمل على التشغيل، اقتربنا…", bootFail: "تأخر التشغيل أكثر من المعتاد. أعد تحميل الصفحة، وإن تكرر ذلك راسلنا.", bootSec: (n) => `مرّ ${n} ثانية`,
     credit: "محرك المحاكاة مفتوح المصدر:", mods: "وتعديلات المنصة:",
     exBtn: "📚 أمثلة جاهزة", exT: "📚 أمثلة جاهزة — اضغط أي مثال لفتحه ثم ▶️ للتشغيل", exQ: "ابحث عن مثال…", exNone: "لا توجد أمثلة مطابقة.", exNow: "المثال الحالي:",
     exGate: (n) => `بعد تسجيل الدخول تجد ${n} مثالاً جاهزاً تفتحه وتشغّله بضغطة واحدة.`,
@@ -186,7 +196,7 @@ const T = {
     upgrade: "⭐ Advanced Tools", full: "↗ Open in new tab",
     quotaT: "Weekly limit reached", quotaP: (l) => `You used ${l} compiles this week. The quota resets on Monday, or join Advanced Tools for a higher limit plus saved projects.`,
     buy: "Join now", close: "Close",
-    expT: "Session expired", expP: "Reload the page to sign in again.", reload: "Reload",
+    expT: "Session expired", expP: "Reload the page to sign in again.", reload: "Reload", bootT: "Starting the simulator…", bootP: "After a quiet period the server needs about a minute to start; after that it is instant. Please keep this page open.", bootQuick: "Loading the editor…", bootSlow: "The server is still starting, almost there…", bootFail: "Starting is taking longer than usual. Reload the page, and contact us if it happens again.", bootSec: (n) => `${n} s elapsed`,
     credit: "Open-source simulation engine:", mods: "3ENG.s changes:",
     exBtn: "📚 Examples", exT: "📚 Ready examples — click one to open it, then ▶️ to run", exQ: "Search examples…", exNone: "No matching examples.", exNow: "Current example:",
     exGate: (n) => `After signing in you get ${n} ready examples that open and run in one click.`,
@@ -224,6 +234,10 @@ const EX = [
   ["esp32-7segment","esp32","basics",1,"عدّاد القطع السبع على ESP32","7-Segment Counter (ESP32)","العدّاد نفسه على لوحة ESP32.","The same counter on an ESP32."],
   ["ky-040-rotary-encoder","uno","basics",1,"المشفّر الدوّار KY-040","KY-040 Rotary Encoder","قراءة اتجاه الدوران والضغط من المشفّر الدوّار.","Read rotation direction and the push switch."],
   ["esp32-idf-blink","esp32","basics",2,"وميض LED بإطار ESP-IDF","ESP32 Pure ESP-IDF Blink","المثال نفسه بإطار ESP-IDF الرسمي بدلاً من Arduino (الترجمة الأولى أبطأ).","Blink with the official ESP-IDF framework instead of Arduino (the first build is slower)."],
+  ["nano-blink","uno","basics",1,"وميض LED على Arduino Nano","Arduino Nano Blink","أول تجربة على لوحة Nano الصغيرة.","The first sketch on the compact Nano board."],
+  ["mega-blink","uno","basics",1,"وميض LED على Arduino Mega","Arduino Mega Blink","أول تجربة على لوحة Mega 2560.","The first sketch on the Mega 2560 board."],
+  ["pico-blink","pico","basics",1,"وميض LED على Raspberry Pi Pico","Raspberry Pi Pico Blink","أول تجربة على متحكم RP2040.","The first sketch on the RP2040 microcontroller."],
+  ["c3-blink","esp32","basics",1,"وميض LED على ESP32-C3","ESP32-C3 Blink","أول تجربة على لوحة ESP32-C3 بمعالج RISC-V.","The first sketch on the RISC-V ESP32-C3 board."],
 
   ["uno-potentiometer","uno","sensors",1,"قراءة مقاومة متغيرة (ADC)","Potentiometer → Serial","قراءة الجهد التماثلي وعرضه في شاشة المنفذ التسلسلي.","Read an analog voltage and print it to the Serial Monitor."],
   ["uno-dht22","uno","sensors",1,"حساس الحرارة والرطوبة DHT22","DHT22 Temperature & Humidity (Uno)","قراءة درجة الحرارة والرطوبة وعرضهما.","Read temperature and humidity."],
@@ -286,7 +300,7 @@ const exName = (e) => (lang === "ar" ? e[4] : e[5]);
 function renderEx() {
   const t = T[lang];
   $("exQ").placeholder = t.exQ;
-  $("boards").innerHTML = [["all", t.all], ["esp32", "ESP32"], ["uno", "Arduino"]].map(([k, v]) => `<button type="button" class="chip${exBoard === k ? " on" : ""}" data-b="${k}">${v}</button>`).join("");
+  $("boards").innerHTML = [["all", t.all], ["esp32", "ESP32"], ["uno", "Arduino"], ["pico", "Pi Pico"]].map(([k, v]) => `<button type="button" class="chip${exBoard === k ? " on" : ""}" data-b="${k}">${v}</button>`).join("");
   $("cats").innerHTML = [["all", t.all], ...Object.entries(t.cats)].map(([k, v]) => `<button type="button" class="chip${exCat === k ? " on" : ""}" data-c="${k}">${v}</button>`).join("");
   const q = $("exQ").value.trim().toLowerCase();
   const list = EX.filter((e) => (exCat === "all" || e[2] === exCat) && (exBoard === "all" || e[1] === exBoard) && (!q || e.slice(4).join(" ").toLowerCase().includes(q)));
@@ -353,7 +367,7 @@ async function sendToken(force) {
 window.addEventListener("message", (ev) => {
   if (ev.origin !== SIM || !ev.data || typeof ev.data !== "object") return;
   const d = ev.data, t = T[lang];
-  if (d.type === "3engs:ready") { if (d.sid) simSid = d.sid; sendToken(false); if (warm.on) warm.ready(); }
+  if (d.type === "3engs:ready") { boot.hide(); if (d.sid) simSid = d.sid; sendToken(false); if (warm.on) warm.ready(); }
   else if (d.type === "3engs:compiled") { if (warm.on) warm.done(d); }
   else if (d.type === "3engs:quota" && d.quota) { quota = d.quota; pro = !!d.quota.pro; renderQuota(); }
   else if (d.type === "3engs:gate" && d.info) {
@@ -459,6 +473,27 @@ $("netBtn").onclick = () => { $("netBox").hidden = false; netRender(); };
 $("netClose").onclick = () => { $("netBox").hidden = true; };
 $("netGo").onclick = () => { (net.state === "idle" || net.state === "nogw" || net.state === "lost") ? netStart() : netStop("idle"); };
 
+// شاشة انتظار أثناء تشغيل الخادم (Cloud Run يبدأ من الصفر بعد فترة خمول)
+const boot = { el: null, t0: 0, timer: null,
+  show() {
+    if (this.el) return;
+    const t = T[lang];
+    this.t0 = Date.now();
+    this.el = document.createElement("div"); this.el.className = "boot"; this.el.setAttribute("role", "status");
+    this.el.innerHTML = `<div class="card"><div class="spin" aria-hidden="true"></div><h2 id="bootT">${t.bootQuick}</h2><p id="bootP"></p><div class="meter" aria-hidden="true"><i id="bootBar"></i></div><div class="sec" id="bootSec"></div></div>`;
+    $("stage").appendChild(this.el);
+    const tick = () => {
+      const s = Math.round((Date.now() - this.t0) / 1000), t = T[lang];
+      if (s >= 4) { $("bootT").textContent = s > 75 ? t.bootSlow : t.bootT; $("bootP").textContent = s > 300 ? t.bootFail : t.bootP; $("bootSec").textContent = t.bootSec(s); }
+      $("bootBar").style.width = Math.min(95, 100 * (1 - Math.exp(-s / 30))) + "%";
+    };
+    tick(); this.timer = setInterval(tick, 1000);
+  },
+  hide() { if (!this.el) return; clearInterval(this.timer); this.el.remove(); this.el = null; }
+};
+// إيقاظ الخادم فور فتح الصفحة (قبل تسجيل الدخول) لتقليل الانتظار
+try { fetch(SIM + "/favicon.ico?w=" + Date.now(), { mode: "no-cors", cache: "no-store" }).catch(() => {}); } catch (e) {}
+
 function start() {
   if (frame) return;
   $("gate").remove();
@@ -466,7 +501,9 @@ function start() {
   frame.title = "3ENG CAD — ESP32";
   frame.allow = "fullscreen; clipboard-write; serial; usb";
   frame.src = simUrl();
+  frame.addEventListener("load", () => setTimeout(() => boot.hide(), 2500));
   $("stage").appendChild(frame);
+  boot.show();
   setInterval(() => sendToken(true), 45 * 60 * 1000); // تجديد الرمز قبل انتهائه (ساعة)
 }
 

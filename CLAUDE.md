@@ -15,7 +15,8 @@
 - يولّد: صفحات `/courses|projects|products|books/{slug}/`، `/sections/{slug}/`، `/topics/{tag}/` (تصنيف ≥2 عناصر)، `/team/{slug}/`، `/about/`، `/tools/` و `/tools/{slug}/`، `sitemap.xml`، `llms.txt`، صور WebP في `/img/`، وكتل `<!--SSR:x-->` داخل index.html (منها أعداد المنتجات والدورات الحقيقية).
 - كل صفحة: "✅ باختصار"، Schema، meta description 130-155 حرف. الروابط القديمة تتحول تلقائياً (redirect stubs). رابط العنصر = `slug` من لوحة التحكم أو slug تلقائي من العنوان + أول 6 أحرف من id (زر 🔗 في لوحة التحكم ينسخه).
 - **🔒 مخفي (بالرابط فقط)** = حقل `unlisted: true` (checkbox في كل نماذج العناصر بلوحة التحكم، `addVisibilityBox`): له صفحة (`noindex, nofollow`) ورابط شراء، لكن خارج كل القوائم (الرئيسية عبر `isListed()`، صفحات الأقسام، التصنيفات، sitemap، llms.txt، IndexNow، العدادات). يختلف عن "مسودة" (`hidden`) التي لا تولّد صفحة أصلاً.
-- **فوري بدون انتظار البناء**: السعر في صفحات العناصر يُقرأ حياً من Firestore (`src/assets/checkout.js`، عناصر `data-p="price|oldPrice|livePrice"`)؛ والعنصر الجديد (دورة/مشروع/منتج/كتاب) يُعرض فوراً من `404.html` قبل توليد صفحته. تعديل النصوص فقط ينتظر البناء الساعي.
+- **بناء تلقائي بعد الحفظ**: دوال `autoBuild_*` (functions/index.js، `dispatchBuild`) تراقب courses/projects/products/books/section_items/custom_sections/testimonials و`site_config/main|team`، وتشغّل `build-pages.yml` عبر GitHub API (تجميع 20 ثانية، الحالة والخطأ في `build_dispatch/state`). التوكن Fine-grained (Actions R/W على مستودع الموقع فقط) في Secret Manager: `GH_DISPATCH_TOKEN`، ينتهي بعد سنة (~2027-11) — عند انتهائه يرجع البناء ساعياً فقط.
+- **فوري بدون انتظار البناء**: السعر على بطاقات القوائم أيضاً يُقرأ حياً (`LIVE_PRICES_JS` في سكربت البناء)، و السعر في صفحات العناصر يُقرأ حياً من Firestore (`src/assets/checkout.js`، عناصر `data-p="price|oldPrice|livePrice"`)؛ والعنصر الجديد (دورة/مشروع/منتج/كتاب) يُعرض فوراً من `404.html` قبل توليد صفحته. تعديل النصوص فقط ينتظر البناء الساعي.
 - `assets/md.js`: محوّل Markdown مشترك. الفريق (TEAM في السكربت): حسام زقوت، إسراء الطويل، فرات الطويل؛ صورهم في `img/team/{slug}.jpg` (ناقصة).
 
 ## الحاسبات `/tools/` (18 حاسبة)
@@ -70,6 +71,7 @@
 3. `https://3engs.com` بدون www: سجلات A الأربعة صحيحة و http يحوّل، لكن شهادة SSL للدومين بدون www لم تصدر بعد — إن استمر: إزالة الدومين من GitHub Pages وإعادة إضافته ثم Enforce HTTPS.
 4. بعد اختبار الدفع: عناوين أنظف (`/login/` بدل auth.html، `/payment/` بدل payment-success.html — انتبه لروابط الرجوع في createPayment).
 5. 3ENG CAD منشور على /cad/ — توسيع الترجمة العربية في locale_ar.txt وإضافة دوائر للمكتبة حسب الحاجة.
+7. **مؤجّل بطلب حسام**: نقل الاستضافة إلى Firebase Hosting (مستودع خاص، شروط GitHub Pages لا تناسب البيع، ويحل SSL لـ 3engs.com). الخطة: firebase.json (استثناء functions/src، 404، trailingSlash، Cache-Control قصير للـ HTML) ← تجربة على engs-website.web.app ← workflow يرفع لـ Firebase (service account secret) ← DNS ← بعد SSL تحويل المستودع لخاص وتخفيف cron لكل 6 ساعات (حد Actions للخاص 2000 دقيقة/شهر). التكلفة المتوقعة $0.
 6. صور وروابط LinkedIn لـ م. إسراء و م. فرات؛ الدورات الحقيقية (الموقع الآن يعرض العدد الفعلي)؛ مراجعة المقالات المسودّة ونشرها؛ Google Business Profile وتقييمات حقيقية.
 
 ## 🔒 حماية الكود (Obfuscation)
