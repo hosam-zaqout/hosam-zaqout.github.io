@@ -167,6 +167,7 @@ html,body{height:100%;font-family:'Cairo',sans-serif;background:var(--dk);color:
   <div class="ns">إدارة الموقع</div>
   <div class="ni" onclick="showP('stats',this);stLoad()"><span class="ic">📊</span> الإحصاءات</div>
   <div class="ni" onclick="showP('progress',this);prLoad()"><span class="ic">👨‍🏫</span> متابعة الطلاب</div>
+  <div class="ni" onclick="showP('members',this);mbLoad()"><span class="ic">🎓</span> الاشتراكات والطلاب <span class="nb" id="mbc">0</span></div>
   <div class="ni" onclick="showP('coupons',this);cpInit()"><span class="ic">🏷️</span> أكواد الخصم</div>
   <div class="ni" onclick="showP('orders',this);loadOrders();moRenderItems();moFillUsers()"><span class="ic">🧾</span> الطلبات <span class="nb" id="oc">0</span></div>
   <div class="ni" onclick="showP('users',this)"><span class="ic">👥</span> المستخدمون <span class="nb" id="uc">0</span></div>
@@ -337,6 +338,49 @@ html,body{height:100%;font-family:'Cairo',sans-serif;background:var(--dk);color:
     <div class="panel" id="p-progress"><div class="pc"><h3>👨‍🏫 صفحة المدرس: متابعة الطلاب</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><select class="cs" id="prCourse" style="width:auto;min-width:240px" onchange="prRender()"></select><input class="ci" id="prQ" placeholder="ابحث بالإيميل" style="width:220px" oninput="prRender()"><button class="btn-sm" onclick="prLoad()">🔄 تحديث</button></div><div class="tbl-wrap"><table class="dtbl"><thead><tr><th>الطالب</th><th>الدورة</th><th>الإنجاز</th><th>الحضور</th><th>كويز</th><th>واجبات</th><th>المشروع والشهادة</th></tr></thead><tbody id="prTable"></tbody></table></div></div></div>
 
     <!-- COUPONS -->
+    <div class="panel" id="p-members">
+      <div class="pc"><h3>📊 المشتركون</h3><div id="mb-stats" style="font-size:.9rem;color:var(--mt)">—</div></div>
+      <div class="pc"><h3>📨 طلبات بانتظار المراجعة</h3>
+        <p style="font-size:.8rem;color:var(--mt);margin-bottom:10px">الموافقة بتفعّل الخطة فوراً وبتبعت إيميل للشخص. الرفض بيطلب سبب (بيوصله بالإيميل).</p>
+        <div id="mb-reqs" style="font-size:.88rem">—</div>
+      </div>
+      <div class="pc"><h3>✋ تفعيل يدوي</h3>
+        <div class="g2">
+          <div class="cg"><label>إيميل الحساب *</label><input class="ci" id="mb-email" dir="ltr" placeholder="student@gmail.com"></div>
+          <div class="cg"><label>الإجراء</label><select class="cs" id="mb-act"><option value="grantPro">⭐ تفعيل Pro (أشهر)</option><option value="grantStudent">🎓 تفعيل حساب طالب (أشهر)</option><option value="revoke">🚫 إلغاء Pro والطالب</option></select></div>
+        </div>
+        <div class="cg"><label>عدد الأشهر</label><input class="ci" id="mb-months" type="number" min="1" max="60" value="1"></div>
+        <button class="btn-add" onclick="mbManual()">تنفيذ</button> <span id="mb-manual-res" style="font-size:.85rem"></span>
+      </div>
+      <div class="pc"><h3>🏫 الصفوف (رخص المدرّسين)</h3><div id="mb-classes" style="font-size:.88rem">—</div></div>
+      <div class="pc"><h3>⚙️ الأسعار والحدود</h3>
+        <p style="font-size:.8rem;color:var(--mt);margin-bottom:10px">الأسعار بالدولار. حدود الترجمة بتتطبق على المحاكي، وحدود الحفظ على الدوائر والحسابات مع بعض.</p>
+        <div class="g2">
+          <div class="cg"><label>Pro شهري ($)</label><input class="ci" id="pl-m" type="number" min="1" step="0.5"></div>
+          <div class="cg"><label>Pro سنوي ($)</label><input class="ci" id="pl-y" type="number" min="1" step="0.5"></div>
+        </div>
+        <div class="g2">
+          <div class="cg"><label>ترجمات المجاني / أسبوع</label><input class="ci" id="pl-freeWeekly" type="number" min="0"></div>
+          <div class="cg"><label>ترجمات الطالب / أسبوع</label><input class="ci" id="pl-studentWeekly" type="number" min="0"></div>
+        </div>
+        <div class="g2">
+          <div class="cg"><label>ترجمات Pro / أسبوع</label><input class="ci" id="pl-proWeekly" type="number" min="0"></div>
+          <div class="cg"><label>مدة حساب الطالب (أشهر)</label><input class="ci" id="pl-studentMonths" type="number" min="1" max="24"></div>
+        </div>
+        <div class="g2">
+          <div class="cg"><label>حفظ المجاني (مشاريع)</label><input class="ci" id="pl-freeSaves" type="number" min="0"></div>
+          <div class="cg"><label>حفظ الطالب (مشاريع)</label><input class="ci" id="pl-studentSaves" type="number" min="0"></div>
+        </div>
+        <div class="g2">
+          <div class="cg"><label>خصم الدورات لـ Pro (%)</label><input class="ci" id="pl-coursePro" type="number" min="0" max="90"></div>
+          <div class="cg"><label>خصم الدورات للطالب (%)</label><input class="ci" id="pl-courseStudent" type="number" min="0" max="90"></div>
+        </div>
+        <div class="cg"><label>مدة المنحة الافتراضية (أشهر)</label><input class="ci" id="pl-grantMonths" type="number" min="1" max="24"></div>
+        <div class="cg"><label>نطاقات بريد جامعي إضافية (مفصولة بفاصلة) — .edu و .edu.xx و .ac.xx مقبولة تلقائياً</label><input class="ci" id="pl-domains" dir="ltr" placeholder="iugaza.ps, alazhar.ps"></div>
+        <button class="btn-add" onclick="mbSaveCfg()">💾 حفظ الأسعار والحدود</button>
+      </div>
+    </div>
+
     <div class="panel" id="p-coupons">
       <div class="pc"><h3>🏷️ إنشاء أكواد خصم</h3>
         <p style="font-size:.8rem;color:var(--mt);margin-bottom:12px">كل كود بيحوّل سعر عنصر معيّن لسعر نهائي انت بتحدده، وبينفع <b>لشخص واحد بس</b> (أول دفعة ناجحة بتحرقه). سعر 0 = مجاني بالكامل (بيوصله الإيصال والمحتوى بدون بوابة الدفع).</p>
@@ -2008,6 +2052,80 @@ window.prCert=async(id,input)=>{const f=input.files[0];if(!f)return;const r=ref(
 // ─── 🏷️ أكواد الخصم (coupons/{CODE}) ───
 window._coupons=[];
 function cpItems(){return moAllItems().filter(i=>i.price>0);}
+// ═══ 🎓 الاشتراكات والطلاب ═══
+const MB_DEF={freeWeekly:20,studentWeekly:40,proWeekly:200,freeSaves:1,studentSaves:5,coursePro:10,courseStudent:20,studentMonths:12,grantMonths:6};
+const mbDay=t=>t&&t.toDate?t.toDate().toLocaleDateString('ar'):'';
+window.mbLoad=async()=>{
+  try{
+    const c=(await getDoc(doc(db,'site_config','plans'))).data()||{};const cfg={...MB_DEF,...c};
+    Object.keys(MB_DEF).forEach(k=>{const el=document.getElementById('pl-'+k);if(el)el.value=cfg[k];});
+    document.getElementById('pl-domains').value=(cfg.studentDomains||[]).join(', ');
+    const [m,y]=await Promise.all([getDoc(doc(db,'plans','pro-monthly')),getDoc(doc(db,'plans','pro-yearly'))]);
+    document.getElementById('pl-m').value=m.exists()?m.data().price:7;document.getElementById('pl-y').value=y.exists()?y.data().price:70;
+  }catch(e){console.warn(e);}
+  try{
+    const now=new Date();
+    const [pro,life,stu]=await Promise.all([getDocs(query(collection(db,'entitlements'),where('proUntil','>',now))),getDocs(query(collection(db,'entitlements'),where('toolsPro','==',true))),getDocs(query(collection(db,'entitlements'),where('studentUntil','>',now)))]);
+    let paid=0,grant=0,cls=0;pro.forEach(d=>{const s=String(d.data().proSource||'');if(s.startsWith('order:'))paid++;else if(s==='grant')grant++;else if(s.startsWith('class:')||s.startsWith('teacher:'))cls++;});
+    document.getElementById('mb-stats').innerHTML=`⭐ Pro فعّال: <b>${pro.size}</b> (مدفوع ${paid} • منح ${grant} • صفوف ${cls}) &nbsp;•&nbsp; 💎 مدى الحياة (الأدوات المتقدمة): <b>${life.size}</b> &nbsp;•&nbsp; 🎓 طلاب: <b>${stu.size}</b>`;
+  }catch(e){document.getElementById('mb-stats').textContent='⚠️ '+e.message;}
+  const box=document.getElementById('mb-reqs');box.innerHTML='⏳';
+  try{
+    const kinds=[['student_requests','🎓 تحقق طالب (بطاقة)','Student'],['grant_requests','🤝 منحة','Grant'],['teacher_requests','🏫 رخصة مدرّس','Teacher']];
+    let html='',n=0;
+    for(const [col,lbl,kind] of kinds){
+      const q=await getDocs(query(collection(db,col),where('status','==','pending')));
+      if(!q.size)continue;n+=q.size;
+      html+=`<h4 style="margin:10px 0 6px">${lbl} (${q.size})</h4>`;
+      q.forEach(d=>{const r=d.data();const id=d.id;
+        const info=kind==='Student'?`${escH(r.university)} — ${escH(r.major)}${r.studentNo?' — رقم '+escH(r.studentNo):''}`:kind==='Grant'?`${escH(r.university)} — ${escH(r.major)} — ${escH(r.country)}<br><span style="color:var(--mt)">${escH(r.reason)}</span>`:`${escH(r.institution)} — ${escH(r.course)} — ${r.students} طالب${r.phone?' — '+escH(r.phone):''}${r.note?'<br><span style="color:var(--mt)">'+escH(r.note)+'</span>':''}`;
+        html+=`<div style="border:1px solid var(--bd,#2a3550);border-radius:10px;padding:10px;margin-bottom:8px"><b>${escH(r.name)}</b> <span dir="ltr" style="color:var(--mt)">${escH(r.email)}</span> <small style="color:var(--mt)">${mbDay(r.createdAt)}</small><div style="margin:6px 0">${info}</div>`+
+          (kind==='Student'?`<button class="btn-edit" onclick="mbCard('${id}')">🖼️ البطاقة</button> `:'')+
+          `<button class="btn-add" style="padding:6px 12px" onclick="mbDecide('approve${kind}','${id}')">✅ موافقة</button> <button class="btn-del" onclick="mbDecide('reject${kind}','${id}')">✖ رفض</button></div>`;});
+    }
+    box.innerHTML=html||'<span style="color:var(--mt)">لا توجد طلبات معلّقة 👌</span>';
+    document.getElementById('mbc').textContent=n;
+  }catch(e){box.textContent='⚠️ '+e.message;}
+  try{
+    const q=await getDocs(collection(db,'classes'));
+    document.getElementById('mb-classes').innerHTML=q.size?q.docs.map(d=>{const c=d.data();return `<div style="padding:6px 0;border-bottom:1px solid var(--bd,#2a3550)"><b dir="ltr">${escH(c.code)}</b> — ${escH(c.title)} (${escH(c.teacherName)}) — ${c.members||0}/${c.seats} طالب — حتى ${mbDay(c.until)}</div>`;}).join(''):'<span style="color:var(--mt)">لا توجد صفوف بعد</span>';
+  }catch(e){}
+};
+window.mbCard=async(uid)=>{
+  try{const r=await callFn('adminMembership',{action:'cardUrl',uid});const w=window.open('','_blank');if(w){w.document.write(`<title>البطاقة الجامعية</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="${r.url}" style="max-width:100%;max-height:100vh">`);w.document.close();}}
+  catch(e){toast('⚠️ '+e.message,'err');}
+};
+window.mbDecide=async(action,uid)=>{
+  const body={action,uid};
+  if(action.startsWith('reject')){const note=prompt('سبب الرفض (بيوصل للشخص بالإيميل، اختياري):','');if(note===null)return;body.note=note;}
+  else if(action==='approveGrant'){const m=prompt('مدة المنحة بالأشهر:',document.getElementById('pl-grantMonths').value||'6');if(!m)return;body.months=+m;}
+  else if(action==='approveTeacher'){const seats=prompt('عدد مقاعد الصف:','30');if(!seats)return;const m=prompt('مدة الرخصة بالأشهر (فصل ≈ 5):','5');if(!m)return;body.seats=+seats;body.months=+m;}
+  else if(!confirm('تأكيد الموافقة؟'))return;
+  try{const r=await callFn('adminMembership',body);toast('✅ تم'+(r.code?' — رمز الصف: '+r.code:'')+(r.until?' — حتى '+r.until:''));mbLoad();}
+  catch(e){toast('⚠️ '+e.message,'err');}
+};
+window.mbManual=async()=>{
+  const email=document.getElementById('mb-email').value.trim(),action=document.getElementById('mb-act').value,months=+document.getElementById('mb-months').value||1;
+  const out=document.getElementById('mb-manual-res');
+  if(!email){out.textContent='⚠️ اكتب الإيميل';return;}
+  if(action==='revoke'&&!confirm('إلغاء Pro وحساب الطالب لـ '+email+'؟'))return;
+  out.textContent='⏳';
+  try{const r=await callFn('adminMembership',{action,email,months});out.textContent='✅ تم'+(r.until?' — حتى '+r.until:'');out.style.color='var(--ok)';mbLoad();}
+  catch(e){out.textContent='⚠️ '+e.message;out.style.color='var(--er)';}
+};
+window.mbSaveCfg=async()=>{
+  const c={};Object.keys(MB_DEF).forEach(k=>{const v=Number(document.getElementById('pl-'+k).value);if(Number.isFinite(v)&&v>=0)c[k]=v;});
+  c.studentDomains=document.getElementById('pl-domains').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const m=Number(document.getElementById('pl-m').value),y=Number(document.getElementById('pl-y').value);
+  if(!(m>0&&y>0)){toast('⚠️ الأسعار لازم تكون أكبر من صفر','err');return;}
+  try{
+    await setDoc(doc(db,'site_config','plans'),{...c,updatedAt:serverTimestamp()},{merge:true});
+    await setDoc(doc(db,'plans','pro-monthly'),{title:'3ENG Pro — شهر',price:m,months:1,emoji:'⭐',updatedAt:serverTimestamp()},{merge:true});
+    await setDoc(doc(db,'plans','pro-yearly'),{title:'3ENG Pro — سنة',price:y,months:12,emoji:'⭐',updatedAt:serverTimestamp()},{merge:true});
+    toast('✅ تم حفظ الأسعار والحدود — تظهر فوراً بصفحة الخطط');
+  }catch(e){toast('⚠️ '+e.message,'err');}
+};
+
 window.cpInit=async()=>{
   if(!window._allSecItems)await moLoadSecItems();
   const opts=cpItems().map(i=>`<option value="${i.col}/${i.id}">${escH(i.emoji)} ${escH(i.title)} — $${i.price}</option>`).join('');

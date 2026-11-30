@@ -25,7 +25,7 @@ const ADMINS      = ["hosam2564491@gmail.com", "info@3engs.com"];
 
 
 // المجموعات اللي فيها عناصر قابلة للبيع
-const SELLABLE = ["products", "books", "projects", "courses", "section_items"];
+const SELLABLE = ["products", "books", "projects", "courses", "section_items", "plans"];
 
 // ─────────────────────────────────────────────
 // Helpers
@@ -353,8 +353,20 @@ exports.createPayment = onRequest(
       coupon = couponCode;
     }
     // الأدوات المتقدمة صلاحية مربوطة بحساب — لازم تسجيل دخول
-    if (!user && items.some((i) => i.col === "products" && i.id === TOOLS_PRO_ID)) {
-      errorPage(res, 400, "الأدوات المتقدمة تُفعَّل على حسابك في الموقع، لذلك سجّل الدخول أولاً ثم أكمل الشراء"); return;
+    if (!user && items.some((i) => (i.col === "products" && i.id === TOOLS_PRO_ID) || i.col === "plans")) {
+      errorPage(res, 400, "الاشتراك يُفعَّل على حسابك في الموقع، لذلك سجّل الدخول أولاً ثم أكمل الشراء"); return;
+    }
+    // 🎓 خصم الأعضاء على الدورات: Pro والطالب (لا يُجمع مع كود الخصم على العنصر نفسه)
+    if (user && items.some((i) => i.col === "courses")) {
+      const tier = tierOf((await db.collection("entitlements").doc(user.uid).get()).data());
+      const cfgP = tier === "free" ? null : await planCfg();
+      const pct = !cfgP ? 0 : Math.max(0, Math.min(90, Number(tier === "pro" ? cfgP.coursePro : cfgP.courseStudent) || 0));
+      if (pct) for (const it of items) {
+        if (it.col !== "courses" || it.listPrice != null) continue;
+        it.listPrice = it.price;
+        it.price = Math.round(it.price * (100 - pct)) / 100;
+        it.memberDiscount = `${tier}-${pct}%`;
+      }
     }
 
     const total = Math.round(items.reduce((s, i) => s + i.price, 0) * 100) / 100; // بعد كود الخصم
@@ -1071,6 +1083,327 @@ exports.grantToolsPro = onDocumentWritten(
       await ref.set({ toolsPro: false, toolsProRevokedAt: FieldValue.serverTimestamp() }, { merge: true });
       logger.info("Tools Pro revoked", { uid: after.userId, invoiceId: after.invoiceId });
     }
+  }
+);
+
+// ─────────────────────────────────────────────
+// 🎓 الاشتراكات: مجاني / طالب (مجاني بعد التحقق) / Pro (شهري وسنوي)، والمنح ورخص المدرّسين
+// entitlements/{uid}: toolsPro (مدى الحياة — المشترون القدامى)، proUntil، studentUntil، saves (عدد المحفوظات)
+// الحدود والأسعار في site_config/plans والخطط المدفوعة في plans/{id} {title, price, months}
+// ─────────────────────────────────────────────
+const PLAN_DEFAULTS = { freeWeekly: 20, studentWeekly: 40, proWeekly: 200, freeSaves: 1, studentSaves: 5, coursePro: 10, courseStudent: 20, studentMonths: 12, grantMonths: 6 };
+async function planCfg() {
+  try { return { ...PLAN_DEFAULTS, ...((await db.collection("site_config").doc("plans").get()).data() || {}) }; } catch (e) { return { ...PLAN_DEFAULTS }; }
+}
+const msOf = (t) => (t && typeof t.toMillis === "function" ? t.toMillis() : t instanceof Date ? t.getTime() : 0);
+function tierOf(e) {
+  e = e || {};
+  const now = Date.now();
+  if (e.toolsPro === true || msOf(e.proUntil) > now) return "pro";
+  if (msOf(e.studentUntil) > now) return "student";
+  return "free";
+}
+function addMonths(base, n) { const d = new Date(base); d.setMonth(d.getMonth() + n); return d; }
+// يمدّد Pro من تاريخ الانتهاء الحالي (أو من الآن)
+async function extendPro(uid, months, source) {
+  const ref = db.collection("entitlements").doc(uid);
+  return db.runTransaction(async (t) => {
+    const e = (await t.get(ref)).data() || {};
+    const until = addMonths(Math.max(Date.now(), msOf(e.proUntil)), months);
+    t.set(ref, { proUntil: until, proSource: source, proUpdatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    return until;
+  });
+}
+// يضمن Pro حتى تاريخ معيّن على الأقل (رخصة الصف) دون تقصير اشتراك أطول
+async function proAtLeast(uid, until, source) {
+  const ref = db.collection("entitlements").doc(uid);
+  return db.runTransaction(async (t) => {
+    const e = (await t.get(ref)).data() || {};
+    if (msOf(e.proUntil) >= until.getTime()) return new Date(msOf(e.proUntil));
+    t.set(ref, { proUntil: until, proSource: source, proUpdatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    return until;
+  });
+}
+async function setStudent(uid, months, method, extra = {}) {
+  const until = addMonths(Date.now(), months);
+  await db.collection("entitlements").doc(uid).set({ studentUntil: until, studentMethod: method, studentSince: FieldValue.serverTimestamp(), ...extra }, { merge: true });
+  return until;
+}
+const fmtDate = (d) => new Date(d).toISOString().slice(0, 10);
+async function mailUser(uid, subject, title, inner) {
+  try {
+    const u = await getAuth().getUser(uid);
+    if (u.email) await sendMail(u.email, subject, title, inner, title);
+  } catch (e) { logger.warn("mailUser failed", { uid, msg: e.message }); }
+}
+
+// بعد الدفع: كل عنصر من plans يمدّد Pro بعدد أشهره (مرة واحدة لكل طلب)
+exports.grantPlan = onDocumentWritten(
+  { document: "orders/{orderId}", region: "us-central1", secrets: [SMTP_PASS] },
+  async (event) => {
+    const after = event.data?.after?.data();
+    const before = event.data?.before?.data();
+    if (!after || after.status !== "paid" || before?.status === "paid" || !after.userId) return;
+    const planItems = (after.items || []).filter((i) => i.col === "plans");
+    if (!planItems.length) return;
+    const orderRef = event.data.after.ref;
+    const claimed = await db.runTransaction(async (t) => {
+      const o = (await t.get(orderRef)).data() || {};
+      if (o.planGrantedAt) return false;
+      t.update(orderRef, { planGrantedAt: FieldValue.serverTimestamp() });
+      return true;
+    });
+    if (!claimed) return;
+    let months = 0;
+    for (const it of planItems) {
+      const p = (await db.collection("plans").doc(it.id).get()).data() || {};
+      months += Math.max(0, Math.min(60, Number(p.months) || 0));
+    }
+    if (!months) return;
+    const until = await extendPro(after.userId, months, "order:" + after.invoiceId);
+    await orderRef.update({ planUntil: until });
+    logger.info("Plan granted", { uid: after.userId, months, until: fmtDate(until), invoiceId: after.invoiceId });
+  }
+);
+
+// عدّاد المحفوظات (دوائر + حسابات) — القواعد تقارنه بحد الخطة
+async function countSave(event) {
+  const was = event.data?.before?.exists, is = event.data?.after?.exists;
+  if (was === is) return;
+  await db.collection("entitlements").doc(event.params.uid).set({ saves: FieldValue.increment(is ? 1 : -1) }, { merge: true });
+}
+exports.countCadSaves = onDocumentWritten({ document: "cad_saves/{uid}/items/{id}", region: "us-central1" }, countSave);
+exports.countToolSaves = onDocumentWritten({ document: "tool_saves/{uid}/items/{id}", region: "us-central1" }, countSave);
+
+// نطاقات البريد الجامعي: .edu / .edu.xx / .ac.xx أو قائمة يضيفها الأدمن في site_config/plans.studentDomains
+function academicDomain(email, extra) {
+  const dom = String(email).split("@")[1] || "";
+  if (/(^|\.)(edu|ac)(\.[a-z]{2})?$/i.test(dom) || /\.edu\./i.test(dom)) return dom.toLowerCase();
+  const list = (Array.isArray(extra) ? extra : []).map((d) => String(d).toLowerCase().trim()).filter(Boolean);
+  return list.some((d) => dom.toLowerCase() === d || dom.toLowerCase().endsWith("." + d)) ? dom.toLowerCase() : "";
+}
+
+// 🎓 التحقق بالبريد الجامعي: start يرسل رمزاً من 6 أرقام، confirm يفعّل حساب الطالب
+exports.studentEmail = onRequest(
+  { secrets: [SMTP_PASS], region: "us-central1" },
+  async (req, res) => {
+    setCORS(req, res);
+    if (req.method === "OPTIONS") { res.status(204).send(""); return; }
+    const user = await verifyToken(req);
+    if (!user) { res.status(401).json({ error: "سجّل الدخول أولاً" }); return; }
+    const { action, email, code } = req.body || {};
+    const cfg = await planCfg();
+    const ref = db.collection("student_verify").doc(user.uid);
+    if (action === "start") {
+      const em = String(email || "").trim().toLowerCase().substring(0, 120);
+      if (!EMAIL_RE.test(em)) { res.status(400).json({ error: "البريد الإلكتروني غير صحيح" }); return; }
+      const dom = academicDomain(em, cfg.studentDomains);
+      if (!dom) { res.status(400).json({ error: "هذا ليس بريداً جامعياً معروفاً. استخدم بريد جامعتك، أو أرسل صورة البطاقة الجامعية بدلاً منه." }); return; }
+      const owner = (await db.collection("student_emails").doc(em).get()).data();
+      if (owner && owner.uid !== user.uid) { res.status(400).json({ error: "هذا البريد الجامعي مرتبط بحساب آخر" }); return; }
+      const prev = (await ref.get()).data() || {};
+      const today = new Date().toISOString().slice(0, 10);
+      const sentToday = prev.day === today ? Number(prev.sentToday) || 0 : 0;
+      if (Date.now() - msOf(prev.sentAt) < 60 * 1000) { res.status(429).json({ error: "انتظر دقيقة قبل طلب رمز جديد" }); return; }
+      if (sentToday >= 5) { res.status(429).json({ error: "تجاوزت عدد المحاولات اليوم، حاول غداً" }); return; }
+      const c = String(crypto.randomInt(100000, 1000000));
+      await ref.set({ email: em, domain: dom, codeHash: crypto.createHash("sha256").update(c + user.uid).digest("hex"), expires: new Date(Date.now() + 15 * 60 * 1000), tries: 0, sentAt: FieldValue.serverTimestamp(), day: today, sentToday: sentToday + 1 });
+      await sendMail(em, "رمز التحقق من حساب الطالب — 3ENG.s", "رمز التحقق",
+        `<p>رمز التحقق من حسابك الطالبي في 3ENG.s:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px;direction:ltr;text-align:center">${c}</p><p>الرمز صالح لمدة 15 دقيقة. إذا لم تطلبه فتجاهل هذه الرسالة.</p>`, `رمز التحقق: ${c}`);
+      res.status(200).json({ ok: true });
+      return;
+    }
+    if (action === "confirm") {
+      const v = (await ref.get()).data();
+      if (!v || !v.codeHash) { res.status(400).json({ error: "اطلب رمزاً أولاً" }); return; }
+      if (msOf(v.expires) < Date.now()) { res.status(400).json({ error: "انتهت صلاحية الرمز، اطلب رمزاً جديداً" }); return; }
+      if ((v.tries || 0) >= 5) { res.status(429).json({ error: "محاولات كثيرة، اطلب رمزاً جديداً" }); return; }
+      const ok = crypto.createHash("sha256").update(String(code || "").trim() + user.uid).digest("hex") === v.codeHash;
+      if (!ok) { await ref.update({ tries: FieldValue.increment(1) }); res.status(400).json({ error: "الرمز غير صحيح" }); return; }
+      const taken = await db.runTransaction(async (t) => {
+        const er = db.collection("student_emails").doc(v.email);
+        const o = (await t.get(er)).data();
+        if (o && o.uid !== user.uid) return true;
+        t.set(er, { uid: user.uid, at: FieldValue.serverTimestamp() });
+        return false;
+      });
+      if (taken) { res.status(400).json({ error: "هذا البريد الجامعي مرتبط بحساب آخر" }); return; }
+      const until = await setStudent(user.uid, cfg.studentMonths, "email", { studentEmail: v.email, university: v.domain });
+      await ref.delete();
+      logger.info("Student verified (email)", { uid: user.uid, domain: v.domain });
+      res.status(200).json({ ok: true, until: fmtDate(until) });
+      return;
+    }
+    res.status(400).json({ error: "طلب غير صالح" });
+  }
+);
+
+// 📨 طلبات: طالب (صورة البطاقة) / منحة / رخصة مدرّس — يحفظها السيرفر وينبّه الأدمن
+const REQ_COLS = { student: "student_requests", grant: "grant_requests", teacher: "teacher_requests" };
+const s100 = (v, n) => String(v ?? "").trim().substring(0, n);
+exports.membershipRequest = onRequest(
+  { secrets: [SMTP_PASS], region: "us-central1", memory: "512MiB" },
+  async (req, res) => {
+    setCORS(req, res);
+    if (req.method === "OPTIONS") { res.status(204).send(""); return; }
+    const user = await verifyToken(req);
+    if (!user) { res.status(401).json({ error: "سجّل الدخول أولاً" }); return; }
+    const b = req.body || {};
+    const type = String(b.type || "");
+    if (!REQ_COLS[type]) { res.status(400).json({ error: "نوع الطلب غير صحيح" }); return; }
+    const ref = db.collection(REQ_COLS[type]).doc(user.uid);
+    const prev = (await ref.get()).data();
+    if (prev && prev.status === "pending" && Date.now() - msOf(prev.createdAt) < 60 * 1000) { res.status(429).json({ error: "تم استلام طلبك قبل قليل" }); return; }
+    const base = { uid: user.uid, email: user.email || "", name: s100(b.name, 100), status: "pending", createdAt: FieldValue.serverTimestamp() };
+    if (base.name.length < 3) { res.status(400).json({ error: "اكتب اسمك الكامل" }); return; }
+    let doc;
+    if (type === "student") {
+      doc = { ...base, university: s100(b.university, 150), major: s100(b.major, 100), studentNo: s100(b.studentNo, 40) };
+      if (!doc.university || !doc.major) { res.status(400).json({ error: "اكتب اسم الجامعة والتخصص" }); return; }
+      const m = String(b.card || "").match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
+      if (!m) { res.status(400).json({ error: "أرفق صورة البطاقة الجامعية (JPG أو PNG)" }); return; }
+      const buf = Buffer.from(m[2], "base64");
+      if (buf.length > 3 * 1024 * 1024) { res.status(400).json({ error: "الصورة كبيرة، الحد 3 ميغابايت" }); return; }
+      const path = `private/student_cards/${user.uid}.${m[1] === "jpeg" ? "jpg" : m[1]}`;
+      await getStorage().bucket().file(path).save(buf, { contentType: "image/" + m[1], resumable: false });
+      doc.cardPath = path;
+    } else if (type === "grant") {
+      doc = { ...base, university: s100(b.university, 150), major: s100(b.major, 100), country: s100(b.country, 60), reason: s100(b.reason, 2000) };
+      if (!doc.university || doc.reason.length < 20) { res.status(400).json({ error: "اكتب الجامعة وسبب الطلب (20 حرفاً على الأقل)" }); return; }
+    } else {
+      const n = Math.round(Number(b.students) || 0);
+      doc = { ...base, institution: s100(b.institution, 150), course: s100(b.course, 150), students: n, phone: s100(b.phone, 20).replace(/[^\d+]/g, ""), note: s100(b.note, 1000) };
+      if (!doc.institution || !doc.course || n < 1 || n > 500) { res.status(400).json({ error: "اكتب المؤسسة والمساق وعدد الطلاب (1-500)" }); return; }
+    }
+    if (prev && prev.status === "approved" && type !== "teacher") { res.status(400).json({ error: "طلبك مقبول مسبقاً" }); return; }
+    await ref.set(doc);
+    const label = { student: "تحقق طالب (بطاقة)", grant: "طلب منحة", teacher: "رخصة مدرّس" }[type];
+    sendMail(MAIL_FROM, `📨 ${label}: ${doc.name}`, label, `<p><b>${escMail(doc.name)}</b> (${escMail(base.email)})</p><p>راجِع الطلب من لوحة التحكم ← 🎓 الاشتراكات.</p>`, label).catch(() => {});
+    res.status(200).json({ ok: true });
+  }
+);
+
+// 🛠️ الأدمن: قرارات الطلبات، ومنح Pro/طالب يدوياً، وصورة البطاقة
+exports.adminMembership = onRequest(
+  { secrets: [SMTP_PASS], region: "us-central1" },
+  async (req, res) => {
+    setCORS(req, res);
+    if (req.method === "OPTIONS") { res.status(204).send(""); return; }
+    const admin = await verifyToken(req);
+    if (!(await isAdmin(admin))) { res.status(403).json({ error: "للأدمن فقط" }); return; }
+    const b = req.body || {};
+    const action = String(b.action || "");
+    const cfg = await planCfg();
+    const uidFrom = async () => {
+      if (b.uid && /^[A-Za-z0-9]{10,40}$/.test(String(b.uid))) return String(b.uid);
+      if (b.email) { try { return (await getAuth().getUserByEmail(String(b.email).trim().toLowerCase())).uid; } catch (e) { return null; } }
+      return null;
+    };
+    const uid = await uidFrom();
+    if (!uid && action !== "noop") { res.status(400).json({ error: "المستخدم غير موجود — يجب أن يكون لديه حساب في الموقع" }); return; }
+    const months = Math.max(1, Math.min(60, Math.round(Number(b.months) || 0)));
+    const decide = (col, status, extra = {}) => db.collection(col).doc(uid).set({ status, decidedAt: FieldValue.serverTimestamp(), decidedBy: admin.email, ...extra }, { merge: true });
+    try {
+      if (action === "cardUrl") {
+        const r = (await db.collection("student_requests").doc(uid).get()).data();
+        if (!r?.cardPath) { res.status(404).json({ error: "لا توجد صورة" }); return; }
+        const [buf] = await getStorage().bucket().file(r.cardPath).download();
+        const ext = r.cardPath.split(".").pop();
+        res.status(200).json({ ok: true, url: `data:image/${ext === "jpg" ? "jpeg" : ext};base64,${buf.toString("base64")}` }); return;
+      }
+      if (action === "approveStudent" || action === "grantStudent") {
+        const until = await setStudent(uid, b.months ? months : cfg.studentMonths, action === "approveStudent" ? "card" : "admin");
+        if (action === "approveStudent") await decide("student_requests", "approved");
+        await mailUser(uid, "🎓 تم تفعيل حساب الطالب — 3ENG.s", "تم تفعيل حساب الطالب",
+          `<p>مبارك! تم التحقق من حسابك الطالبي في 3ENG.s حتى <b>${fmtDate(until)}</b>.</p><p>صار لديك: ${cfg.studentWeekly} ترجمة أسبوعياً في محاكي ESP32 و Arduino، وحفظ حتى ${cfg.studentSaves} مشاريع، وتقارير PDF، وخصم ${cfg.courseStudent}% على الدورات.</p><p><a href="${SITE}/plans/">تفاصيل خطتك</a></p>`);
+        res.status(200).json({ ok: true, until: fmtDate(until) }); return;
+      }
+      if (action === "approveGrant" || action === "grantPro") {
+        const m = b.months ? months : cfg.grantMonths;
+        const until = await extendPro(uid, m, action === "approveGrant" ? "grant" : "admin");
+        if (action === "approveGrant") await decide("grant_requests", "approved", { months: m });
+        await mailUser(uid, "⭐ تم تفعيل 3ENG Pro — 3ENG.s", "تم تفعيل 3ENG Pro",
+          `<p>${action === "approveGrant" ? "تمت الموافقة على طلب المنحة! " : ""}صار حسابك في 3ENG.s على خطة <b>Pro</b> حتى <b>${fmtDate(until)}</b>.</p><p><a href="${SITE}/plans/">تفاصيل خطتك</a></p>`);
+        res.status(200).json({ ok: true, until: fmtDate(until) }); return;
+      }
+      if (action === "approveTeacher") {
+        const r = (await db.collection("teacher_requests").doc(uid).get()).data() || {};
+        const seats = Math.max(1, Math.min(500, Math.round(Number(b.seats) || r.students || 30)));
+        const until = addMonths(Date.now(), b.months ? months : 5);
+        let code;
+        for (let i = 0; i < 5; i++) { code = "3E-" + crypto.randomBytes(3).toString("hex").toUpperCase(); if (!(await db.collection("classes").doc(code).get()).exists) break; }
+        await db.collection("classes").doc(code).set({ code, teacherUid: uid, teacherName: r.name || "", title: s100(b.title || r.course, 150), institution: r.institution || "", seats, members: 0, until, active: true, createdAt: FieldValue.serverTimestamp() });
+        await proAtLeast(uid, until, "teacher:" + code);
+        await decide("teacher_requests", "approved", { classCode: code });
+        await mailUser(uid, "🏫 تم تفعيل رخصة الصف — 3ENG.s", "تم تفعيل رخصة الصف",
+          `<p>تمت الموافقة على رخصة صفك «${escMail(r.course || "")}» حتى <b>${fmtDate(until)}</b> لـ ${seats} طالباً.</p><p>رمز الصف: <b style="font-size:20px;direction:ltr">${code}</b></p><p>شاركه مع طلابك؛ يدخل كل طالب الرمز في صفحة <a href="${SITE}/plans/#class">الخطط</a> فيحصل على 3ENG Pro طوال مدة الصف.</p>`);
+        res.status(200).json({ ok: true, code, until: fmtDate(until) }); return;
+      }
+      if (["rejectStudent", "rejectGrant", "rejectTeacher"].includes(action)) {
+        const col = { rejectStudent: "student_requests", rejectGrant: "grant_requests", rejectTeacher: "teacher_requests" }[action];
+        const note = s100(b.note, 500);
+        await decide(col, "rejected", { note });
+        await mailUser(uid, "بخصوص طلبك في 3ENG.s", "بخصوص طلبك",
+          `<p>شكراً لاهتمامك. لم نتمكن من قبول طلبك حالياً.${note ? `</p><p>${escMail(note)}` : ""}</p><p>يمكنك تعديل الطلب وإرساله من جديد من صفحة <a href="${SITE}/plans/">الخطط</a>.</p>`);
+        res.status(200).json({ ok: true }); return;
+      }
+      if (action === "revoke") {
+        await db.collection("entitlements").doc(uid).set({ proUntil: FieldValue.delete(), studentUntil: FieldValue.delete(), revokedAt: FieldValue.serverTimestamp(), revokedBy: admin.email }, { merge: true });
+        res.status(200).json({ ok: true }); return;
+      }
+      res.status(400).json({ error: "إجراء غير معروف" });
+    } catch (e) {
+      logger.error("adminMembership failed", { action, msg: e.message });
+      res.status(500).json({ error: e.message });
+    }
+  }
+);
+
+// 🏫 انضمام طالب لصف برمز المدرّس ← Pro حتى نهاية الصف
+exports.joinClass = onRequest(
+  { region: "us-central1" },
+  async (req, res) => {
+    setCORS(req, res);
+    if (req.method === "OPTIONS") { res.status(204).send(""); return; }
+    const user = await verifyToken(req);
+    if (!user) { res.status(401).json({ error: "سجّل الدخول أولاً" }); return; }
+    const code = String((req.body || {}).code || "").trim().toUpperCase();
+    if (!/^3E-[0-9A-F]{6}$/.test(code)) { res.status(400).json({ error: "رمز الصف غير صحيح" }); return; }
+    const cref = db.collection("classes").doc(code);
+    const mref = db.collection("class_members").doc(`${code}__${user.uid}`);
+    const out = await db.runTransaction(async (t) => {
+      const c = (await t.get(cref)).data();
+      if (!c || !c.active) return { error: "رمز الصف غير صحيح" };
+      if (msOf(c.until) < Date.now()) return { error: "انتهت مدة هذا الصف" };
+      if ((await t.get(mref)).exists) return { ok: true, until: c.until, already: true };
+      if ((c.members || 0) >= c.seats) return { error: "اكتمل عدد الطلاب في هذا الصف، تواصل مع المدرّس" };
+      t.set(mref, { code, uid: user.uid, email: user.email || "", name: user.name || "", teacherUid: c.teacherUid, joinedAt: FieldValue.serverTimestamp() });
+      t.update(cref, { members: FieldValue.increment(1) });
+      return { ok: true, until: c.until, title: c.title };
+    });
+    if (out.error) { res.status(400).json(out); return; }
+    const until = await proAtLeast(user.uid, new Date(msOf(out.until) || out.until), "class:" + code);
+    res.status(200).json({ ok: true, until: fmtDate(until), title: out.title || "" });
+  }
+);
+
+// ⏰ تذكير قبل انتهاء Pro المدفوع بثلاثة أيام، وإشعار عند انتهاء حساب الطالب
+exports.planReminders = onSchedule(
+  { schedule: "every day 10:00", timeZone: "Asia/Gaza", region: "us-central1", secrets: [SMTP_PASS] },
+  async () => {
+    const now = Date.now(), day = 24 * 3600 * 1000;
+    const snap = await db.collection("entitlements").where("proUntil", ">", new Date(now)).where("proUntil", "<", new Date(now + 3 * day)).get();
+    let sent = 0;
+    for (const d of snap.docs) {
+      const e = d.data();
+      if (e.toolsPro === true || !String(e.proSource || "").startsWith("order:")) continue;
+      if (msOf(e.remindedFor) === msOf(e.proUntil)) continue;
+      await mailUser(d.id, "⏰ اشتراكك في 3ENG Pro ينتهي قريباً", "اشتراكك ينتهي قريباً",
+        `<p>ينتهي اشتراكك في <b>3ENG Pro</b> بتاريخ <b>${fmtDate(msOf(e.proUntil))}</b>.</p><p>جدّد الآن لتحتفظ بالترجمات الإضافية وحفظ المشاريع بلا حد والتقارير وخصم الدورات. التجديد يُضاف إلى المدة المتبقية، فلا تخسر أي يوم.</p><p><a href="${SITE}/plans/" style="display:inline-block;background:#F59E0B;color:#1a1200;padding:10px 22px;border-radius:10px;font-weight:bold;text-decoration:none">جدّد اشتراكك</a></p>`);
+      await d.ref.update({ remindedFor: e.proUntil });
+      sent++;
+    }
+    logger.info("Plan reminders", { candidates: snap.size, sent });
   }
 );
 

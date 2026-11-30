@@ -133,7 +133,7 @@ const byOrder = (a, b) => (a.order ?? 1e9) - (b.order ?? 1e9);
 // روابط القائمة العلوية من لوحة التحكم (🧭 ترتيب الصفحة) — تُضبط بعد تحميل البيانات
 let SITE_NAV = null;
 function navLinks() {
-  if (!SITE_NAV) return `${SECTIONS.map((s) => `<a href="/${s.dir}/">${s.label}</a>`).join("")}<a href="/tools/">الحاسبات</a><a href="/cad/">3ENG CAD</a><a href="/topics/">التصنيفات</a>`;
+  if (!SITE_NAV) return `${SECTIONS.map((s) => `<a href="/${s.dir}/">${s.label}</a>`).join("")}<a href="/tools/">الحاسبات</a><a href="/cad/">3ENG CAD</a><a href="/plans/">الخطط والاشتراكات</a><a href="/topics/">التصنيفات</a>`;
   return SITE_NAV.map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join("");
 }
 
@@ -443,7 +443,7 @@ ${schemas.map(jsonLd).join("\n")}
 ${body}
 </main>
 <footer><div class="wrap">
-  <nav><a href="/">الرئيسية</a>${SECTIONS.map((s) => `<a href="/${s.dir}/">${s.label}</a>`).join("")}<a href="/tools/">الحاسبات</a><a href="/cad/">3ENG CAD</a><a href="/topics/">التصنيفات</a><a href="/team/">الفريق</a><a href="/about/">من نحن</a><a href="/#faq">الأسئلة الشائعة</a><a href="/privacy.html">سياسة الخصوصية</a></nav>
+  <nav><a href="/">الرئيسية</a>${SECTIONS.map((s) => `<a href="/${s.dir}/">${s.label}</a>`).join("")}<a href="/tools/">الحاسبات</a><a href="/cad/">3ENG CAD</a><a href="/plans/">الخطط والاشتراكات</a><a href="/topics/">التصنيفات</a><a href="/team/">الفريق</a><a href="/about/">من نحن</a><a href="/#faq">الأسئلة الشائعة</a><a href="/privacy.html">سياسة الخصوصية</a></nav>
   © ${new Date().getFullYear()} ${BRAND} — ${BRAND_AR} • جميع الحقوق محفوظة — يُمنع نسخ المحتوى أو الكود دون إذن (<a href="/privacy.html" style="color:inherit">الشروط</a>)
 </div></footer>
 ${body.includes('" data-col="') ? LIVE_PRICES_JS : ""}
@@ -1580,6 +1580,8 @@ async function main() {
 
     for (const it of items) {
       const rel = `${sec.dir}/${it._slug}/index.html`;
+      // «الأدوات المتقدمة» (دفعة واحدة) استُبدلت بالخطط الشهرية — صفحتها تحوّل إلى /plans/
+      if (sec.col === "products" && it.id === "tools-pro") { await writeFile(rel, redirectPage(`${SITE}/plans/`, it.id)); continue; }
       const page = sec.type === "Article" ? articlePage(sec, it, all) : itemPage(sec, it, listed, all);
       const wrote = await writeFile(rel, page);
       total++;
@@ -1612,6 +1614,7 @@ async function main() {
   entries.push({ loc: "/cad/breadboard/", priority: 0.7 });
   entries.push({ loc: "/cad/esp32/", priority: 0.7 });
   entries.push({ loc: "/cad/guide/", priority: 0.6 });
+  entries.push({ loc: "/plans/", priority: 0.8 });
   for (const t of TOOLS) {
     if (await writeFile(`tools/${t.slug}/index.html`, toolPage(t, all))) changed.push(`${SITE}/tools/${t.slug}/`);
     entries.push({ loc: `/tools/${t.slug}/`, priority: 0.7 });

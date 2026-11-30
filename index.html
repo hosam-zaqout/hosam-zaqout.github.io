@@ -693,6 +693,7 @@ footer{background:var(--d2);border-top:1px solid var(--br);padding:60px 50px 28p
     <li class="nav-grp"><button type="button" class="nav-gbtn" aria-expanded="false" aria-controls="navLib">المكتبة<svg class="i" aria-hidden="true"><use href="/assets/icons.svg#chev"/></svg></button><div class="nav-sub" id="navLib"><a href="/books/"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#book"/></svg>الكتب</a><a href="/products/"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#package"/></svg>المنتجات الرقمية</a></div></li>
     <li><a href="/tools/">الحاسبات</a></li>
     <li><a href="/cad/">3ENG CAD</a></li>
+    <li><a href="/plans/">الخطط والاشتراكات</a></li>
     <li><a href="/team/">الفريق</a></li>
     <li><a href="#contact" onclick="scrollToSec('contact');return false">تواصل</a></li>
   </ul>
@@ -1864,9 +1865,11 @@ function defaultTests(){return emptyPh('كن أول من يشاركنا رأيه
   const b=new URLSearchParams(location.search).get('buy');
   if(b){
     const [bc,bid]=b.split(':');
-    if(!/^(courses|projects|products|books|section_items)$/.test(bc)||!bid)return;
+    if(!/^(courses|projects|products|books|section_items|plans)$/.test(bc)||!bid)return;
     for(let i=0;i<40&&!window._authReady;i++)await new Promise(r=>setTimeout(r,100));
     try{await window._authReady;}catch(e){}
+    // الاشتراك يُفعَّل على الحساب ← تسجيل الدخول أولاً ثم الرجوع للدفع
+    if(bc==='plans'){for(let i=0;i<20&&window._currentUser===undefined;i++)await new Promise(r=>setTimeout(r,150));if(!window._currentUser){location.href='/auth.html?redirect='+encodeURIComponent('/?buy='+b);return;}}
     history.replaceState(null,'',location.pathname);
     const it=await window._getItem(bc,bid).catch(()=>null);
     if(!it){toast('⚠️ العنصر غير موجود','err');return;}

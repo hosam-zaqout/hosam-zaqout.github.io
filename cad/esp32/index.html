@@ -108,7 +108,7 @@ footer a{color:var(--acc)}
   <button type="button" class="btn" id="netBtn"><span data-t="netBtn"></span> <span id="netDot"></span></button>
   <span id="exCur"></span>
   <span class="spacer" style="flex:1"></span>
-  <a class="btn" id="upBtn" href="/?buy=products:tools-pro" data-t="upgrade" hidden></a>
+  <a class="btn" id="upBtn" href="/plans/" data-t="upgrade" hidden></a>
   <a class="btn main" id="tabBtn" target="_blank" rel="noopener" data-t="full"></a>
 </div>
 <section class="stage" id="stage">
@@ -155,12 +155,12 @@ const T = {
     intro: "اكتب الكود وشغّله على لوحة افتراضية في المتصفح، دون أي قطعة حقيقية.",
     feat: ["لوحات ESP32 و ESP32-S3 و ESP32-C3 و Arduino Uno و Raspberry Pi Pico", "حساسات وشاشات OLED و LCD ومحركات و LED وأزرار", "اتصال Wi-Fi حقيقي بالإنترنت لتجارب MQTT و HTTP", "شاشة المنفذ التسلسلي (Serial Monitor) والمكتبات الشائعة"],
     login: "سجّل الدخول للبدء", loginNote: "المحاكي يتطلب حساباً مجانياً في 3ENG.s.",
-    free: (l) => `الخطة المجانية: ${l} ترجمة أسبوعياً. المشتركون في «الأدوات المتقدمة» يحصلون على حد أعلى.`,
+    free: (l) => `الخطة المجانية: ${l} ترجمة أسبوعياً. حساب الطالب (مجاني بعد التحقق) و3ENG Pro يمنحانك حداً أعلى.`,
     used: (u, l) => `الترجمات هذا الأسبوع: <b>${u}</b> من <b>${l}</b>`,
     weekly: (l) => `الحد الأسبوعي: <b>${l}</b> ترجمة`,
-    upgrade: "⭐ الأدوات المتقدمة", full: "↗ نافذة مستقلة",
-    quotaT: "انتهى رصيدك الأسبوعي", quotaP: (l) => `استخدمت ${l} ترجمة هذا الأسبوع. يتجدّد الرصيد يوم الاثنين، أو اشترك في «الأدوات المتقدمة» لتحصل على حد أعلى مع حفظ المشاريع.`,
-    buy: "اشترك الآن", close: "إغلاق",
+    upgrade: "⭐ رقِّ خطتك", full: "↗ نافذة مستقلة",
+    quotaT: "انتهى رصيدك الأسبوعي", quotaP: (l) => `استخدمت ${l} ترجمة هذا الأسبوع. يتجدّد الرصيد يوم الاثنين، أو رقِّ خطتك: حساب الطالب مجاني بعد التحقق، و3ENG Pro يمنحك حداً أعلى مع حفظ المشاريع بلا حد.`,
+    buy: "اطّلع على الخطط", close: "إغلاق",
     expT: "انتهت الجلسة", expP: "أعد تحميل الصفحة لتجديد تسجيل الدخول.", reload: "إعادة التحميل", bootT: "جارٍ تشغيل المحاكي…", bootP: "عند أول فتح بعد فترة توقف يحتاج الخادم إلى نحو دقيقة ليعمل، وبعدها يعمل فوراً. لا تغلق الصفحة.", bootQuick: "يجري تحميل المحرر…", bootSlow: "ما زال الخادم يعمل على التشغيل، اقتربنا…", bootFail: "تأخر التشغيل أكثر من المعتاد. أعد تحميل الصفحة، وإن تكرر ذلك راسلنا.", bootSec: (n) => `مرّ ${n} ثانية`,
     credit: "محرك المحاكاة مفتوح المصدر:", mods: "وتعديلات المنصة:",
     exBtn: "📚 أمثلة جاهزة", exT: "📚 أمثلة جاهزة — اضغط أي مثال لفتحه ثم ▶️ للتشغيل", exQ: "ابحث عن مثال…", exNone: "لا توجد أمثلة مطابقة.", exNow: "المثال الحالي:",
@@ -190,12 +190,12 @@ const T = {
     intro: "Write code and run it on a virtual board in your browser — no hardware needed.",
     feat: ["ESP32, ESP32-S3, ESP32-C3, Arduino Uno and Raspberry Pi Pico boards", "Sensors, OLED and LCD displays, motors, LEDs and buttons", "Real Wi-Fi internet access for MQTT and HTTP experiments", "Serial Monitor and popular libraries"],
     login: "Sign in to start", loginNote: "The simulator needs a free 3ENG.s account.",
-    free: (l) => `Free plan: ${l} compiles per week. Advanced Tools members get a higher limit.`,
+    free: (l) => `Free plan: ${l} compiles per week. Student (free once verified) and 3ENG Pro get a higher limit.`,
     used: (u, l) => `Compiles this week: <b>${u}</b> of <b>${l}</b>`,
     weekly: (l) => `Weekly limit: <b>${l}</b> compiles`,
-    upgrade: "⭐ Advanced Tools", full: "↗ Open in new tab",
-    quotaT: "Weekly limit reached", quotaP: (l) => `You used ${l} compiles this week. The quota resets on Monday, or join Advanced Tools for a higher limit plus saved projects.`,
-    buy: "Join now", close: "Close",
+    upgrade: "⭐ Upgrade", full: "↗ Open in new tab",
+    quotaT: "Weekly limit reached", quotaP: (l) => `You used ${l} compiles this week. The quota resets on Monday, or upgrade: Student is free once verified, and 3ENG Pro gives a higher limit plus unlimited saved projects.`,
+    buy: "See plans", close: "Close",
     expT: "Session expired", expP: "Reload the page to sign in again.", reload: "Reload", bootT: "Starting the simulator…", bootP: "After a quiet period the server needs about a minute to start; after that it is instant. Please keep this page open.", bootQuick: "Loading the editor…", bootSlow: "The server is still starting, almost there…", bootFail: "Starting is taking longer than usual. Reload the page, and contact us if it happens again.", bootSec: (n) => `${n} s elapsed`,
     credit: "Open-source simulation engine:", mods: "3ENG.s changes:",
     exBtn: "📚 Examples", exT: "📚 Ready examples — click one to open it, then ▶️ to run", exQ: "Search examples…", exNone: "No matching examples.", exNow: "Current example:",
@@ -293,7 +293,7 @@ let curEx = (() => { const q = new URLSearchParams(location.search).get("ex"); r
 let exCat = "all", exBoard = "all";
 let lang = (() => { const q = new URLSearchParams(location.search).get("lang"); if (q === "ar" || q === "en") return q; try { return localStorage.getItem("cad-lang") || "ar"; } catch (e) { return "ar"; } })();
 const $ = (id) => document.getElementById(id);
-let user = null, pro = false, quota = null, frame = null, simSid = null;
+let user = null, pro = false, quota = null, frame = null, simSid = null, myWeekly = 0;
 
 function simUrl() { return `${SIM}/${lang === "ar" ? "ar/" : ""}${curEx ? "example/" + curEx : "editor"}`; }
 const exName = (e) => (lang === "ar" ? e[4] : e[5]);
@@ -349,7 +349,7 @@ function renderQuota() {
   $("upBtn").hidden = pro;
   const el = $("quota");
   if (quota) { el.innerHTML = t.used(quota.used, quota.limit); el.classList.toggle("low", quota.limit - quota.used <= 3); }
-  else el.innerHTML = pro ? "⭐ " + t.upgrade : t.weekly(FREE);
+  else el.innerHTML = t.weekly(myWeekly || FREE);
 }
 function modal(title, text, actions) { $("mT").textContent = title; $("mP").textContent = text; $("mA").innerHTML = actions; $("modal").hidden = false; }
 $("modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.dataset.close != null) $("modal").hidden = true; if (e.target.dataset.reload != null) location.reload(); });
@@ -372,7 +372,7 @@ window.addEventListener("message", (ev) => {
   else if (d.type === "3engs:quota" && d.quota) { quota = d.quota; pro = !!d.quota.pro; renderQuota(); }
   else if (d.type === "3engs:gate" && d.info) {
     if (d.info.code === "quota") { quota = { used: d.info.used, limit: d.info.limit, pro: d.info.pro }; renderQuota();
-      modal(t.quotaT, t.quotaP(d.info.limit), (d.info.pro ? "" : `<a class="btn main" href="/?buy=products:tools-pro">${t.buy}</a>`) + `<button type="button" class="btn" data-close>${t.close}</button>`); }
+      modal(t.quotaT, t.quotaP(d.info.limit), (d.info.pro ? "" : `<a class="btn main" href="/plans/">${t.buy}</a>`) + `<button type="button" class="btn" data-close>${t.close}</button>`); }
     else if (d.info.code === "login") { sendToken(true); }
   }
 });
@@ -514,7 +514,7 @@ const auth = A.getAuth(app), db = F.getFirestore(app);
 A.onAuthStateChanged(auth, async (u) => {
   user = u || false;
   if (u) {
-    try { const e = await F.getDoc(F.doc(db, "entitlements", u.uid)); pro = e.exists() && e.data().toolsPro === true; } catch (e) {}
+    try { const { loadPlan } = await import("/assets/plan.js?v=1"); const p = await loadPlan(F, db, u.uid); pro = p.tier === "pro"; myWeekly = p.weekly; } catch (e) {}
     start();
     if (new URLSearchParams(location.search).get("warm") === "1" && u.emailVerified && ADMINS.includes((u.email || "").toLowerCase())) warm.begin();
   }

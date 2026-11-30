@@ -153,18 +153,64 @@ service cloud.firestore {
     // ─────────────────────────────────────────
     // 🧮 الأدوات المتقدمة — الصلاحية من السيرفر، والحفظ لصاحب الصلاحية فقط
     // ─────────────────────────────────────────
+    // 🎓 الخطط: Pro (toolsPro مدى الحياة للمشترين القدامى، أو proUntil للاشتراك/المنحة/الصف)،
+    // طالب (studentUntil)، مجاني. السيرفر وحده يكتب entitlements، ويعدّ المحفوظات في الحقل saves.
+    function ent(uid) {
+      return get(/databases/$(database)/documents/entitlements/$(uid)).data;
+    }
+    function hasEnt(uid) {
+      return exists(/databases/$(database)/documents/entitlements/$(uid));
+    }
     function toolsPro(uid) {
-      return exists(/databases/$(database)/documents/entitlements/$(uid)) &&
-        get(/databases/$(database)/documents/entitlements/$(uid)).data.get("toolsPro", false) == true;
+      return hasEnt(uid) && (ent(uid).get("toolsPro", false) == true ||
+        ent(uid).get("proUntil", timestamp.value(0)) > request.time);
+    }
+    function isStudent(uid) {
+      return hasEnt(uid) && ent(uid).get("studentUntil", timestamp.value(0)) > request.time;
+    }
+    function planCfg() {
+      return get(/databases/$(database)/documents/site_config/plans).data;
+    }
+    // المحفوظات (دوائر + حسابات معاً): Pro بلا حد، الطالب 5، المجاني 1 (القيم من site_config/plans)
+    function canSave(uid) {
+      return toolsPro(uid) || !hasEnt(uid) ||
+        ent(uid).get("saves", 0) < (isStudent(uid) ? planCfg().get("studentSaves", 5) : planCfg().get("freeSaves", 1));
     }
     match /entitlements/{uid} {
       allow read: if isOwner(uid) || isAdmin();
       allow write: if false;
     }
-    // 3ENG CAD: الدوائر ولوحات التجارب المحفوظة — لصاحب الصلاحية فقط
+    // طلبات التحقق من الطالب / المنح / رخص المدرّسين: تُرسل عبر السيرفر (membershipRequest) والقرار للأدمن
+    match /student_requests/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+    match /grant_requests/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+    match /teacher_requests/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+    // الصفوف (رخص المدرّسين): يكتبها السيرفر؛ المدرّس يقرأ صفوفه
+    match /classes/{code} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.teacherUid == request.auth.uid);
+      allow write: if false;
+    }
+    match /class_members/{id} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid) ||
+        (isSignedIn() && resource.data.teacherUid == request.auth.uid);
+      allow write: if false;
+    }
+    match /plans/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // 3ENG CAD: الدوائر ولوحات التجارب المحفوظة — قراءتها وحذفها لصاحبها دائماً، والحفظ حسب حد الخطة
     match /cad_saves/{uid}/items/{doc} {
-      allow read, delete: if isOwner(uid) && toolsPro(uid);
-      allow create: if isOwner(uid) && toolsPro(uid) &&
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && canSave(uid) &&
         request.resource.data.keys().hasOnly(["kind","title","data","createdAt"]) &&
         request.resource.data.kind in ["schematic","breadboard"] &&
         shortStr(request.resource.data.title, 120) &&
@@ -173,8 +219,8 @@ service cloud.firestore {
       allow update: if false;
     }
     match /tool_saves/{uid}/items/{doc} {
-      allow read, delete: if isOwner(uid) && toolsPro(uid);
-      allow create: if isOwner(uid) && toolsPro(uid) &&
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && canSave(uid) &&
         request.resource.data.keys().hasOnly(["tool","title","inputs","results","createdAt"]) &&
         shortStr(request.resource.data.tool, 60) &&
         shortStr(request.resource.data.title, 120) &&
