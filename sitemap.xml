@@ -301,13 +301,13 @@
   </url>
   <url>
     <loc>https://www.3engs.com/sections/articles/free-resources-learn-engineering-electronics/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://www.3engs.com/img/section_items/xoj75alrjHk8gjlFWWtd.webp?v=ded51dbbab80</image:loc><image:title>أفضل مصادر تعلم الهندسة والإلكترونيات مجاناً</image:title></image:image>
   </url>
   <url>
     <loc>https://www.3engs.com/sections/articles/github-for-engineering-students/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://www.3engs.com/img/section_items/etw5aD00BJNiV8Rscow8.webp?v=5debeb5aaca8</image:loc><image:title>كيف تستفيد من GitHub كطالب هندسة؟</image:title></image:image>
   </url>
@@ -343,9 +343,9 @@
   </url>
   <url>
     <loc>https://www.3engs.com/sections/articles/top-10-software-for-engineering-students/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
-    <image:image><image:loc>https://www.3engs.com/img/section_items/9caDoieYSMAxr9Fj1NPU.webp?v=e3943ac5bc45</image:loc><image:title>أفضل 10 برامج يجب أن يعرفها طالب الهندسة قبل التخرج</image:title></image:image>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/9caDoieYSMAxr9Fj1NPU.webp?v=a15038518b94</image:loc><image:title>أفضل 10 برامج يجب أن يعرفها طالب الهندسة قبل التخرج</image:title></image:image>
   </url>
   <url>
     <loc>https://www.3engs.com/sections/articles/why-solar-panels-produce-less-than-rated/</loc>
@@ -376,6 +376,156 @@
     <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://www.3engs.com/img/section_items/2dX1QocFyZo6bgJUTF1t.webp?v=1891876e6aeb</image:loc><image:title>أشهر 10 أخطاء في تركيب أنظمة الطاقة الشمسية وكيف تتجنبها</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/solar-battery-capacity-calculation/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/jw3GL6WawGsslP0S8mPI.webp?v=e267efd3c7d1</image:loc><image:title>كيف تحسب سعة البطارية المناسبة لنظام الطاقة الشمسية؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/solar-panels-series-vs-parallel/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/HHnbA5uG7Fn4vMEyyTt1.webp?v=cbddd48c95c0</image:loc><image:title>توصيل الألواح الشمسية على التوالي والتوازي: الفرق والتأثير على الجهد والتيار</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/how-to-choose-solar-inverter/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/BYcGVIyzvmOgRvdZ8e5h.webp?v=8f093283fd59</image:loc><image:title>كيف تختار Inverter مناسب لنظام الطاقة الشمسية؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/on-grid-vs-off-grid-vs-hybrid/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/l61sjqkm8RWTGTg5fDZI.webp?v=b0e2a0b9a742</image:loc><image:title>ما الفرق بين أنظمة On-Grid وOff-Grid وHybrid؟ وأيها تختار؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/how-many-solar-panels-and-batteries-for-home/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/hpAFlei7GwOV6jJlY24r.webp?v=0df3de1b78cd</image:loc><image:title>كيف تحسب عدد الألواح الشمسية والبطاريات المناسبة لمنزلك؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/getting-started-iot-esp32/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/m2RqAInSMXYr2d1jV4Rt.webp?v=b29a1df5cb93</image:loc><image:title>كيف تبدأ في إنترنت الأشياء IoT باستخدام ESP32؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/i2c-vs-spi-vs-uart/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/ATHAax3d6TL46uVNB4LY.webp?v=036b700095de</image:loc><image:title>ما هو بروتوكول I2C وSPI وUART؟ وما الفرق بينها؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/esp32-wifi-control/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/bedehOu7KmsyTuy6Jgf5.webp?v=5975b8b35919</image:loc><image:title>كيف تربط ESP32 بالإنترنت وتتحكم بمشروعك عبر Wi-Fi؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/top-10-arduino-projects-for-beginners/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/Yi5f8iz8P28q4JCHDO19.webp?v=43746aa994c4</image:loc><image:title>أفضل 10 مشاريع Arduino لطلاب الهندسة المبتدئين</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/arduino-relay-module-control/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/MswdfZbJASLLZlLFUqOm.webp?v=a748b0669fce</image:loc><image:title>كيف تتحكم بالأجهزة الكهربائية باستخدام Relay Module مع Arduino؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/analog-vs-digital-sensors/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/sSUdiLQaNs5XmzQDLVi7.webp?v=cbfacf6baa68</image:loc><image:title>ما الفرق بين Analog Sensors وDigital Sensors؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/how-to-choose-sensors-for-electronics-projects/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/BmyCCceBZAPPWD41atOP.webp?v=667251dcaa24</image:loc><image:title>كيف تختار الحساس المناسب لمشروعك الإلكتروني؟ دليل أشهر Sensors</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/microcontroller-vs-microprocessor/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/F9ObxxS1Khd43LhVoPRE.webp?v=d95e131666f9</image:loc><image:title>ما هو الفرق بين Microcontroller وMicroprocessor؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/arduino-uno-vs-mega-vs-nano/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/CUUwUbjup6Q4ZxgTO619.webp?v=d036426480b9</image:loc><image:title>Arduino UNO أم Arduino Mega أم Nano؟ دليل اختيار اللوحة المناسبة</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/esp32-vs-raspberry-pi/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/TWeLpXd5ANQpVe2B3q0d.webp?v=c6a4b02bd67d</image:loc><image:title>ESP32 أم Raspberry Pi؟ ما الفرق وأيهما يناسب مشروعك؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/3d-printing-vs-cnc/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/82LXRBChryjWneFPs9li.webp?v=92ef2a9fc54f</image:loc><image:title>3D Printing أم CNC؟ الفرق بين التصنيع بالإضافة والإزالة</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/linux-vs-windows-engineering-student/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/kWG7lp07Ayurglq4msGn.webp?v=70be3f2cd5ef</image:loc><image:title>Linux أم Windows لطالب الهندسة؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/stm32-vs-esp32/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/XUeDyYXydrzECjwpRzfL.webp?v=c37b4710986e</image:loc><image:title>STM32 أم ESP32؟ مقارنة بين المتحكمات الدقيقة</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/relay-vs-contactor/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/1YAR9d80oezeLeNUYybF.webp?v=4e560ff763c4</image:loc><image:title>Relay أم Contactor؟ الفرق بينهما في التحكم الكهربائي</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/mosfet-vs-bjt/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/jdrQzFftU3U4MltMSNSh.webp?v=1dd4223d6d44</image:loc><image:title>MOSFET أم BJT؟ الفرق بين الترانزستورين ومتى تستخدم كلاً منهما</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/ac-motor-vs-dc-motor/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/awu1eliEOYWYqVr1dboJ.webp?v=3aa08a623304</image:loc><image:title>AC Motor أم DC Motor؟ الفرق بين محركات التيار المتردد والمستمر</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/plc-vs-microcontroller/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/uRawTjuxh9nn1PeGu635.webp?v=7c511a5fd08b</image:loc><image:title>PLC أم Microcontroller؟ الفرق في التحكم الصناعي</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/proteus-vs-multisim/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/PlW0aGXcCS77dSiGVhs2.webp?v=c2b40a0c01e4</image:loc><image:title>Proteus أم Multisim؟ أي برنامج محاكاة دوائر تختار؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/matlab-vs-python/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/FsTK7OheLquIJGtdsT4N.webp?v=5df538d469cf</image:loc><image:title>MATLAB أم Python؟ أيهما أفضل للبرمجة الهندسية؟</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/sections/articles/autocad-vs-solidworks/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.3engs.com/img/section_items/aqyhWuS09zVOyPJwII5r.webp?v=171f6365c433</image:loc><image:title>AutoCAD أم SolidWorks؟ أيهما تتعلم أولاً كطالب هندسة؟</image:title></image:image>
   </url>
   <url>
     <loc>https://www.3engs.com/sections/articles/pwm-vs-mppt-charge-controller/</loc>
@@ -547,6 +697,10 @@
   </url>
   <url>
     <loc>https://www.3engs.com/topics/esp32/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/topics/raspberry-pi/</loc>
     <priority>0.7</priority>
   </url>
   <url>

@@ -416,12 +416,12 @@
   "toKB": 91
  },
  "section_items/9caDoieYSMAxr9Fj1NPU": {
-  "hash": "e3943ac5bc45",
-  "src": "https://www.3engs.com/img/articles/covers/top-10-software-for-engineering-students.webp",
+  "hash": "a15038518b94",
+  "src": "https://www.3engs.com/img/articles/photos/top-10-software-for-engineering-students.webp",
   "w": 1200,
   "h": 675,
-  "fromKB": 22,
-  "toKB": 21
+  "fromKB": 43,
+  "toKB": 41
  },
  "section_items/odk93rXRuuCL5lih9Z4C": {
   "hash": "97745f62e414",
@@ -486,5 +486,205 @@
   "h": 675,
   "fromKB": 153,
   "toKB": 89
+ },
+ "section_items/jw3GL6WawGsslP0S8mPI": {
+  "hash": "e267efd3c7d1",
+  "src": "https://www.3engs.com/img/articles/photos/solar-battery-capacity-calculation.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 104,
+  "toKB": 98
+ },
+ "section_items/HHnbA5uG7Fn4vMEyyTt1": {
+  "hash": "cbddd48c95c0",
+  "src": "https://www.3engs.com/img/articles/photos/solar-panels-series-vs-parallel.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 150,
+  "toKB": 147
+ },
+ "section_items/BYcGVIyzvmOgRvdZ8e5h": {
+  "hash": "8f093283fd59",
+  "src": "https://www.3engs.com/img/articles/photos/how-to-choose-solar-inverter.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 69,
+  "toKB": 64
+ },
+ "section_items/l61sjqkm8RWTGTg5fDZI": {
+  "hash": "b0e2a0b9a742",
+  "src": "https://www.3engs.com/img/articles/photos/on-grid-vs-off-grid-vs-hybrid.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 110,
+  "toKB": 107
+ },
+ "section_items/hpAFlei7GwOV6jJlY24r": {
+  "hash": "0df3de1b78cd",
+  "src": "https://www.3engs.com/img/articles/photos/how-many-solar-panels-and-batteries-for-home.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 133,
+  "toKB": 129
+ },
+ "section_items/m2RqAInSMXYr2d1jV4Rt": {
+  "hash": "b29a1df5cb93",
+  "src": "https://www.3engs.com/img/articles/photos/getting-started-iot-esp32.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 234,
+  "toKB": 232
+ },
+ "section_items/ATHAax3d6TL46uVNB4LY": {
+  "hash": "036b700095de",
+  "src": "https://www.3engs.com/img/articles/photos/i2c-vs-spi-vs-uart.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 89,
+  "toKB": 82
+ },
+ "section_items/bedehOu7KmsyTuy6Jgf5": {
+  "hash": "5975b8b35919",
+  "src": "https://www.3engs.com/img/articles/photos/esp32-wifi-control.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 64,
+  "toKB": 61
+ },
+ "section_items/Yi5f8iz8P28q4JCHDO19": {
+  "hash": "43746aa994c4",
+  "src": "https://www.3engs.com/img/articles/photos/top-10-arduino-projects-for-beginners.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 40,
+  "toKB": 37
+ },
+ "section_items/MswdfZbJASLLZlLFUqOm": {
+  "hash": "a748b0669fce",
+  "src": "https://www.3engs.com/img/articles/photos/arduino-relay-module-control.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 33,
+  "toKB": 32
+ },
+ "section_items/sSUdiLQaNs5XmzQDLVi7": {
+  "hash": "cbfacf6baa68",
+  "src": "https://www.3engs.com/img/articles/photos/analog-vs-digital-sensors.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 78,
+  "toKB": 75
+ },
+ "section_items/BmyCCceBZAPPWD41atOP": {
+  "hash": "667251dcaa24",
+  "src": "https://www.3engs.com/img/articles/photos/how-to-choose-sensors-for-electronics-projects.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 132,
+  "toKB": 128
+ },
+ "section_items/F9ObxxS1Khd43LhVoPRE": {
+  "hash": "d95e131666f9",
+  "src": "https://www.3engs.com/img/articles/photos/microcontroller-vs-microprocessor.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 58,
+  "toKB": 56
+ },
+ "section_items/CUUwUbjup6Q4ZxgTO619": {
+  "hash": "d036426480b9",
+  "src": "https://www.3engs.com/img/articles/photos/arduino-uno-vs-mega-vs-nano.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 101,
+  "toKB": 95
+ },
+ "section_items/TWeLpXd5ANQpVe2B3q0d": {
+  "hash": "c6a4b02bd67d",
+  "src": "https://www.3engs.com/img/articles/photos/esp32-vs-raspberry-pi.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 79,
+  "toKB": 76
+ },
+ "section_items/82LXRBChryjWneFPs9li": {
+  "hash": "92ef2a9fc54f",
+  "src": "https://www.3engs.com/img/articles/photos/3d-printing-vs-cnc.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 81,
+  "toKB": 76
+ },
+ "section_items/kWG7lp07Ayurglq4msGn": {
+  "hash": "70be3f2cd5ef",
+  "src": "https://www.3engs.com/img/articles/photos/linux-vs-windows-engineering-student.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 38,
+  "toKB": 35
+ },
+ "section_items/XUeDyYXydrzECjwpRzfL": {
+  "hash": "c37b4710986e",
+  "src": "https://www.3engs.com/img/articles/photos/stm32-vs-esp32.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 86,
+  "toKB": 81
+ },
+ "section_items/1YAR9d80oezeLeNUYybF": {
+  "hash": "4e560ff763c4",
+  "src": "https://www.3engs.com/img/articles/photos/relay-vs-contactor.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 40,
+  "toKB": 35
+ },
+ "section_items/jdrQzFftU3U4MltMSNSh": {
+  "hash": "1dd4223d6d44",
+  "src": "https://www.3engs.com/img/articles/photos/mosfet-vs-bjt.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 63,
+  "toKB": 60
+ },
+ "section_items/awu1eliEOYWYqVr1dboJ": {
+  "hash": "3aa08a623304",
+  "src": "https://www.3engs.com/img/articles/photos/ac-motor-vs-dc-motor.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 114,
+  "toKB": 109
+ },
+ "section_items/uRawTjuxh9nn1PeGu635": {
+  "hash": "7c511a5fd08b",
+  "src": "https://www.3engs.com/img/articles/photos/plc-vs-microcontroller.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 86,
+  "toKB": 81
+ },
+ "section_items/PlW0aGXcCS77dSiGVhs2": {
+  "hash": "c2b40a0c01e4",
+  "src": "https://www.3engs.com/img/articles/photos/proteus-vs-multisim.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 41,
+  "toKB": 35
+ },
+ "section_items/FsTK7OheLquIJGtdsT4N": {
+  "hash": "5df538d469cf",
+  "src": "https://www.3engs.com/img/articles/photos/matlab-vs-python.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 46,
+  "toKB": 43
+ },
+ "section_items/aqyhWuS09zVOyPJwII5r": {
+  "hash": "171f6365c433",
+  "src": "https://www.3engs.com/img/articles/photos/autocad-vs-solidworks.webp",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 46,
+  "toKB": 45
  }
 }
