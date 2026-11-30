@@ -102,7 +102,7 @@ footer ul{margin:8px 18px 0;line-height:1.9}
 <header>
   <a class="brand" href="/cad/"><img src="/logo.jpg" alt="3ENG.s" width="34" height="34"><div><b>3ENG <span>CAD</span></b><small data-t="tagline"></small></div></a>
   <div class="spacer"></div>
-  <nav class="top-links"><a href="/" data-t="home"></a><a href="/courses/" data-t="courses"></a><a href="/tools/" data-t="tools"></a></nav>
+  <nav class="top-links"><a href="/cad/guide/" data-t="guide"></a><a href="/" data-t="home"></a><a href="/courses/" data-t="courses"></a><a href="/tools/" data-t="tools"></a></nav>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ar">عربي</button><button type="button" data-lang="en">English</button></div>
 </header>
 
@@ -112,7 +112,7 @@ footer ul{margin:8px 18px 0;line-height:1.9}
       <p class="kick" data-t="kick"></p>
       <h1 data-t="h1"></h1>
       <p class="lead" data-t="lead"></p>
-      <div class="cta"><a class="btn main" href="#boards" data-t="start"></a><a class="btn" href="#electronics" data-t="elecBtn"></a></div>
+      <div class="cta"><a class="btn main" href="#boards" data-t="start"></a><a class="btn" href="/cad/guide/" data-t="guideBtn"></a></div>
     </div>
     <div class="hero-pics" aria-hidden="true">
       <img src="/img/cad/esp32.webp" alt="" width="640" height="480">
@@ -124,7 +124,7 @@ footer ul{margin:8px 18px 0;line-height:1.9}
   <section id="boards">
     <h2 data-t="boardsT"></h2>
     <p class="sub" data-t="boardsSub"></p>
-    <p class="note"><span aria-hidden="true">⏱️</span><span data-t="coldNote"></span></p>
+    <p class="note"><span aria-hidden="true">⏱️</span><span><span data-t="coldNote"></span> <a href="/cad/guide/" style="color:var(--acc2)" data-t="guide"></a></span></p>
     <div class="grid" id="boardGrid"></div>
   </section>
 
@@ -188,7 +188,7 @@ footer ul{margin:8px 18px 0;line-height:1.9}
   var T = {
     ar: {
       doc: "3ENG CAD — محاكي Arduino و ESP32 والدوائر الإلكترونية أونلاين | 3ENG.s",
-      tagline: "المحاكي الهندسي بالعربية", home: "الرئيسية", courses: "الدورات", tools: "الحاسبات",
+      tagline: "المحاكي الهندسي بالعربية", guide: "دليل الاستخدام", guideBtn: "📖 دليل الاستخدام", home: "الرئيسية", courses: "الدورات", tools: "الحاسبات",
       kick: "مجاني • بالعربية • يعمل في المتصفح",
       h1: "برمج Arduino و ESP32 وصمّم دوائرك دون أي قطعة حقيقية",
       lead: "اختر اللوحة وابدأ كتابة الكود، وشاهد الـ LED والشاشات والحساسات تعمل أمامك. أو ارسم دائرة إلكترونية وتابع التيار والجهد لحظة بلحظة، ثم ركّبها على لوحة التجارب.",
@@ -207,7 +207,7 @@ footer ul{margin:8px 18px 0;line-height:1.9}
     },
     en: {
       doc: "3ENG CAD — Online Arduino, ESP32 and circuit simulator | 3ENG.s",
-      tagline: "Engineering simulator", home: "Home", courses: "Courses", tools: "Calculators",
+      tagline: "Engineering simulator", guide: "User guide", guideBtn: "📖 User guide (Arabic)", home: "Home", courses: "Courses", tools: "Calculators",
       kick: "Free • Arabic & English • Runs in your browser",
       h1: "Program Arduino and ESP32 and design circuits — no hardware needed",
       lead: "Pick a board and start coding, then watch LEDs, displays and sensors come alive. Or draw an electronic circuit, follow the current and voltage in real time, and build it on a breadboard.",

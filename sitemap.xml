@@ -616,6 +616,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.3engs.com/cad/guide/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.3engs.com/tools/ohms-law/</loc>
     <priority>0.7</priority>
   </url>

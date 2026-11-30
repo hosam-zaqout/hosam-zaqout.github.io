@@ -1611,6 +1611,7 @@ async function main() {
   entries.push({ loc: "/cad/circuit/", priority: 0.7 });
   entries.push({ loc: "/cad/breadboard/", priority: 0.7 });
   entries.push({ loc: "/cad/esp32/", priority: 0.7 });
+  entries.push({ loc: "/cad/guide/", priority: 0.6 });
   for (const t of TOOLS) {
     if (await writeFile(`tools/${t.slug}/index.html`, toolPage(t, all))) changed.push(`${SITE}/tools/${t.slug}/`);
     entries.push({ loc: `/tools/${t.slug}/`, priority: 0.7 });

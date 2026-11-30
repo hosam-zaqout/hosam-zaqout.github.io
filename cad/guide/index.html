@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام 3ENG CAD — محاكي Arduino و ESP32 خطوة بخطوة | 3ENG.s</title>
+<meta name="description" content="دليل استخدام 3ENG CAD بالعربية: اختيار اللوحة وتشغيل الكود، شاشة المنفذ التسلسلي، شبكات Wi-Fi في المحاكي، فتح صفحة اللوحة من الهاتف، وحل المشكلات الشائعة.">
+<link rel="canonical" href="https://www.3engs.com/cad/guide/">
+<link rel="icon" href="/logo.jpg">
+<meta name="theme-color" content="#F59E0B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3ENG.s">
+<meta property="og:url" content="https://www.3engs.com/cad/guide/">
+<meta property="og:title" content="دليل استخدام 3ENG CAD">
+<meta property="og:description" content="كل ما تحتاجه لبرمجة Arduino و ESP32 في المحاكي: من أول تشغيل حتى فتح صفحة اللوحة من هاتفك.">
+<meta property="og:image" content="https://www.3engs.com/img/cad/esp32.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"دليل استخدام 3ENG CAD","inLanguage":"ar","url":"https://www.3engs.com/cad/guide/","description":"خطوات استخدام محاكي Arduino و ESP32 في 3ENG CAD: اختيار اللوحة، التشغيل، شاشة المنفذ التسلسلي، شبكات Wi-Fi، وفتح صفحة اللوحة من الهاتف.","step":[{"@type":"HowToStep","name":"سجّل الدخول","text":"أنشئ حساباً مجانياً في 3ENG.s وسجّل الدخول."},{"@type":"HowToStep","name":"اختر اللوحة","text":"من صفحة 3ENG CAD اختر لوحة مثل ESP32 أو Arduino Uno فيُفتح المحرر بمثال جاهز."},{"@type":"HowToStep","name":"شغّل الكود","text":"اضغط زر التشغيل ▶️ وتابع النتيجة على اللوحة وفي شاشة المنفذ التسلسلي."}],"publisher":{"@id":"https://www.3engs.com/#organization"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GZJCYL5YM8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GZJCYL5YM8');</script><script src="/assets/track.js?v=1" defer></script>
+<script src="/assets/visit.js" defer></script>
+<style>
+:root{--bg:#0b1020;--card:#131a2e;--raise:#1a2340;--line:#232c47;--txt:#e9edf7;--mut:#98a2bf;--acc:#F59E0B;--acc2:#fbbf24;--ok:#34d399;--sky:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.9}
+a{color:var(--acc2)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:0 20px;height:60px;border-bottom:1px solid var(--line);background:#0b1020f2;backdrop-filter:blur(8px)}
+header a{color:inherit;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{font-size:1.15rem;font-weight:800;letter-spacing:.5px}
+.brand b span{color:var(--acc)}
+.spacer{flex:1}
+.top-links{display:flex;gap:18px;font-size:.9rem;color:var(--mut)}
+.top-links a:hover{color:var(--acc)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}
+nav.toc{position:sticky;top:76px;align-self:start;padding:24px 0;font-size:.88rem}
+nav.toc b{display:block;color:var(--mut);font-size:.78rem;margin-bottom:6px}
+nav.toc a{display:block;color:var(--mut);text-decoration:none;padding:4px 10px;border-inline-start:2px solid var(--line)}
+nav.toc a:hover{color:var(--acc2);border-color:var(--acc)}
+main{padding:30px 0 60px;min-width:0}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.35;margin-bottom:10px}
+.lead{color:#c8d0e4;font-size:1.05rem;margin-bottom:18px}
+.summary{background:#0f1a33;border:1px solid #1e3a6b;border-radius:14px;padding:14px 18px;margin-bottom:26px}
+.summary b{color:var(--sky)}
+section{padding-top:18px;margin-bottom:22px;scroll-margin-top:70px}
+h2{font-size:1.35rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--acc);color:#1a1200;font-size:.95rem;flex-shrink:0}
+h3{font-size:1.05rem;margin:14px 0 6px;color:var(--acc2)}
+p{margin-bottom:10px}
+ol,ul{margin:0 22px 12px}
+li{margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+.tip{border-color:#1f5f43;background:#0f2219}
+.tip b:first-child{color:var(--ok)}
+.warn{border-color:#6b4a12;background:#221a0b}
+.warn b:first-child{color:var(--acc2)}
+pre,code{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate}
+code{background:#0e1528;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:.88em}
+pre{display:block;text-align:left;background:#0e1528;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:.86rem;line-height:1.7;margin:8px 0 14px}
+pre code{background:none;border:0;padding:0}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+th{background:var(--raise);color:var(--acc2)}
+td code{white-space:nowrap}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--acc);color:#1a1200;font-weight:800;text-decoration:none;margin:6px 0 6px 8px}
+.go.alt{background:var(--raise);color:var(--txt);border:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:800}
+details p,details ul{margin-top:8px}
+footer{border-top:1px solid var(--line);padding:20px;color:var(--mut);font-size:.8rem;text-align:center}
+@media(max-width:860px){
+  .top-links{display:none}
+  .wrap{grid-template-columns:1fr;gap:0}
+  nav.toc{position:static;padding:16px 0 0}
+  nav.toc a{display:inline-block;border:1px solid var(--line);border-radius:8px;margin:0 0 6px 4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/cad/"><img src="/logo.jpg" alt="3ENG.s" width="34" height="34"><b>3ENG <span>CAD</span></b></a>
+  <div class="spacer"></div>
+  <nav class="top-links" aria-label="روابط"><a href="/cad/">ابدأ مشروعاً</a><a href="/cad/esp32/">محاكي ESP32 و Arduino</a><a href="/cad/circuit/">محاكي الدوائر</a><a href="/">الرئيسية</a></nav>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="محتويات الدليل">
+    <b>محتويات الدليل</b>
+    <a href="#start">١. البداية</a>
+    <a href="#editor">٢. المحرر والتشغيل</a>
+    <a href="#serial">٣. شاشة المنفذ التسلسلي</a>
+    <a href="#examples">٤. الأمثلة الجاهزة</a>
+    <a href="#wifi">٥. شبكات Wi-Fi في المحاكي</a>
+    <a href="#web">٦. فتح صفحة اللوحة</a>
+    <a href="#ap">٧. نقطة الوصول (Access Point)</a>
+    <a href="#quota">٨. الرصيد والحفظ</a>
+    <a href="#circuits">٩. محاكي الدوائر ولوحة التجارب</a>
+    <a href="#faq">١٠. حل المشكلات</a>
+  </nav>
+
+  <main>
+    <h1>دليل استخدام 3ENG CAD</h1>
+    <p class="lead">كل ما تحتاجه لبرمجة Arduino و ESP32 و Raspberry Pi Pico في المحاكي، من أول تشغيل حتى فتح صفحة اللوحة من هاتفك.</p>
+    <div class="summary"><b>✅ باختصار:</b> سجّل الدخول، واختر اللوحة من <a href="/cad/">صفحة 3ENG CAD</a>، ثم اضغط ▶️ للتشغيل. تتصل لوحة ESP32 في المحاكي بشبكة <span class="ltr"><code>3ENG.s-GUEST</code></span> المفتوحة وتصل إلى الإنترنت فعلياً، وعنوانها <span class="ltr"><code>192.168.4.15</code></span>.</div>
+
+    <section id="start">
+      <h2><span class="n">١</span>البداية</h2>
+      <ol>
+        <li><b>أنشئ حساباً مجانياً</b> في 3ENG.s أو سجّل الدخول. محاكي اللوحات يتطلب الدخول، أما محاكي الدوائر ولوحة التجارب فلا.</li>
+        <li><b>افتح <a href="/cad/">صفحة 3ENG CAD</a></b> واختر اللوحة من قسم «ابدأ مشروعاً جديداً»: ESP32 أو ESP32-C3 أو Arduino Uno أو Nano أو Mega أو Raspberry Pi Pico.</li>
+        <li>يُفتح المحرر بمثال «وميض LED» جاهز للتشغيل، فتعدّل عليه أو تبدأ من الصفر.</li>
+      </ol>
+      <div class="card warn"><b>⏱️ أول فتح:</b> إذا لم يستخدم أحد المحاكي منذ مدة، يحتاج الخادم إلى نحو دقيقة ليعمل، وتظهر لك شاشة انتظار بعدّاد. بعد ذلك يعمل فوراً، فلا تغلق الصفحة.</div>
+      <a class="go" href="/cad/">اختر لوحتك الآن</a>
+    </section>
+
+    <section id="editor">
+      <h2><span class="n">٢</span>المحرر والتشغيل</h2>
+      <p>تنقسم الشاشة إلى جزأين: <b>محرر الكود</b> و<b>لوحة الدائرة</b> التي تظهر فيها اللوحة والقطع الموصولة بها (LED، أزرار، حساسات، شاشات…).</p>
+      <ul>
+        <li><b>التشغيل ▶️:</b> يترجم الكود (Compile) ثم يشغّله على اللوحة الافتراضية. أول ترجمة لكود جديد على ESP32 قد تستغرق وقتاً أطول من Arduino.</li>
+        <li><b>الإيقاف ⏹️:</b> يوقف المحاكاة. بعد أي تعديل في الكود أوقف المحاكاة ثم شغّلها من جديد.</li>
+        <li><b>إضافة القطع:</b> أضف القطع من قائمة العناصر، ثم صِل الأسلاك بسحبها من رِجل إلى أخرى. يمكنك الضغط على القطعة لتغيير خصائصها (لون الـ LED، قيمة المقاومة…).</li>
+        <li><b>التفاعل أثناء التشغيل:</b> اضغط الأزرار وحرّك المقاومات المتغيرة وغيّر قيم الحساسات وشاهد النتيجة مباشرة.</li>
+        <li><b>↗ نافذة مستقلة:</b> لفتح المحاكي في نافذة كاملة، و«عربي / English» لتغيير لغة الواجهة.</li>
+      </ul>
+    </section>
+
+    <section id="serial">
+      <h2><span class="n">٣</span>شاشة المنفذ التسلسلي (Serial Monitor)</h2>
+      <p>تعرض ما تطبعه اللوحة بالأمر <span class="ltr"><code>Serial.print</code></span>، وتسمح لك بإرسال نص إلى اللوحة. اجعل السرعة في الكود <span class="ltr"><code>115200</code></span> كما في الأمثلة:</p>
+<pre><code>void setup() {
+  Serial.begin(115200);
+  Serial.println("Hello from 3ENG CAD");
+}</code></pre>
+      <p>عند تشغيل ESP32 تظهر في البداية سطور من نظام اللوحة نفسه، منها سطر الاتصال بالشبكة:</p>
+<pre><code>I (800) wifi:connected with 3ENG.s-GUEST, aid = 1, channel 6</code></pre>
+    </section>
+
+    <section id="examples">
+      <h2><span class="n">٤</span>الأمثلة الجاهزة</h2>
+      <p>اضغط زر <b>📚 أمثلة جاهزة</b> في أعلى محاكي اللوحات. الأمثلة مصنّفة (أساسيات، حساسات، شاشات، محركات، اتصال وإنترنت الأشياء، نقطة الوصول، مشاريع) ويمكنك البحث فيها أو تصفيتها حسب اللوحة. اضغط المثال لفتحه ثم ▶️ لتشغيله.</p>
+      <div class="card tip"><b>💡 ميزة:</b> الأمثلة الجاهزة، وأي كود مطابق لكود تُرجم سابقاً، تعمل فوراً ولا تُحسب من رصيدك الأسبوعي.</div>
+    </section>
+
+    <section id="wifi">
+      <h2><span class="n">٥</span>شبكات Wi-Fi في المحاكي</h2>
+      <p>تبثّ اللوحة الافتراضية أربع شبكات مفتوحة دون كلمة مرور. هذه هي الأسماء التي تظهر عند البحث عن الشبكات (<span class="ltr"><code>WiFi.scanNetworks()</code></span>):</p>
+      <table>
+        <thead><tr><th>اسم الشبكة</th><th>القناة</th><th>قوة الإشارة</th><th>ملاحظة</th></tr></thead>
+        <tbody>
+          <tr><td><code>3ENG.s-GUEST</code></td><td>6</td><td><span class="ltr">-20 dBm</span></td><td>الشبكة الأساسية، اتصل بها</td></tr>
+          <tr><td><code>3ENG.s-Lab-01</code></td><td>1</td><td><span class="ltr">-25 dBm</span></td><td>تظهر في البحث</td></tr>
+          <tr><td><code>3ENG-Home</code></td><td>5</td><td><span class="ltr">-30 dBm</span></td><td>تظهر في البحث</td></tr>
+          <tr><td><code>3ENG-Class</code></td><td>10</td><td><span class="ltr">-40 dBm</span></td><td>تظهر في البحث</td></tr>
+        </tbody>
+      </table>
+      <p>للاتصال اكتب اسم الشبكة الأساسية دون كلمة مرور:</p>
+<pre><code>#include &lt;WiFi.h&gt;
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin("3ENG.s-GUEST", "");
+  while (WiFi.status() != WL_CONNECTED) { delay(300); Serial.print("."); }
+  Serial.print("\nIP: ");
+  Serial.println(WiFi.localIP());   // 192.168.4.15
+}
+void loop() {}</code></pre>
+      <div class="card tip"><b>💡 لا تقلق من اسم شبكتك:</b> إذا كتبت في الكود اسم شبكة بيتك أو أي اسم آخر، يحوّله المحاكي تلقائياً إلى إحدى شبكاته وتتصل اللوحة دون تعديل. الأكواد القديمة التي تستخدم <span class="ltr"><code>Velxio-GUEST</code></span> أو <span class="ltr"><code>Wokwi-GUEST</code></span> تعمل أيضاً.</div>
+      <h3>الإنترنت الحقيقي</h3>
+      <p>اللوحة تصل إلى الإنترنت فعلياً: يمكنك الاتصال بوسيط MQTT عام (مثل <span class="ltr"><code>broker.hivemq.com</code></span> على المنفذ <span class="ltr"><code>1883</code></span>) أو طلب صفحات HTTP. جرّب مثال «الاتصال عبر Wi-Fi و MQTT» من الأمثلة الجاهزة.</p>
+      <table>
+        <thead><tr><th>المعلومة</th><th>القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>عنوان اللوحة (IP)</td><td><code>192.168.4.15</code></td></tr>
+          <tr><td>البوابة (Gateway)</td><td><code>192.168.4.2</code></td></tr>
+          <tr><td>قناع الشبكة</td><td><code>255.255.255.0</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="web">
+      <h2><span class="n">٦</span>فتح صفحة الويب التي تعرضها اللوحة</h2>
+      <p>إذا شغّلت خادم ويب على ESP32 (مثل أمثلة «التحكم بـ LED من صفحة ويب» و«محطة طقس على الويب») فلديك طريقتان لفتح صفحته:</p>
+      <h3>أ) من داخل المحاكي (الأسهل)</h3>
+      <p>بعد اتصال اللوحة بالشبكة تظهر أيقونة الـ Wi-Fi على اللوحة؛ اضغطها لفتح صفحة اللوحة (العنوان <span class="ltr"><code>192.168.4.15</code></span>) عبر بوابة المحاكي.</p>
+      <h3>ب) من جهازك وهاتفك: 🔌 شبكتي المحلية (مجاناً)</h3>
+      <ol>
+        <li>اضغط زر <b>🔌 شبكتي المحلية</b> في أعلى المحاكي، ونزّل برنامج <b>3ENG Gateway</b> وشغّله (ويندوز).</li>
+        <li>اضغط «اتصال» وانتظر رسالة «متصل بالبرنامج».</li>
+        <li>شغّل المحاكاة ▶️. إن كانت تعمل من قبل فأوقفها ثم شغّلها من جديد.</li>
+        <li>افتح صفحة اللوحة من حاسوبك على <span class="ltr"><code>http://localhost:9080</code></span>، أو من هاتفك المتصل بالشبكة نفسها على <span class="ltr"><code>http://&lt;عنوان حاسوبك&gt;:9080</code></span>.</li>
+      </ol>
+      <div class="card warn"><b>🛡️ تنبيه المتصفح أو ويندوز:</b> البرنامج جديد، لذلك قد يظهر تنبيه بأن الملف «غير شائع التنزيل»، فاختر «الاحتفاظ» (Keep). وإذا ظهرت رسالة «Windows protected your PC» فاضغط «More info» ثم «Run anyway».</div>
+    </section>
+
+    <section id="ap">
+      <h2><span class="n">٧</span>نقطة الوصول (Access Point)</h2>
+      <p>عندما يُنشئ الكود شبكة بنفسه بالأمر <span class="ltr"><code>WiFi.softAP</code></span>، وكان 3ENG Gateway متصلاً، يشغّل البرنامج على حاسوبك شبكة Wi-Fi حقيقية <b>بالاسم وكلمة المرور نفسيهما</b> المكتوبين في الكود:</p>
+<pre><code>WiFi.softAP("3ENG.S", "12345678");   // كلمة المرور 8 أحرف على الأقل</code></pre>
+      <ol>
+        <li>اتصل بهذه الشبكة من هاتفك.</li>
+        <li>افتح <span class="ltr"><code>http://192.168.137.1:9080</code></span>.</li>
+        <li>عند قطع الاتصال أو إغلاق البرنامج يعيد ويندوز إعدادات نقطة الاتصال السابقة.</li>
+      </ol>
+      <p>ابدأ بمثال «نقطة الوصول (Access Point) — المثال الأساسي» من قسم 📶 في الأمثلة الجاهزة.</p>
+    </section>
+
+    <section id="quota">
+      <h2><span class="n">٨</span>الرصيد والحفظ</h2>
+      <ul>
+        <li><b>الخطة المجانية:</b> 20 ترجمة أسبوعياً، ويتجدّد الرصيد يوم الاثنين. الرصيد المتبقي ظاهر أعلى المحاكي.</li>
+        <li><b>الكود المكرر مجاني:</b> أي كود تُرجم سابقاً (منك أو من غيرك) يعمل من الذاكرة دون أن يُحسب، حتى بعد نفاد الرصيد.</li>
+        <li><b>⭐ الأدوات المتقدمة:</b> حد أعلى للترجمة (200 أسبوعياً)، مع حفظ المشاريع وتصديرها في محاكي الدوائر ولوحة التجارب، وتقارير PDF للحاسبات.</li>
+      </ul>
+    </section>
+
+    <section id="circuits">
+      <h2><span class="n">٩</span>محاكي الدوائر ولوحة التجارب</h2>
+      <ul>
+        <li><b><a href="/cad/circuit/">محاكي الدوائر الإلكترونية</a>:</b> ارسم الدائرة من لوحة العناصر أو افتح دائرة من «دوائر جاهزة»، وشاهد التيار والجهد يتحركان مباشرة. لا يحتاج إلى تسجيل دخول.</li>
+        <li><b><a href="/cad/breadboard/">لوحة التجارب</a>:</b> ركّب القطع والأسلاك كما في المختبر، ومرّر الفأرة على أي ثقب لقراءة جهده. تدعم شرائح 74xx المنطقية.</li>
+        <li><b><a href="/tools/boolean-simplifier/">تبسيط الدوال المنطقية</a>:</b> اكتب الدالة لتحصل على خريطة كارنو وجدول الحقيقة، ثم افتحها في المحاكي أو ركّبها على لوحة التجارب بضغطة.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2><span class="n">١٠</span>حل المشكلات الشائعة</h2>
+      <details><summary>شاشة الانتظار طالت ولم يفتح المحاكي</summary><p>أول فتح بعد التوقف يستغرق نحو دقيقة. إذا تجاوز الانتظار خمس دقائق فأعد تحميل الصفحة، وإن تكررت المشكلة راسلنا.</p></details>
+      <details><summary>فشلت الترجمة (Compilation failed)</summary><ul><li>اقرأ رسالة الخطأ أسفل المحرر؛ تشير غالباً إلى السطر الذي فيه الخطأ.</li><li>تأكد من اختيار اللوحة الصحيحة: كود ESP32 لا يعمل على Arduino Uno.</li><li>إن استخدمت مكتبة غير شائعة فقد لا تكون متاحة في المحاكي.</li></ul></details>
+      <details><summary>اللوحة لا تتصل بالـ Wi-Fi</summary><p>استخدم <span class="ltr"><code>WiFi.begin("3ENG.s-GUEST", "");</code></span> دون كلمة مرور، وتأكد من وجود <span class="ltr"><code>#include &lt;WiFi.h&gt;</code></span>. انتظر بضع ثوانٍ؛ الاتصال الأول قد يتأخر قليلاً.</p></details>
+      <details><summary>لا تفتح صفحة اللوحة من هاتفي</summary><p>تأكد أن 3ENG Gateway متصل قبل تشغيل المحاكاة، وأن الهاتف على شبكة الحاسوب نفسها، واستخدم عنوان الحاسوب (وليس <span class="ltr"><code>localhost</code></span>) مع المنفذ <span class="ltr"><code>9080</code></span>. قد يحتاج جدار الحماية في ويندوز إلى السماح للبرنامج.</p></details>
+      <details><summary>انتهى رصيدي الأسبوعي</summary><p>الأمثلة الجاهزة والكود المترجم سابقاً يعملان دون رصيد. يتجدّد الرصيد يوم الاثنين، أو اشترك في الأدوات المتقدمة للحصول على حد أعلى.</p></details>
+      <a class="go" href="/cad/">ابدأ مشروعاً جديداً</a><a class="go alt" href="https://wa.me/970592753159" rel="nofollow">استفسار عبر واتساب</a>
+    </section>
+  </main>
+</div>
+<footer>3ENG CAD — منصة <a href="/">3ENG.s</a> • محركات المحاكاة مفتوحة المصدر: CircuitJS1 (GPL v2) و Velxio (AGPL v3)</footer>
+</body>
+</html>
