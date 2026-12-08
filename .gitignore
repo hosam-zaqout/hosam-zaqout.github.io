@@ -8,3 +8,4 @@ firebase-debug.log
 # 🔒 المصدر المقروء للكود المعقّد (obfuscate.mjs) — على الجهاز فقط، لا يُرفع
 src/
 .playwright-mcp/
+linkedin/
