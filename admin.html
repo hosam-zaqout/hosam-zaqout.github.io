@@ -957,7 +957,7 @@ async function loadCourses(){
   document.getElementById('cc').textContent=window._courses.length;
   const el=document.getElementById('courseList');
   if(!window._courses.length){el.innerHTML='<p style="color:var(--mt);text-align:center;padding:30px">لا توجد دورات</p>';return;}
-  el.innerHTML=window._courses.map(c=>`<div class="irow"><div class="iemoji">${c.emoji||'🎓'}</div><div class="iinfo"><div class="ititle">${c.title||''}${c.unlisted?' <span style="font-size:.7rem;color:var(--p)">🔒 مخفي</span>':''}</div><div class="imeta">${c.category||''} • $${c.price||0}${c.oldPrice?` <span style="text-decoration:line-through;color:var(--mt);font-size:.7rem">$${c.oldPrice}</span>`:''}${c.imageUrl?' • <span style="color:var(--ok)">🖼️</span>':''}${c.videoUrl?' • <span style="color:var(--ac)">▶️</span>':''}</div></div><div class="iacts">${moveBtns('courses','_courses',c.id,'loadCourses')}<button class="btn-edit" title="نسخ رابط الصفحة" onclick="copyItemLink('courses','${c.id}')">🔗 رابط الشراء</button><button class="btn-edit" title="نسخ رابط المحاضرات (للمشتركين)" onclick="copyLearnLink('courses','${c.id}')">🎬 رابط المشتركين</button><button class="btn-edit" onclick="editItem('course','${c.id}')">✏️</button><button class="btn-del" onclick="delItem('courses','${c.id}',loadCourses)">🗑️</button></div></div>`).join('');
+  el.innerHTML=window._courses.map(c=>`<div class="irow"><div class="iemoji">${c.emoji||'🎓'}</div><div class="iinfo"><div class="ititle">${c.title||''}${c.unlisted?' <span style="font-size:.7rem;color:var(--p)">🔒 مخفي</span>':''}</div><div class="imeta">${c.category||''} • $${c.price||0}${c.oldPrice?` <span style="text-decoration:line-through;color:var(--mt);font-size:.7rem">$${c.oldPrice}</span>`:''}${c.imageUrl?' • <span style="color:var(--ok)">🖼️</span>':''}${c.videoUrl?' • <span style="color:var(--ac)">▶️</span>':''}</div></div><div class="iacts">${moveBtns('courses','_courses',c.id,'loadCourses')}<button class="btn-edit" title="نسخ رابط الصفحة" onclick="copyItemLink('courses','${c.id}')">🔗 رابط الشراء</button><a class="btn-edit" style="text-decoration:none" title="افتح صفحة المحاضرات زي ما بيشوفها الطالب" href="/learn/?item=courses:${c.id}" target="_blank" rel="noopener">👁️ معاينة</a><button class="btn-edit" title="نسخ رابط المحاضرات (للمشتركين)" onclick="copyLearnLink('courses','${c.id}')">🎬 رابط المشتركين</button><button class="btn-edit" onclick="editItem('course','${c.id}')">✏️</button><button class="btn-del" onclick="delItem('courses','${c.id}',loadCourses)">🗑️</button></div></div>`).join('');
 }
 window.loadCourses=loadCourses;
 
@@ -1025,7 +1025,7 @@ async function loadSectionItems(){
   if(!items.length){el.innerHTML='<p style="color:var(--mt);text-align:center;padding:30px">لا توجد عناصر</p>';return;}
   const art=curSectionIsArticles();
   if(art)items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));else items.sort(byOrder);
-  el.innerHTML=items.map(i=>`<div class="irow"><div class="iemoji">${i.emoji||(art?'📝':'•')}</div><div class="iinfo"><div class="ititle">${i.title||''}${i.unlisted?' <span style="font-size:.7rem;color:var(--p)">🔒 مخفي</span>':''}</div><div class="imeta">${art?`${i.hidden?'<span style="color:var(--p)">📄 مسودة</span>':'<span style="color:var(--ok)">✅ منشور</span>'} • ${i.createdAt?.toDate?.()?.toLocaleDateString('ar')||''} • ⏱ ${window.md3?md3.readingMinutes(i.body):1} د`:`${i.price?'$'+i.price:'مجاني'}${fileBadge(i)}`}${i.imageUrl?' • <span style="color:var(--ok)">🖼️</span>':''}</div></div><div class="iacts">${art?'':moveBtns('section_items','_curSectionItems',i.id,'loadSectionItems')}<button class="btn-edit" title="نسخ رابط صفحة العنصر" onclick="copySecItemLink('${i.id}')">🔗 رابط الشراء</button>${!art&&!isFreeItem(i)?`<button class="btn-edit" title="نسخ رابط المحاضرات (للمشتركين)" onclick="copyLearnLink('section_items','${i.id}')">🎬 رابط المشتركين</button>`:''}<button class="btn-edit" onclick="editSectionItem('${i.id}')">✏️</button><button class="btn-del" onclick="delSectionItem('${i.id}')">🗑️</button></div></div>`).join('');
+  el.innerHTML=items.map(i=>`<div class="irow"><div class="iemoji">${i.emoji||(art?'📝':'•')}</div><div class="iinfo"><div class="ititle">${i.title||''}${i.unlisted?' <span style="font-size:.7rem;color:var(--p)">🔒 مخفي</span>':''}</div><div class="imeta">${art?`${i.hidden?'<span style="color:var(--p)">📄 مسودة</span>':'<span style="color:var(--ok)">✅ منشور</span>'} • ${i.createdAt?.toDate?.()?.toLocaleDateString('ar')||''} • ⏱ ${window.md3?md3.readingMinutes(i.body):1} د`:`${i.price?'$'+i.price:'مجاني'}${fileBadge(i)}`}${i.imageUrl?' • <span style="color:var(--ok)">🖼️</span>':''}</div></div><div class="iacts">${art?'':moveBtns('section_items','_curSectionItems',i.id,'loadSectionItems')}<button class="btn-edit" title="نسخ رابط صفحة العنصر" onclick="copySecItemLink('${i.id}')">🔗 رابط الشراء</button>${!art&&!isFreeItem(i)?`<a class="btn-edit" style="text-decoration:none" title="افتح صفحة المحاضرات زي ما بيشوفها الطالب" href="/learn/?item=section_items:${i.id}" target="_blank" rel="noopener">👁️ معاينة</a><button class="btn-edit" title="نسخ رابط المحاضرات (للمشتركين)" onclick="copyLearnLink('section_items','${i.id}')">🎬 رابط المشتركين</button>`:''}<button class="btn-edit" onclick="editSectionItem('${i.id}')">✏️</button><button class="btn-del" onclick="delSectionItem('${i.id}')">🗑️</button></div></div>`).join('');
 }
 window.loadSectionItems=loadSectionItems;
 // 🎬 رابط صفحة المحاضرات الخاصة (بيفتح للمشترك أو صاحب الكود أو الإيميل المسموح)
@@ -2184,7 +2184,9 @@ window.saveModal=async()=>{
   if(document.getElementById('m-workshopId'))data.workshopId=g('m-workshopId');
   const afterMsg=document.getElementById('m-afterMsg')?g('m-afterMsg').trim().slice(0,2000):null;
   const hasLs=!!document.getElementById('lsList');
-  const lessons=hasLs?window._lessons.map(l=>({lid:l.lid||Math.random().toString(36).slice(2,10),spec:String(l.spec||'').slice(0,20000),lang:l.type==='assignment'||l.type==='quiz'?(l.lang||'Arduino'):'',title:String(l.title||'').trim().slice(0,200),type:l.type||'video',section:String(l.section||'').trim().slice(0,120),link:String(l.link||'').trim().slice(0,600),desc:String(l.desc||'').trim().slice(0,3000),video:String(l.video||'').trim().slice(0,500),dur:Math.round(Number(l.dur)||0),files:(l.files||[]).filter(f=>f&&f.url).map(f=>({name:String(f.name||'ملف').slice(0,120),url:f.url}))})).filter(l=>l.title||l.video||l.link||l.files.length):null;
+  const lessons=hasLs?window._lessons.map(l=>({lid:l.lid||Math.random().toString(36).slice(2,10),spec:String(l.spec||'').slice(0,20000),lang:l.type==='assignment'||l.type==='quiz'?(l.lang||'Arduino'):'',title:String(l.title||'').trim().slice(0,200),type:l.type||'video',section:String(l.section||'').trim().slice(0,120),link:String(l.link||'').trim().slice(0,600),desc:String(l.desc||'').trim().slice(0,3000),video:String(l.video||'').trim().slice(0,500),dur:Math.round(Number(l.dur)||0),files:(l.files||[]).filter(f=>f&&f.url).map(f=>({name:String(f.name||'ملف').slice(0,120),url:f.url}))})).filter(l=>l.title||l.video||l.link||l.desc||l.spec||l.files.length):null;
+  const lsDropped=hasLs?window._lessons.length-lessons.length:0;
+  const sections=hasLs?lsSections().map(x=>String(x||'').trim().slice(0,120)).filter(Boolean).slice(0,200):null;
   const allowEmails=document.getElementById('m-allowEmails')?[...new Set(g('m-allowEmails').split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)))].slice(0,500):null;
   if(hasLs)data.lessonsOutline=lessons.map(l=>l.title||'محاضرة');
   const accessCode=document.getElementById('m-accessCode')?g('m-accessCode').trim().slice(0,40):null;
@@ -2201,9 +2203,11 @@ window.saveModal=async()=>{
       await setDoc(ref,data,{merge:true});
       if('fileUrl' in data)await deleteDoc(doc(db,'private_files',colMap[type]+'__'+ref.id));
     }
-    if(afterMsg!==null&&!isFreeItem(data))await setDoc(doc(db,'private_files',colMap[type]+'__'+ref.id),{message:afterMsg,...(lessons?{lessons}:{}),...(allowEmails?{allowEmails}:{}),...(accessCode!==null?{accessCode}:{}),col:colMap[type],title:data.title||'',updatedAt:serverTimestamp()},{merge:true});
+    if((afterMsg!==null||hasLs)&&!isFreeItem(data))await setDoc(doc(db,'private_files',colMap[type]+'__'+ref.id),{...(afterMsg!==null?{message:afterMsg}:{}),...(lessons?{lessons,sections}:{}),...(allowEmails?{allowEmails}:{}),...(accessCode!==null?{accessCode}:{}),col:colMap[type],title:data.title||'',updatedAt:serverTimestamp()},{merge:true});
   }catch(e){console.error(e);toast('⚠️ فشل الحفظ: '+e.message,'err');return;}
-  closeModal(); toast('✅ تم الحفظ!');
+  closeModal();
+  if(hasLs&&lessons.length&&isFreeItem(data))toast('⚠️ انحفظ العنصر، بس محتوى الدورة ما انحفظ لأنه مجاني (السعر 0) — حط سعر عشان ينحفظ','err');
+  else toast(lsDropped?`✅ تم الحفظ — وانحذف ${lsDropped} عنصر فاضي (بدون عنوان ولا محتوى)`:'✅ تم الحفظ!');
   if(reloads[type])reloads[type]();
 };
 
@@ -2223,7 +2227,7 @@ async function loadPrivateFileUrl(type,id){
     const inp=document.getElementById('m-fileUrl');
     if(snap.exists()&&inp&&!inp.value)inp.value=snap.data().fileUrl||'';
     const am=document.getElementById('m-afterMsg');if(snap.exists()&&am)am.value=snap.data().message||'';
-    if(snap.exists()&&document.getElementById('lsList')){window._lessons=JSON.parse(JSON.stringify(snap.data().lessons||[]));window._lsOpen=new Set();window._lsSecs=[];lsRender();}
+    if(snap.exists()&&document.getElementById('lsList')){window._lessons=JSON.parse(JSON.stringify(snap.data().lessons||[]));window._lsOpen=new Set();window._lsSecs=(snap.data().sections||[]).filter(x=>x&&!window._lessons.some(l=>(l.section||'')===x));lsRender();}
     const ae=document.getElementById('m-allowEmails');if(snap.exists()&&ae)ae.value=(snap.data().allowEmails||[]).join('\n');
     const ac=document.getElementById('m-accessCode');if(snap.exists()&&ac)ac.value=snap.data().accessCode||'';
   }catch(e){console.error(e);}
