@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"دليل استخدام 3ENG CAD","inLanguage":"ar","url":"https://www.3engs.com/cad/guide/","description":"خطوات استخدام محاكي Arduino و ESP32 في 3ENG CAD: اختيار اللوحة، التشغيل، شاشة المنفذ التسلسلي، شبكات Wi-Fi، وفتح صفحة اللوحة من الهاتف.","step":[{"@type":"HowToStep","name":"سجّل الدخول","text":"أنشئ حساباً مجانياً في 3ENG.s وسجّل الدخول."},{"@type":"HowToStep","name":"اختر اللوحة","text":"من صفحة 3ENG CAD اختر لوحة مثل ESP32 أو Arduino Uno فيُفتح المحرر بمثال جاهز."},{"@type":"HowToStep","name":"شغّل الكود","text":"اضغط زر التشغيل ▶️ وتابع النتيجة على اللوحة وفي شاشة المنفذ التسلسلي."}],"publisher":{"@id":"https://www.3engs.com/#organization"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل 3ENG CAD مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. محاكي الدوائر ولوحة التجارب مجانيان دون تسجيل، ومحاكي اللوحات مجاني بحساب (20 ترجمة أسبوعياً، و40 للطالب بعد التحقق)، والأمثلة الجاهزة والكود المترجم سابقاً لا تُحسب من الرصيد."}}, {"@type": "Question", "name": "هل أحتاج إلى تثبيت برنامج؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، كل الأدوات تعمل في المتصفح على الحاسوب أو الجهاز اللوحي. برنامج 3ENG Gateway اختياري فقط لفتح صفحة اللوحة من الهاتف عبر شبكتك المحلية (ويندوز)."}}, {"@type": "Question", "name": "ما اللوحات المدعومة؟", "acceptedAnswer": {"@type": "Answer", "text": "ESP32 و ESP32-C3 و Arduino Uno و Arduino Nano و Arduino Mega و Raspberry Pi Pico. اتصال Wi-Fi متاح على ESP32 العادية."}}, {"@type": "Question", "name": "هل الواجهة بالعربية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، الواجهة والأمثلة والدليل بالعربية، ويمكن التبديل إلى الإنجليزية."}}, {"@type": "Question", "name": "هل تتصل اللوحة الافتراضية بالإنترنت فعلاً؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، تتصل ESP32 بشبكة 3ENG.s-GUEST المفتوحة وتصل إلى الإنترنت، فتعمل مع وسطاء MQTT العامة وطلبات HTTP، ويمكن فتح خادم الويب الذي تشغّله اللوحة."}}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GZJCYL5YM8"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GZJCYL5YM8');</script><script src="/assets/track.js?v=1" defer></script>
 <script src="/assets/visit.js" defer></script>
@@ -91,6 +92,7 @@ footer{border-top:1px solid var(--line);padding:20px;color:var(--mut);font-size:
 <div class="wrap">
   <nav class="toc" aria-label="محتويات الدليل">
     <b>محتويات الدليل</b>
+    <a href="#about">٠. ما هو 3ENG CAD؟</a>
     <a href="#start">١. البداية</a>
     <a href="#editor">٢. المحرر والتشغيل</a>
     <a href="#serial">٣. شاشة المنفذ التسلسلي</a>
@@ -100,13 +102,23 @@ footer{border-top:1px solid var(--line);padding:20px;color:var(--mut);font-size:
     <a href="#ap">٧. نقطة الوصول (Access Point)</a>
     <a href="#quota">٨. الرصيد والحفظ</a>
     <a href="#circuits">٩. محاكي الدوائر ولوحة التجارب</a>
-    <a href="#faq">١٠. حل المشكلات</a>
+    <a href="#faq">١٠. الأسئلة الشائعة</a>
   </nav>
 
   <main>
     <h1>دليل استخدام 3ENG CAD</h1>
     <p class="lead">كل ما تحتاجه لبرمجة Arduino و ESP32 و Raspberry Pi Pico في المحاكي، من أول تشغيل حتى فتح صفحة اللوحة من هاتفك.</p>
     <div class="summary"><b>✅ باختصار:</b> سجّل الدخول، واختر اللوحة من <a href="/cad/">صفحة 3ENG CAD</a>، ثم اضغط ▶️ للتشغيل. تتصل لوحة ESP32 في المحاكي بشبكة <span class="ltr"><code>3ENG.s-GUEST</code></span> المفتوحة وتصل إلى الإنترنت فعلياً، وعنوانها <span class="ltr"><code>192.168.4.15</code></span>.</div>
+
+    <section id="about">
+      <h2><span class="n">٠</span>ما هو 3ENG CAD؟</h2>
+      <p><b>3ENG CAD</b> مجموعة أدوات محاكاة إلكترونية مجانية بالعربية والإنجليزية تعمل في المتصفح دون تثبيت، من منصة <a href="/">3ENG.s</a>. تضم ثلاث أدوات:</p>
+      <ul>
+        <li><b><a href="/cad/esp32/">محاكي اللوحات</a>:</b> برمجة ESP32 و ESP32-C3 و Arduino Uno و Nano و Mega و Raspberry Pi Pico وتشغيل الكود على لوحة افتراضية مع القطع والحساسات والشاشات، واتصال Wi-Fi حقيقي بالإنترنت (MQTT و HTTP وخادم ويب على اللوحة)، و52 مثالاً جاهزاً.</li>
+        <li><b><a href="/cad/circuit/">محاكي الدوائر الإلكترونية</a>:</b> رسم الدائرة ومشاهدة التيار والجهد مباشرة، مع 87 عنصراً ومكتبة من 67 دائرة جاهزة مشروحة في ستة أقسام منها مضخمات العمليات.</li>
+        <li><b><a href="/cad/breadboard/">لوحة التجارب (Breadboard)</a>:</b> تركيب المقاومات والـ LED والأزرار والترانزستورات وشرائح 74xx المنطقية كما في المختبر، وقراءة جهد أي ثقب.</li>
+      </ul>
+    </section>
 
     <section id="start">
       <h2><span class="n">١</span>البداية</h2>
@@ -238,7 +250,14 @@ void loop() {}</code></pre>
     </section>
 
     <section id="faq">
-      <h2><span class="n">١٠</span>حل المشكلات الشائعة</h2>
+      <h2><span class="n">١٠</span>الأسئلة الشائعة وحل المشكلات</h2>
+      <h3>أسئلة عامة</h3>
+      <details><summary>هل 3ENG CAD مجاني؟</summary><p>نعم. محاكي الدوائر ولوحة التجارب مجانيان دون تسجيل، ومحاكي اللوحات مجاني بحساب (20 ترجمة أسبوعياً، و40 للطالب بعد التحقق)، والأمثلة الجاهزة والكود المترجم سابقاً لا تُحسب من الرصيد.</p></details>
+      <details><summary>هل أحتاج إلى تثبيت برنامج؟</summary><p>لا، كل الأدوات تعمل في المتصفح على الحاسوب أو الجهاز اللوحي. برنامج 3ENG Gateway اختياري فقط لفتح صفحة اللوحة من الهاتف عبر شبكتك المحلية (ويندوز).</p></details>
+      <details><summary>ما اللوحات المدعومة؟</summary><p>ESP32 و ESP32-C3 و Arduino Uno و Arduino Nano و Arduino Mega و Raspberry Pi Pico. اتصال Wi-Fi متاح على ESP32 العادية.</p></details>
+      <details><summary>هل الواجهة بالعربية؟</summary><p>نعم، الواجهة والأمثلة والدليل بالعربية، ويمكن التبديل إلى الإنجليزية.</p></details>
+      <details><summary>هل تتصل اللوحة الافتراضية بالإنترنت فعلاً؟</summary><p>نعم، تتصل ESP32 بشبكة 3ENG.s-GUEST المفتوحة وتصل إلى الإنترنت، فتعمل مع وسطاء MQTT العامة وطلبات HTTP، ويمكن فتح خادم الويب الذي تشغّله اللوحة.</p></details>
+      <h3>مشكلات التشغيل</h3>
       <details><summary>شاشة الانتظار طالت ولم يفتح المحاكي</summary><p>أول فتح بعد التوقف يستغرق نحو دقيقة. إذا تجاوز الانتظار خمس دقائق فأعد تحميل الصفحة، وإن تكررت المشكلة راسلنا.</p></details>
       <details><summary>فشلت الترجمة (Compilation failed)</summary><ul><li>اقرأ رسالة الخطأ أسفل المحرر؛ تشير غالباً إلى السطر الذي فيه الخطأ.</li><li>تأكد من اختيار اللوحة الصحيحة: كود ESP32 لا يعمل على Arduino Uno.</li><li>إن استخدمت مكتبة غير شائعة فقد لا تكون متاحة في المحاكي.</li></ul></details>
       <details><summary>اللوحة لا تتصل بالـ Wi-Fi</summary><p>استخدم <span class="ltr"><code>WiFi.begin("3ENG.s-GUEST", "");</code></span> دون كلمة مرور، وتأكد من وجود <span class="ltr"><code>#include &lt;WiFi.h&gt;</code></span>. انتظر بضع ثوانٍ؛ الاتصال الأول قد يتأخر قليلاً.</p></details>
