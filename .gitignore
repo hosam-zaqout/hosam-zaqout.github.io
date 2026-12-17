@@ -9,3 +9,5 @@ firebase-debug.log
 src/
 .playwright-mcp/
 linkedin/
+session-summary-*.md
+tutorials/

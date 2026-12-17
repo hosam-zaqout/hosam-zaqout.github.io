@@ -1440,17 +1440,26 @@ exports.registerWorkshopBuyer = onDocumentWritten(
 // الصلاحية: أدمن، أو إيميل مؤكَّد بقائمة المسموح لهم، أو طلب مدفوع فيه العنصر (بالحساب أو الإيميل المؤكَّد أو رابط الطلب الخاص)
 // ─────────────────────────────────────────────
 // 🎬 Bunny Stream: خانة الفيديو تقبل Video ID أو رابط mediadelivery — رابط موقّع مؤقت (6 ساعات)
+// كل دورة إلها مكتبتها: bunny_libs/{col}__{id} = {libraryId, apiKey, tokenKey} (للسيرفر بس — القواعد بتمنع المتصفح).
+// الدورات اللي ما إلها مكتبة بتضل على المكتبة القديمة المشتركة (BUNNY_LIBRARY + BUNNY_TOKEN_KEY).
 const BUNNY_LIBRARY = "795609";
 const BUNNY_TOKEN_KEY = defineSecret("BUNNY_TOKEN_KEY");
-function bunnyEmbed(videoId) {
+function bunnyEmbed(videoId, lib) {
+  const libraryId = lib && lib.tokenKey ? lib.libraryId : BUNNY_LIBRARY;
+  const key = lib && lib.tokenKey ? lib.tokenKey : BUNNY_TOKEN_KEY.value();
   const expires = Math.floor(Date.now() / 1000) + 6 * 3600;
-  const token = crypto.createHash("sha256").update(BUNNY_TOKEN_KEY.value() + videoId + expires).digest("hex");
-  return `https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY}/${videoId}?token=${token}&expires=${expires}&responsive=true`;
+  const token = crypto.createHash("sha256").update(key + videoId + expires).digest("hex");
+  return `https://iframe.mediadelivery.net/embed/${libraryId}/${videoId}?token=${token}&expires=${expires}&responsive=true`;
 }
-function lessonVideo(url = "") {
+function lessonVideo(url = "", lib = null) {
   const u = String(url).trim();
   const bunny = (u.match(/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i) || u.match(/mediadelivery\.net\/(?:embed|play)\/\d+\/([0-9a-f-]{36})/i) || [])[1];
-  if (bunny) return bunnyEmbed(bunny.toLowerCase());
+  if (bunny) {
+    // رابط فيه رقم مكتبة غير مكتبة الدورة؟ ما بنقدر نوقّعه بمفتاحها — بنستخدم القديمة
+    const libInUrl = (u.match(/mediadelivery\.net\/(?:embed|play)\/(\d+)\//) || [])[1];
+    const useLib = lib && lib.tokenKey && (!libInUrl || libInUrl === String(lib.libraryId)) ? lib : null;
+    return bunnyEmbed(bunny.toLowerCase(), useLib);
+  }
   const yt = (u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1];
   if (yt) return `https://www.youtube-nocookie.com/embed/${yt}?rel=0&modestbranding=1`;
   const d = (u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/) || [])[1];
@@ -1500,6 +1509,7 @@ exports.getLessons = onRequest(
       await hasPaidItem(col, id, { user });
     const head = { title: item.title || item.name || "", emoji: item.emoji || "🎓", signedIn: !!user, email, hasCode: norm(priv.accessCode).length >= 4, codeWrong: !!code && !codeOk };
     if (!allowed) { res.status(403).json({ ...head, error: "غير مصرح" }); return; }
+    const lib = (await db.collection("bunny_libs").doc(`${col}__${id}`).get()).data() || null;
     const lessons = (Array.isArray(priv.lessons) ? priv.lessons : []).map((l) => ({
       title: String(l.title || "").substring(0, 200),
       type: String(l.type || "video").substring(0, 20),
@@ -1511,12 +1521,96 @@ exports.getLessons = onRequest(
       quiz: l.type === "quiz" ? parseQuiz(l.spec).map((x) => ({ q: x.q, options: x.options, free: !!x.free })) : undefined,
       tasks: l.type === "assignment" ? parseTasks(l.spec).map((x) => ({ q: x.q })) : undefined,
       desc: String(l.desc || "").substring(0, 3000),
-      video: lessonVideo(l.video),
+      video: lessonVideo(l.video, lib),
+      dur: Math.max(0, Math.min(86400, Math.round(Number(l.dur) || 0))),
       files: (Array.isArray(l.files) ? l.files : []).filter((f) => /^https?:\/\//.test(f.url || "")).map((f) => ({ name: String(f.name || "ملف").substring(0, 120), url: f.url })),
     }));
     const progress = user ? (await db.collection("course_progress").doc(`${col}__${id}__${user.uid}`).get()).data() || {} : {};
     logger.info("Lessons opened", { col, id, by: email || (invoiceId ? "order-link" : "?") });
     res.status(200).json({ ...head, lessons, progress: { done: progress.done || [], quiz: progress.quiz || {}, asg: progress.asg || {}, project: progress.project || null, certUrl: progress.certUrl || "", watch: progress.watch || {}, bookmarks: progress.bookmarks || {} }, name: (user && user.name) || "", fileUrl: /^https?:\/\//.test(priv.fileUrl || "") ? priv.fileUrl : "", message: String(priv.message || "") });
+  }
+);
+
+// 🎬 أدمن: ربط مكتبة Bunny بالدورة وعرض فيديوهاتها
+// actions: get | save {libraryId, apiKey?, tokenKey?, copyFrom?} | remove | videos {search?, page?} | linked
+// المفاتيح ما بترجع للمتصفح أبداً — بس "محفوظ/مش محفوظ"
+async function bunnyVideos(lib, { search = "", page = 1, perPage = 100 } = {}) {
+  const q = new URLSearchParams({ page: String(page), itemsPerPage: String(perPage), orderBy: "date" });
+  if (search) q.set("search", String(search).substring(0, 80));
+  const r = await fetch(`https://video.bunnycdn.com/library/${lib.libraryId}/videos?${q}`, {
+    headers: { AccessKey: lib.apiKey, accept: "application/json" },
+  });
+  if (!r.ok) {
+    const e = new Error(r.status === 401 || r.status === 403 ? "مفتاح API أو رقم المكتبة غير صحيح" : `Bunny رد بخطأ ${r.status}`);
+    e.status = r.status; throw e;
+  }
+  return r.json();
+}
+exports.adminBunny = onRequest(
+  { region: "us-central1" },
+  async (req, res) => {
+    setCORS(req, res);
+    if (req.method === "OPTIONS") { res.status(204).send(""); return; }
+    const user = await verifyToken(req);
+    if (!(await isAdmin(user))) { res.status(403).json({ error: "للأدمن فقط" }); return; }
+    const { action, col, id } = req.body || {};
+    const libsRef = db.collection("bunny_libs");
+    if (action === "linked") {
+      const s = await libsRef.limit(200).get();
+      res.json({ items: s.docs.map((d) => ({ key: d.id, title: d.data().title || "", libraryId: d.data().libraryId || "" })) });
+      return;
+    }
+    if (!SELLABLE.includes(String(col)) || !/^[A-Za-z0-9_-]{1,64}$/.test(String(id || ""))) { res.status(400).json({ error: "عنصر غير صحيح" }); return; }
+    const ref = libsRef.doc(`${col}__${id}`);
+    const cur = (await ref.get()).data() || null;
+    const pub = (l) => l ? { libraryId: l.libraryId, hasApiKey: !!l.apiKey, hasTokenKey: !!l.tokenKey, videoCount: l.videoCount ?? null, title: l.title || "" } : null;
+    try {
+      if (action === "get") { res.json({ lib: pub(cur) }); return; }
+      if (action === "remove") { await ref.delete(); res.json({ lib: null }); return; }
+      if (action === "save") {
+        const b = req.body;
+        let base = cur || {};
+        if (b.copyFrom) {
+          if (!/^[A-Za-z0-9_-]{1,140}$/.test(String(b.copyFrom))) throw new Error("مصدر غير صحيح");
+          base = (await libsRef.doc(String(b.copyFrom)).get()).data();
+          if (!base) throw new Error("المكتبة المصدر غير موجودة");
+        }
+        const libraryId = String(b.libraryId || base.libraryId || "").trim();
+        if (!/^\d{1,12}$/.test(libraryId)) throw new Error("رقم المكتبة (Library ID) أرقام فقط");
+        const clean = (v) => String(v || "").trim().substring(0, 200);
+        const sameLib = String(base.libraryId || "") === libraryId;
+        const lib = {
+          libraryId,
+          apiKey: clean(b.apiKey) || (sameLib ? base.apiKey : "") || "",
+          tokenKey: clean(b.tokenKey) || (sameLib ? base.tokenKey : "") || "",
+        };
+        if (!lib.apiKey) throw new Error("مفتاح API للمكتبة مطلوب");
+        if (!lib.tokenKey) throw new Error("مفتاح Token Authentication مطلوب");
+        const test = await bunnyVideos(lib, { perPage: 10 }); // بيتأكد إن الرقم والمفتاح صح
+        const item = (await db.collection(col).doc(id).get()).data() || {};
+        await ref.set({ ...lib, videoCount: Number(test.totalItems) || 0, title: item.title || item.name || "", col, itemId: id, updatedAt: FieldValue.serverTimestamp(), by: user.email });
+        logger.info("Bunny library linked", { col, id, libraryId });
+        res.json({ lib: pub({ ...lib, videoCount: Number(test.totalItems) || 0, title: item.title || "" }) });
+        return;
+      }
+      if (action === "videos") {
+        if (!cur || !cur.apiKey) { res.status(400).json({ error: "اربط مكتبة Bunny بالدورة أولاً" }); return; }
+        const page = Math.max(1, Math.min(50, Number(req.body.page) || 1));
+        const data = await bunnyVideos(cur, { search: req.body.search || "", page, perPage: 100 });
+        const items = (data.items || []).map((v) => ({
+          guid: v.guid, title: v.title || "", length: Number(v.length) || 0, status: Number(v.status),
+          progress: Number(v.encodeProgress) || 0, thumb: /^https:\/\//.test(v.thumbnailUrl || "") ? v.thumbnailUrl : "",
+          date: v.dateUploaded || "", collectionId: v.collectionId || "",
+        }));
+        if (!req.body.search && page === 1 && cur.videoCount !== data.totalItems) await ref.update({ videoCount: Number(data.totalItems) || 0 });
+        res.json({ items, total: Number(data.totalItems) || items.length, page, perPage: 100, libraryId: cur.libraryId });
+        return;
+      }
+      res.status(400).json({ error: "إجراء غير معروف" });
+    } catch (e) {
+      logger.warn("adminBunny failed", { action, col, id, err: e.message });
+      res.status(e.status && e.status < 500 ? 400 : 500).json({ error: e.message });
+    }
   }
 );
 

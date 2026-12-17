@@ -135,6 +135,51 @@ html,body{height:100%;font-family:'Cairo',sans-serif;background:var(--dk);color:
 .note-warn{background:rgba(245,158,11,.08);border:1px solid var(--br);border-radius:8px;padding:10px 12px;font-size:.76rem;color:var(--p);line-height:1.6;}
 @media(max-width:768px){.sidebar{transform:translateX(100%);}.sidebar.open{transform:translateX(0);}.main{margin-right:0;}.mob-toggle{display:block;}.tb-r .btn-preview{display:none;}.g2,.g3,.g4{grid-template-columns:1fr;}.content{padding:14px;}.topbar{padding:10px 14px;}.stats-grid{grid-template-columns:1fr 1fr;}.pc{padding:14px;}}
 @media(max-width:400px){.stats-grid{grid-template-columns:1fr;}}
+.lsx-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.lsx-sum{font-size:.76rem;color:var(--mt);margin-inline-start:4px}
+.lsx-mini{padding:4px 9px!important;font-size:.74rem!important;width:auto!important}
+.lsx-empty{border:1px dashed var(--br);border-radius:10px;padding:18px;text-align:center;color:var(--mt);font-size:.82rem;line-height:1.9}
+.lsx-sec{border:1px solid var(--br);border-radius:12px;margin-bottom:12px;background:rgba(15,23,42,.45);transition:border-color .15s}
+.lsx-sec.lsx-over{border-color:var(--p);box-shadow:0 0 0 2px rgba(245,158,11,.25)}
+.lsx-sh{display:flex;gap:6px;align-items:center;padding:8px 10px;background:rgba(245,158,11,.07);border-bottom:1px solid var(--b2);border-radius:12px 12px 0 0}
+.lsx-num{background:var(--p);color:#111;font-weight:800;border-radius:50%;min-width:24px;height:24px;display:grid;place-items:center;font-size:.78rem}
+.lsx-sname{flex:1;font-weight:700}
+.lsx-cnt{font-size:.72rem;color:var(--mt);white-space:nowrap}
+.lsx-items{padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+.lsx-row{display:flex;gap:6px;align-items:center;background:var(--d2);border:1px solid var(--b2);border-radius:9px;padding:5px 7px}
+.lsx-row.open{border-color:rgba(245,158,11,.45);border-radius:9px 9px 0 0}
+.lsx-row.lsx-over{border-top:3px solid var(--p)}
+.lsx-row.lsx-dragging{opacity:.4}
+.lsx-h{cursor:grab;color:var(--mt);font-weight:900;letter-spacing:-2px;padding:0 3px;user-select:none}
+.lsx-ic{font-size:1.05rem;width:44px;text-align:center}
+.lsx-th{width:44px;height:25px;object-fit:cover;border-radius:4px;flex:none}
+.lsx-title{flex:1;min-width:120px;padding:6px 9px!important}
+.lsx-chip{font-size:.68rem;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.07);color:var(--mt);white-space:nowrap}
+.lsx-chip.ok{background:rgba(16,185,129,.13);color:var(--ok)}.lsx-chip.warn{background:rgba(239,68,68,.12);color:var(--er)}
+.lsx-det{border:1px solid rgba(245,158,11,.45);border-top:0;border-radius:0 0 9px 9px;padding:10px;margin-top:-5px;display:flex;flex-direction:column;gap:7px;background:rgba(15,23,42,.6)}
+.lsx-types{display:flex;gap:4px;flex-wrap:wrap}
+.lsx-type{background:transparent;border:1px solid var(--b2);color:var(--mt);border-radius:20px;padding:3px 10px;font-family:inherit;font-size:.74rem;cursor:pointer}
+.lsx-type.on{background:var(--p);color:#111;border-color:var(--p);font-weight:700}
+.lsx-vid{display:flex;gap:6px;align-items:center}.lsx-vid .ci{flex:1}
+.lsx-vinfo,.lsx-hint{font-size:.74rem;color:var(--mt)}
+.lsx-file{display:flex;gap:6px;align-items:center;font-size:.78rem}.lsx-file .ci{flex:1;padding:4px 8px!important}.lsx-file a{color:var(--ac)}
+.lsx-fbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.lsx-add{display:flex;gap:5px;flex-wrap:wrap;padding:4px 8px 9px}.lsx-add select{width:auto}
+.lsx-bunny{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--b2);border-radius:10px;padding:10px 12px;font-size:.82rem;margin-bottom:8px;background:rgba(14,165,233,.06)}
+.lsx-bunny.ok{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.07)}.lsx-bunny.warn{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.07)}
+.lsx-bform{margin-top:10px}
+.bv-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px}
+.bv-box{background:var(--dk);border:1px solid var(--br);border-radius:14px;width:min(980px,100%);max-height:90vh;display:flex;flex-direction:column}
+.bv-head,.bv-foot{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--b2)}.bv-foot{border-top:1px solid var(--b2);border-bottom:0;flex-wrap:wrap}
+.bv-head .ci{flex:1}
+.bv-grid{overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.bv-card{background:var(--d2);border:2px solid transparent;border-radius:10px;padding:0;cursor:pointer;text-align:start;font-family:inherit;color:var(--tx);overflow:hidden}
+.bv-card:hover{border-color:rgba(245,158,11,.5)}.bv-card.sel{border-color:var(--p)}.bv-card.used{opacity:.55}
+.bv-th{position:relative;aspect-ratio:16/9;background:#0b1222 center/cover}.bv-th img{width:100%;height:100%;object-fit:cover;display:block}
+.bv-len{position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.75);color:#fff;font-size:.68rem;padding:1px 6px;border-radius:4px}
+.bv-chk{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:6px;background:rgba(0,0,0,.6);border:2px solid #fff;display:grid;place-items:center;font-weight:900;color:var(--p)}
+.bv-card.sel .bv-chk{background:var(--p);color:#111;border-color:var(--p)}
+.bv-t{font-size:.78rem;font-weight:700;padding:7px 8px 2px;line-height:1.4}.bv-s{font-size:.68rem;color:var(--mt);padding:0 8px 8px;min-height:14px}
 </style>
 <script>try{localStorage.setItem("3e-notrack","1")}catch(e){}</script>
 </head>
@@ -991,7 +1036,7 @@ window.openSectionItemModal=function(id=null){
   const art=curSectionIsArticles();
   window._mType=art?'articleItem':'sectionItem'; window._mId=id;
   document.getElementById('mTitle').textContent=art?(id?'تعديل مقال':'✍️ مقال جديد'):(id?'تعديل عنصر':'إضافة عنصر للقسم');
-  document.getElementById('mBody').innerHTML=art?mForms.articleItem:mForms.sectionItem;addVisibilityBox(window._mType);fillWsSelect();window._lessons=[];lsRender();splitTabs();
+  document.getElementById('mBody').innerHTML=art?mForms.articleItem:mForms.sectionItem;addVisibilityBox(window._mType);fillWsSelect();window._lessons=[];window._lsOpen=new Set();window._lsSecs=[];lsRender();splitTabs();
   if(id){
     const item=(window._curSectionItems||[]).find(i=>i.id===id);
     if(item){fillForm(item);loadPrivateFileUrl('sectionItem',id);}
@@ -1441,55 +1486,281 @@ const AFTER_PAY=()=>`
         <div style="font-size:.72rem;color:var(--mt);margin-top:4px">ما بتظهر بالصفحة العامة أبداً. بتوصل بإيميل الإيصال، وبصفحة الدفع الناجح، وبـ"مشترياتي".</div></div>
       <div class="cg"><label>🎟️ سجّل المشترين تلقائياً بورشة</label><select class="cs" id="m-workshopId"><option value="">— بدون —</option>${(typeof _ws!=='undefined'?_ws:[]).map(w=>`<option value="${escH(w.id)}">${escH(w.title||w.slug||w.id)}</option>`).join('')}</select>
         <div style="font-size:.72rem;color:var(--mt);margin-top:4px">كل من يدفع بينضاف لمسجلي هالورشة (الاسم والإيميل والجوال) — بتقدر تصدّرهم Excel وتبعتلهم إيميل جماعي.</div></div>
-      <div class="cg"><label>📚 محتوى الدورة: أقسام وعناصر (فيديو، أكواد، عرض، رابط برنامج، واجب) — للمشتركين بس</label>
+      <div class="cg"><label>📚 محتوى الدورة — للمشتركين بس</label>
+        <div id="lsBunny"></div>
         <div id="lsList"></div>
-        <button type="button" class="btn-add" style="margin-top:6px" onclick="lsAdd()">➕ إضافة عنصر</button>
-        <div style="font-size:.72rem;color:var(--mt);margin-top:6px">الفيديو: رابط يوتيوب (يُفضّل "غير مدرج") أو Google Drive (مشاركة: أي شخص لديه الرابط) أو Vimeo. المشترك بيفتحهم من صفحة "▶️ محاضرات الورشة".</div></div>
+        <div style="font-size:.72rem;color:var(--mt);margin-top:6px">اسحب العناصر ⋮⋮ لترتيبها أو نقلها بين الأقسام. الفيديو: من مكتبة Bunny (الأفضل)، أو رابط يوتيوب "غير مدرج" / Google Drive / Vimeo. المشترك بيفتح المحتوى من صفحة "▶️ محاضرات الدورة".</div></div>
       <div class="cg"><label>🔑 كود الدخول للمحاضرات (اختياري)</label>
         <div style="display:flex;gap:6px"><input class="ci" id="m-accessCode" dir="ltr" maxlength="40" placeholder="مثلاً BOOT-2026" style="flex:1"><button type="button" class="btn-edit" onclick="document.getElementById('m-accessCode').value='3E-'+Math.random().toString(36).slice(2,8).toUpperCase()">🎲 كود عشوائي</button><button type="button" class="btn-del" onclick="document.getElementById('m-accessCode').value=''">مسح</button></div>
         <div style="font-size:.72rem;color:var(--mt);margin-top:4px">أي حد بيكتب هالكود بصفحة المحاضرات بيدخل بدون دفع أو حساب. غيّره بأي وقت (والقديم بيبطل فوراً). 4 أحرف على الأقل — اتركه فاضي لإلغائه.</div></div>
       <div class="cg"><label>📧 إيميلات مسموح لها (دفعوا يدوياً) — كل إيميل بسطر</label><textarea class="cta" id="m-allowEmails" rows="3" dir="ltr" placeholder="student1@gmail.com&#10;student2@gmail.com"></textarea>
         <div style="font-size:.72rem;color:var(--mt);margin-top:4px">صاحب الإيميل بيسجّل دخول بالموقع بنفس الإيميل (جوجل أسهل) وبيفتح المحاضرات. أو سجّله "طلب يدوي" من 🧾 الطلبات فيوصله إيميل برابط خاص بدون حساب.</div></div>
     </div></div>`;
-// محرر المحاضرات: window._lessons = [{title, desc, video, files:[{name,url}]}]
-window._lessons=[];
-const LS_TYPES=[['project','🎓 المشروع النهائي'],['quiz','❓ كويز'],['video','🎬 فيديو'],['file','📁 ملفات / أكواد'],['slides','📊 عرض تقديمي'],['link','🔗 رابط برنامج'],['assignment','📝 واجب'],['text','📄 نص / قراءة']];
+// ═══ محرر محتوى الدورة ═══
+// window._lessons = [{lid, title, type, section, video, dur, desc, link, spec, lang, files:[{name,url}]}] — مصفوفة مسطّحة، القسم حقل نصي
+window._lessons=[];window._lsOpen=new Set();window._lsSecs=[];
+const LS_TYPES=[['video','🎬 فيديو'],['file','📁 ملفات / أكواد'],['slides','📊 عرض تقديمي'],['text','📄 نص / قراءة'],['link','🔗 رابط برنامج'],['quiz','❓ كويز'],['assignment','📝 واجب'],['project','🎓 المشروع النهائي']];
+const LS_ICON=Object.fromEntries(LS_TYPES.map(([k,t])=>[k,t.split(' ')[0]]));
+const LS_COL={product:'products',course:'courses',book:'books',project:'projects',sectionItem:'section_items'};
+const BV_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const lsId=()=>Math.random().toString(36).slice(2,10);
+const lsDur=s=>{s=Math.round(+s||0);if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`;};
+const lsClean=t=>String(t||'').replace(/\.(mp4|mov|mkv|webm|avi|m4v)$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
+function lsVideoKind(v){v=String(v||'').trim();if(!v)return'';if(BV_RE.test(v)||/mediadelivery\.net/.test(v))return'bunny';if(/youtu/.test(v))return'youtube';if(/drive\.google/.test(v))return'drive';if(/vimeo/.test(v))return'vimeo';return'link';}
+function lsSections(){
+  const out=[];for(const l of window._lessons){const s=l.section||'';if(!out.includes(s))out.push(s);}
+  for(const s of window._lsSecs)if(!out.includes(s))out.push(s);
+  return out;
+}
+function lsUsed(){return new Set(window._lessons.map(l=>String(l.video||'').trim().toLowerCase()).filter(v=>BV_RE.test(v)));}
 function lsRender(){
   const el=document.getElementById('lsList');if(!el)return;
-  if(!document.getElementById('lsSecs')){const d=document.createElement('datalist');d.id='lsSecs';el.after(d);}
-  document.getElementById('lsSecs').innerHTML=[...new Set(window._lessons.map(l=>l.section).filter(Boolean))].map(x=>`<option value="${escH(x)}">`).join('');
-  el.innerHTML=window._lessons.map((l,i)=>`<div class="pay-card" style="padding:10px;margin-bottom:8px">
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><b style="color:var(--p)">${i+1}.</b>
-      <input class="ci" value="${escH(l.title||'')}" placeholder="عنوان المحاضرة" oninput="_lessons[${i}].title=this.value">
-      <button type="button" class="btn-edit" onclick="lsMove(${i},-1)">⬆️</button><button type="button" class="btn-edit" onclick="lsMove(${i},1)">⬇️</button>
-      <button type="button" class="btn-del" onclick="if(confirm('حذف المحاضرة؟')){_lessons.splice(${i},1);lsRender()}">🗑️</button></div>
-    <div class="g2" style="margin-bottom:6px"><input class="ci" list="lsSecs" value="${escH(l.section||'')}" placeholder="القسم (مثلاً: الأسبوع الأول)" oninput="_lessons[${i}].section=this.value">
-      <select class="cs" onchange="_lessons[${i}].type=this.value;lsRender()">${LS_TYPES.map(([k,t])=>`<option value="${k}" ${(l.type||'video')===k?'selected':''}>${t}</option>`).join('')}</select></div>
-    ${(l.type||'video')==='link'?`<input class="ci" dir="ltr" value="${escH(l.link||'')}" placeholder="رابط التحميل أو الموقع https://..." oninput="_lessons[${i}].link=this.value" style="margin-bottom:6px">`:''}
-    ${l.type==='assignment'||l.type==='quiz'?`<select class="cs" style="margin-bottom:6px" onchange="_lessons[${i}].lang=this.value">${['Arduino','ESP32','Python'].map(x=>`<option ${l.lang===x?'selected':''}>${x}</option>`).join('')}</select>`:''}
-    ${l.type==='quiz'||l.type==='assignment'?`<textarea class="cta" rows="7" placeholder="${l.type==='quiz'?'س: ما وظيفة delay؟&#10;- تشغيل LED&#10;* إيقاف البرنامج مؤقتاً&#10;&#10;س: سؤال كود (بدون خيارات = تصحيح AI)&#10;معيار: المطلوب بدقة':'س: اكتب كوداً يضيء LED كل ثانية&#10;معيار: يستخدم pinMode و digitalWrite و delay(1000)&#10;&#10;س: السؤال التالي...'}" oninput="_lessons[${i}].spec=this.value">${escH(l.spec||'')}</textarea>`:''}
-    <input class="ci" dir="ltr" value="${escH(l.video||'')}" placeholder="Bunny Video ID (أو رابط YouTube / Drive / Vimeo)" oninput="_lessons[${i}].video=this.value" style="margin-bottom:6px">
-    <textarea class="cta" rows="2" placeholder="وصف قصير (اختياري)" oninput="_lessons[${i}].desc=this.value">${escH(l.desc||'')}</textarea>
-    <div style="margin-top:6px">${(l.files||[]).map((f,j)=>`<div style="display:flex;gap:6px;align-items:center;margin-top:4px;font-size:.78rem">📎 <input class="ci" style="flex:1" value="${escH(f.name||'')}" oninput="_lessons[${i}].files[${j}].name=this.value"><a href="${escH(f.url)}" target="_blank" rel="noopener" style="color:var(--ac)">فتح</a><button type="button" class="btn-del" style="padding:2px 8px" onclick="_lessons[${i}].files.splice(${j},1);lsRender()">✕</button></div>`).join('')}
-      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
-        <label class="btn-edit" style="cursor:pointer">📤 رفع ملف / كود<input type="file" style="display:none" onchange="lsUpload(this,${i})"></label>
-        <button type="button" class="btn-edit" onclick="lsLink(${i})">🔗 إضافة رابط ملف</button>
-        <span id="lsProg${i}" style="font-size:.74rem;color:var(--mt)"></span></div></div>
-  </div>`).join('')||'<p style="font-size:.78rem;color:var(--mt)">لا توجد محاضرات بعد</p>';
+  lsBunnyRender();
+  window._lessons.forEach(l=>{if(!l.lid)l.lid=lsId();});
+  const L=window._lessons,secs=lsSections();
+  const vids=L.filter(l=>l.video).length,tot=L.reduce((s,l)=>s+(+l.dur||0),0);
+  const bunnyOk=!!window._bunny?.lib;
+  let h=`<div class="lsx-tools">
+    <button type="button" class="btn-add" onclick="lsNewSection()">➕ قسم جديد</button>
+    ${bunnyOk?`<button type="button" class="btn-sm" onclick="bvOpen({mode:'multi'})">🎬 استيراد فيديوهات من Bunny</button>`:''}
+    <span class="lsx-sum">${secs.filter(Boolean).length} قسم • ${L.length} عنصر • ${vids} فيديو${tot?` • ⏱ ${lsDur(tot)}`:''}</span>
+    ${L.length?`<button type="button" class="btn-edit lsx-mini" onclick="lsToggleAll()">${window._lsOpen.size?'⤒ طيّ الكل':'⤓ فتح الكل'}</button>`:''}
+  </div>`;
+  if(!secs.length)h+=`<div class="lsx-empty">لا يوجد محتوى بعد.<br>ابدأ بـ <b>➕ قسم جديد</b>${bunnyOk?' أو <b>🎬 استيراد فيديوهات من Bunny</b>':''}.</div>`;
+  secs.forEach((s,si)=>{
+    const items=L.map((l,i)=>[l,i]).filter(([l])=>(l.section||'')===s);
+    const sd=items.reduce((a,[l])=>a+(+l.dur||0),0);
+    h+=`<div class="lsx-sec" data-sec="${si}" ondragover="lsDragOver(event,this)" ondragleave="this.classList.remove('lsx-over')" ondrop="lsDrop(event,${si},null)">
+      <div class="lsx-sh">
+        <span class="lsx-num">${si+1}</span>
+        <input class="ci lsx-sname" value="${escH(s)}" placeholder="${s?'':'بدون قسم — اكتب اسماً (مثلاً: الأسبوع الأول)'}" onchange="lsRenameSec(${si},this.value)">
+        <span class="lsx-cnt">${items.length} عنصر${sd?' • '+lsDur(sd):''}</span>
+        <button type="button" class="btn-edit lsx-mini" title="لفوق" onclick="lsMoveSec(${si},-1)">⬆️</button><button type="button" class="btn-edit lsx-mini" title="لتحت" onclick="lsMoveSec(${si},1)">⬇️</button>
+        <button type="button" class="btn-del lsx-mini" title="حذف القسم" onclick="lsDelSec(${si})">🗑️</button>
+      </div>
+      <div class="lsx-items">${items.map(([l,i])=>lsRow(l,i)).join('')||'<div class="lsx-hint">القسم فاضي — أضف عنصراً أو اسحب عنصراً لهون</div>'}</div>
+      <div class="lsx-add">
+        <button type="button" class="btn-edit lsx-mini" onclick="lsAdd(${si},'video')">🎬 فيديو</button>
+        <button type="button" class="btn-edit lsx-mini" onclick="lsAdd(${si},'file')">📁 ملفات</button>
+        <button type="button" class="btn-edit lsx-mini" onclick="lsAdd(${si},'quiz')">❓ كويز</button>
+        <button type="button" class="btn-edit lsx-mini" onclick="lsAdd(${si},'text')">📄 نص</button>
+        <select class="cs lsx-mini" onchange="if(this.value){lsAdd(${si},this.value);this.value=''}"><option value="">➕ نوع آخر…</option>${LS_TYPES.map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>
+        ${bunnyOk?`<button type="button" class="btn-sm lsx-mini" onclick="bvOpen({mode:'multi',sec:${si}})">🎬 من Bunny</button>`:''}
+      </div>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function lsRow(l,i){
+  const open=window._lsOpen.has(l.lid),t=l.type||'video',vk=lsVideoKind(l.video);
+  const vb=window._bvCache?.[String(l.video||'').toLowerCase()];
+  const meta=vk==='bunny'?`<span class="lsx-chip ok">Bunny${l.dur?' • '+lsDur(l.dur):''}</span>`:vk?`<span class="lsx-chip">${{youtube:'YouTube',drive:'Drive',vimeo:'Vimeo',link:'رابط'}[vk]}</span>`:(t==='video'?'<span class="lsx-chip warn">بدون فيديو</span>':'');
+  const files=(l.files||[]).length?`<span class="lsx-chip">📎 ${(l.files||[]).length}</span>`:'';
+  let row=`<div class="lsx-row${open?' open':''}" draggable="true" data-i="${i}" ondragstart="lsDragStart(event,${i})" ondragend="lsDragEnd()" ondragover="lsDragOver(event,this)" ondrop="lsDrop(event,null,${i})">
+    <span class="lsx-h" title="اسحب للترتيب">⋮⋮</span>
+    ${vb?.thumb?`<img class="lsx-th" src="${escH(vb.thumb)}" alt="" onerror="this.remove()">`:`<span class="lsx-ic">${LS_ICON[t]||'🎬'}</span>`}
+    <input class="ci lsx-title" value="${escH(l.title||'')}" placeholder="عنوان ${(LS_TYPES.find(x=>x[0]===t)||['','العنصر'])[1].replace(/^\S+\s/,'')}" oninput="_lessons[${i}].title=this.value">
+    ${meta}${files}
+    <button type="button" class="btn-edit lsx-mini" onclick="lsToggle('${l.lid}')">${open?'▲ إغلاق':'✏️ تفاصيل'}</button>
+    <button type="button" class="btn-del lsx-mini" onclick="if(confirm('حذف «${escH((l.title||'العنصر').replace(/['\\]/g,''))}»؟')){_lessons.splice(${i},1);lsRender()}">🗑️</button>
+  </div>`;
+  if(!open)return row;
+  row+=`<div class="lsx-det">
+    <div class="lsx-types">${LS_TYPES.map(([k,tt])=>`<button type="button" class="lsx-type${k===t?' on':''}" onclick="_lessons[${i}].type='${k}';lsRender()">${tt}</button>`).join('')}</div>
+    ${t==='video'||l.video?`<div class="lsx-vid">
+      <input class="ci" dir="ltr" value="${escH(l.video||'')}" placeholder="اختر من Bunny، أو الصق رابط YouTube / Drive / Vimeo" oninput="_lessons[${i}].video=this.value;_lessons[${i}].dur=0" onchange="lsRender()">
+      ${window._bunny?.lib?`<button type="button" class="btn-sm" onclick="bvOpen({mode:'single',i:${i}})">🎬 اختر من Bunny</button>`:''}
+      ${l.video?`<button type="button" class="btn-del lsx-mini" onclick="_lessons[${i}].video='';_lessons[${i}].dur=0;lsRender()">✕</button>`:''}
+    </div>${vk==='bunny'&&vb?`<div class="lsx-vinfo" dir="auto">🎬 ${escH(lsClean(vb.title))}${vb.length?' • '+lsDur(vb.length):''}${vb.status!==4?' • ⏳ لسّا بتتجهّز على Bunny':''}</div>`:''}`:''}
+    ${t==='link'?`<input class="ci" dir="ltr" value="${escH(l.link||'')}" placeholder="رابط التحميل أو الموقع https://..." oninput="_lessons[${i}].link=this.value">`:''}
+    ${t==='assignment'||t==='quiz'?`<select class="cs" onchange="_lessons[${i}].lang=this.value">${['Arduino','ESP32','Python'].map(x=>`<option ${l.lang===x?'selected':''}>${x}</option>`).join('')}</select>
+      <textarea class="cta" dir="auto" rows="7" placeholder="${t==='quiz'?'س: ما وظيفة delay؟&#10;- تشغيل LED&#10;* إيقاف البرنامج مؤقتاً&#10;&#10;س: سؤال كود (بدون خيارات = تصحيح AI)&#10;معيار: المطلوب بدقة':'س: اكتب كوداً يضيء LED كل ثانية&#10;معيار: يستخدم pinMode و digitalWrite و delay(1000)&#10;&#10;س: السؤال التالي...'}" oninput="_lessons[${i}].spec=this.value">${escH(l.spec||'')}</textarea>
+      <div class="lsx-hint">${t==='quiz'?'كل سؤال يبدأ بـ «س:»، الخيارات بـ «-»، والصحيح بـ «*».':'كل مهمة تبدأ بـ «س:»، ومعيار التصحيح بـ «معيار:».'}</div>`:''}
+    <textarea class="cta" rows="2" placeholder="${t==='text'?'النص / القراءة':'وصف قصير (اختياري)'}" oninput="_lessons[${i}].desc=this.value">${escH(l.desc||'')}</textarea>
+    <div class="lsx-files">${(l.files||[]).map((f,j)=>`<div class="lsx-file">📎 <input class="ci" value="${escH(f.name||'')}" oninput="_lessons[${i}].files[${j}].name=this.value"><a href="${escH(f.url)}" target="_blank" rel="noopener">فتح</a><button type="button" class="btn-del lsx-mini" onclick="_lessons[${i}].files.splice(${j},1);lsRender()">✕</button></div>`).join('')}
+      <div class="lsx-fbtns">
+        <label class="btn-edit lsx-mini" style="cursor:pointer">📤 رفع ملف / كود<input type="file" multiple style="display:none" onchange="lsUpload(this,${i})"></label>
+        <button type="button" class="btn-edit lsx-mini" onclick="lsLink(${i})">🔗 رابط ملف</button>
+        <span id="lsProg${i}" class="lsx-hint"></span></div></div>
+  </div>`;
+  return row;
 }
 window.lsRender=lsRender;
-window.lsAdd=()=>{const p=window._lessons[window._lessons.length-1];window._lessons.push({title:'',type:'video',section:p?.section||'',desc:'',video:'',link:'',files:[]});lsRender();};
-window.lsMove=(i,d)=>{const a=window._lessons,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];lsRender();};
+window.lsToggle=k=>{window._lsOpen.has(k)?window._lsOpen.delete(k):window._lsOpen.add(k);lsRender();};
+window.lsToggleAll=()=>{if(window._lsOpen.size)window._lsOpen.clear();else window._lessons.forEach(l=>window._lsOpen.add(l.lid));lsRender();};
+window.lsAdd=(si,type='video')=>{
+  const sec=lsSections()[si]??'',L=window._lessons;
+  let at=-1;L.forEach((l,i)=>{if((l.section||'')===sec)at=i;});
+  const n={lid:lsId(),title:'',type,section:sec,desc:'',video:'',dur:0,link:'',files:[]};
+  L.splice(at<0?L.length:at+1,0,n);window._lsSecs=window._lsSecs.filter(s=>s!==sec);
+  window._lsOpen.add(n.lid);lsRender();
+  setTimeout(()=>document.querySelector(`.lsx-row.open[data-i="${L.indexOf(n)}"] .lsx-title`)?.focus(),30);
+};
+window.lsNewSection=()=>{
+  const n=prompt('اسم القسم الجديد',`القسم ${lsSections().filter(Boolean).length+1}`);if(!n||!n.trim())return;
+  const name=n.trim().slice(0,120);if(lsSections().includes(name)){toast('⚠️ في قسم بنفس الاسم','err');return;}
+  window._lsSecs.push(name);lsRender();
+};
+window.lsRenameSec=(si,v)=>{
+  const old=lsSections()[si],name=String(v||'').trim().slice(0,120);if(old===name)return;
+  if(name&&lsSections().includes(name)&&!confirm(`في قسم اسمه «${name}» — ندمجهم؟`)){lsRender();return;}
+  window._lessons.forEach(l=>{if((l.section||'')===old)l.section=name;});
+  window._lsSecs=window._lsSecs.map(s=>s===old?name:s).filter(Boolean);lsRender();
+};
+window.lsMoveSec=(si,d)=>{
+  const secs=lsSections(),j=si+d;if(j<0||j>=secs.length)return;[secs[si],secs[j]]=[secs[j],secs[si]];
+  window._lessons=secs.flatMap(s=>window._lessons.filter(l=>(l.section||'')===s));lsRender();
+};
+window.lsDelSec=si=>{
+  const s=lsSections()[si],n=window._lessons.filter(l=>(l.section||'')===s).length;
+  if(n&&!confirm(`حذف القسم «${s||'بدون قسم'}» مع ${n} عنصر فيه؟`))return;
+  window._lessons=window._lessons.filter(l=>(l.section||'')!==s);window._lsSecs=window._lsSecs.filter(x=>x!==s);lsRender();
+};
+// السحب والإفلات: عنصر فوق عنصر = قبله، أو على القسم = آخره
+let _lsDrag=null;
+window.lsDragStart=(e,i)=>{if(e.target.closest('input,textarea,select')){e.preventDefault();return;}_lsDrag=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));setTimeout(()=>e.target.classList?.add('lsx-dragging'),0);};
+window.lsDragEnd=()=>{_lsDrag=null;document.querySelectorAll('.lsx-over,.lsx-dragging').forEach(x=>x.classList.remove('lsx-over','lsx-dragging'));};
+window.lsDragOver=(e,el)=>{if(_lsDrag===null)return;e.preventDefault();e.stopPropagation();document.querySelectorAll('.lsx-over').forEach(x=>x!==el&&x.classList.remove('lsx-over'));el.classList.add('lsx-over');};
+window.lsDrop=(e,si,ti)=>{
+  e.preventDefault();e.stopPropagation();const from=_lsDrag;lsDragEnd();if(from===null||from===ti)return;
+  const L=window._lessons,item=L[from],secs=lsSections();
+  const sec=ti!==null?(L[ti].section||''):(secs[si]??'');
+  const target=ti!==null?L[ti]:null;
+  L.splice(from,1);item.section=sec;
+  if(target)L.splice(L.indexOf(target),0,item);
+  else{let at=-1;L.forEach((l,i)=>{if((l.section||'')===sec)at=i;});L.splice(at<0?L.length:at+1,0,item);}
+  window._lsSecs=window._lsSecs.filter(s=>s!==sec);lsRender();
+};
 window.lsLink=(i)=>{const u=prompt('رابط الملف (https://...)');if(!u||!/^https?:\/\//.test(u))return;const n=prompt('اسم الملف','ملف المحاضرة')||'ملف';window._lessons[i].files=(window._lessons[i].files||[]);window._lessons[i].files.push({name:n,url:u});lsRender();};
 window.lsUpload=async(input,i)=>{
-  const file=input.files[0];if(!file)return;
-  if(file.size>500*1024*1024){toast('⚠️ الملف أكبر من 500MB — ارفعه على درايف وحط رابطه','err');return;}
-  const p=document.getElementById('lsProg'+i);
-  const r=ref(storage,`section-files/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g,'_')}`);
-  const task=uploadBytesResumable(r,file);
-  task.on('state_changed',sn=>{if(p)p.textContent='⏳ '+Math.round(sn.bytesTransferred/sn.totalBytes*100)+'%';},
-    e=>{if(p)p.textContent='';toast('⚠️ فشل الرفع: '+e.message,'err');},
-    async()=>{const url=await getDownloadURL(task.snapshot.ref);window._lessons[i].files=(window._lessons[i].files||[]);window._lessons[i].files.push({name:file.name,url});lsRender();toast('✅ تم رفع الملف');});
+  const lesson=window._lessons[i];
+  for(const file of [...input.files]){
+    if(file.size>500*1024*1024){toast('⚠️ '+file.name+' أكبر من 500MB — ارفعه على درايف وحط رابطه','err');continue;}
+    const p=document.getElementById('lsProg'+window._lessons.indexOf(lesson));
+    const r=ref(storage,`section-files/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g,'_')}`);
+    await new Promise(res=>{const task=uploadBytesResumable(r,file);
+      task.on('state_changed',sn=>{if(p)p.textContent='⏳ '+file.name+' '+Math.round(sn.bytesTransferred/sn.totalBytes*100)+'%';},
+        e=>{toast('⚠️ فشل الرفع: '+e.message,'err');res();},
+        async()=>{const url=await getDownloadURL(task.snapshot.ref);lesson.files=(lesson.files||[]);lesson.files.push({name:file.name,url});res();});});
+  }
+  lsRender();toast('✅ تم الرفع');
+};
+
+// ═══ مكتبة Bunny لكل دورة ═══
+window._bunny=null;window._bvCache={};
+function lsItemKey(){const col=LS_COL[window._mType];return col&&window._mId?{col,id:window._mId}:null;}
+async function lsBunnyLoad(){
+  const k=lsItemKey(),key=k?k.col+'__'+k.id:'new';
+  if(window._bunny?.key===key)return;
+  window._bunny={key,loading:!!k,lib:null,form:false};lsBunnyRender();
+  if(!k)return;
+  try{const r=await callFn('adminBunny',{action:'get',...k});if(window._bunny.key!==key)return;window._bunny.lib=r.lib;}
+  catch(e){window._bunny.err=e.message;}
+  window._bunny.loading=false;lsRender();
+}
+window.lsBunnyLoad=lsBunnyLoad;
+function lsBunnyRender(){
+  const el=document.getElementById('lsBunny');if(!el)return;
+  const b=window._bunny;if(!b||b.key!==(lsItemKey()?lsItemKey().col+'__'+lsItemKey().id:'new')){lsBunnyLoad();return;}
+  if(!lsItemKey()){el.innerHTML='<div class="lsx-bunny">🎬 <b>مكتبة Bunny:</b> احفظ العنصر مرة أولاً، وبعدها بتقدر تربطه بمكتبته وتختار الفيديوهات منها.</div>';return;}
+  if(b.loading){el.innerHTML='<div class="lsx-bunny">⏳ جاري فحص مكتبة Bunny...</div>';return;}
+  if(b.lib&&!b.form){el.innerHTML=`<div class="lsx-bunny ok">✅ <b>مربوطة بمكتبة Bunny رقم ${escH(b.lib.libraryId)}</b>${b.lib.videoCount!=null?` — ${b.lib.videoCount} فيديو`:''}
+      <span style="flex:1"></span><button type="button" class="btn-sm lsx-mini" onclick="bvOpen({mode:'multi'})">🎬 استيراد فيديوهات</button>
+      <button type="button" class="btn-edit lsx-mini" onclick="window._bunny.form=true;lsBunnyRender()">⚙️ تعديل</button></div>`;return;}
+  el.innerHTML=`<div class="lsx-bunny ${b.lib?'':'warn'}" style="display:block">
+    ${b.lib?'⚙️ <b>تعديل ربط مكتبة Bunny</b>':'⚠️ <b>هالدورة مش مربوطة بمكتبة Bunny</b> — اربطها مرة وحدة وبعدها بتختار الفيديوهات من قائمة.'}
+    ${b.lib||b.form?`<div class="lsx-bform">
+      <ol class="lsx-hint" style="margin:0 0 8px;padding-inline-start:18px;line-height:1.9"><li>افتح bunny.net، ثم Stream، ثم مكتبة هالدورة.</li><li>من تبويب <b>API</b>: انسخ <b>Library ID</b> و<b>API Key</b>.</li><li>من تبويب <b>Security</b>: انسخ <b>Token authentication key</b> (هو مفتاح مختلف عن API Key).</li></ol><div class="lsx-hint" style="margin-bottom:8px">🔒 المفاتيح بتنحفظ بالسيرفر بس وما بترجع للمتصفح. وإذا الدورة بتشارك مكتبة دورة ثانية، اختارها من القائمة بدل المفاتيح.</div>
+      <div class="g2"><input class="ci" id="bl-id" dir="ltr" inputmode="numeric" placeholder="Library ID (مثل 795609)" value="${escH(b.lib?.libraryId||'')}">
+        <select class="cs" id="bl-copy" onchange="document.getElementById('bl-keys').style.display=this.value?'none':''"><option value="">مكتبة جديدة (بدخل المفاتيح)</option></select></div>
+      <div id="bl-keys" class="g2" style="margin-top:6px"><input class="ci" id="bl-api" type="password" dir="ltr" autocomplete="off" placeholder="${b.lib?.hasApiKey?'API Key — محفوظ (اتركه فاضي)':'API Key'}">
+        <input class="ci" id="bl-tok" type="password" dir="ltr" autocomplete="off" placeholder="${b.lib?.hasTokenKey?'Token authentication key — محفوظ':'Token authentication key'}"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn-sm" id="bl-save" onclick="lsBunnySave()">💾 حفظ واختبار</button>
+        ${b.lib?`<button type="button" class="btn-edit" onclick="window._bunny.form=false;lsBunnyRender()">إلغاء</button><button type="button" class="btn-del" onclick="lsBunnyRemove()">فك الربط</button>`:''}
+        <span id="bl-msg" class="lsx-hint"></span></div></div>`:`<div style="margin-top:8px"><button type="button" class="btn-sm" onclick="window._bunny.form=true;lsBunnyRender()">🔌 ربط مكتبة Bunny</button></div>`}
+  </div>`;
+  if(b.form||b.lib)callFn('adminBunny',{action:'linked'}).then(r=>{const s=document.getElementById('bl-copy');const me=lsItemKey();if(!s||!me)return;
+    const opts=(r.items||[]).filter(x=>x.key!==me.col+'__'+me.id);
+    s.innerHTML='<option value="">مكتبة جديدة (بدخل المفاتيح)</option>'+opts.map(x=>`<option value="${escH(x.key)}">نفس مكتبة: ${escH(x.title||x.key)} (${escH(x.libraryId)})</option>`).join('');
+    if(!opts.length)s.style.display='none';}).catch(()=>{});
+}
+window.lsBunnyRender=lsBunnyRender;
+window.lsBunnySave=async()=>{
+  const k=lsItemKey(),msg=document.getElementById('bl-msg'),btn=document.getElementById('bl-save');
+  const copyFrom=document.getElementById('bl-copy').value;
+  const body={action:'save',...k,libraryId:document.getElementById('bl-id').value.trim(),apiKey:document.getElementById('bl-api').value.trim(),tokenKey:document.getElementById('bl-tok').value.trim()};
+  if(copyFrom){body.copyFrom=copyFrom;}
+  btn.disabled=true;msg.textContent='⏳ جاري الحفظ والاختبار مع Bunny...';msg.style.color='';
+  try{const r=await callFn('adminBunny',body);window._bunny.lib=r.lib;window._bunny.form=false;window._bvList=null;toast(`✅ تم الربط — ${r.lib.videoCount} فيديو بالمكتبة`);lsRender();}
+  catch(e){msg.textContent='❌ '+e.message;msg.style.color='var(--er)';btn.disabled=false;}
+};
+window.lsBunnyRemove=async()=>{
+  if(!confirm('فك ربط مكتبة Bunny عن هالدورة؟ (الفيديوهات المضافة ما بتشتغل لحد ما تربطها مرة ثانية)'))return;
+  try{await callFn('adminBunny',{action:'remove',...lsItemKey()});window._bunny.lib=null;window._bunny.form=false;lsRender();}catch(e){toast('⚠️ '+e.message,'err');}
+};
+
+// نافذة اختيار الفيديو: single = لعنصر واحد، multi = استيراد عدة فيديوهات كعناصر
+window._bvList=null;
+window.bvOpen=async(opt)=>{
+  window._bvOpt=opt;window._bvSel=new Set();
+  let m=document.getElementById('bvModal');
+  if(!m){m=document.createElement('div');m.id='bvModal';m.className='bv-ov';m.onclick=e=>{if(e.target===m)bvClose();};document.body.appendChild(m);}
+  m.style.display='flex';
+  m.innerHTML=`<div class="bv-box"><div class="bv-head"><b>${opt.mode==='single'?'🎬 اختر فيديو من مكتبة Bunny':'🎬 استيراد فيديوهات من مكتبة Bunny'}</b>
+      <input class="ci" id="bv-q" placeholder="🔍 بحث بالاسم..." oninput="clearTimeout(window._bvT);window._bvT=setTimeout(bvSearch,350)">
+      <label class="lsx-hint" style="white-space:nowrap"><input type="checkbox" id="bv-hide" onchange="bvPaint()" ${opt.mode==='multi'?'checked':''}> إخفاء المضاف</label>
+      <button type="button" class="btn-del lsx-mini" onclick="bvClose()">✕</button></div>
+    <div class="bv-grid" id="bv-grid"><div class="lsx-hint">⏳ جاري تحميل الفيديوهات...</div></div>
+    ${opt.mode==='multi'?`<div class="bv-foot"><button type="button" class="btn-edit lsx-mini" onclick="bvAll()">تحديد الكل</button>
+      <select class="cs" id="bv-sec" style="max-width:220px">${lsSections().map((s,i)=>`<option value="${i}" ${opt.sec===i?'selected':''}>${escH(s||'بدون قسم')}</option>`).join('')}<option value="new" ${opt.sec==null&&!lsSections().length?'selected':''}>➕ قسم جديد…</option></select>
+      <label class="lsx-hint"><input type="checkbox" id="bv-sort" checked> رتّب حسب الاسم</label>
+      <span style="flex:1"></span><button type="button" class="btn-sm" id="bv-go" onclick="bvImport()">إضافة المحدد</button></div>`:''}</div>`;
+  document.getElementById('bv-q').focus();
+  if(window._bvList&&window._bvList.key===window._bunny?.key){bvPaint();return;}
+  await bvSearch();
+};
+window.bvClose=()=>{const m=document.getElementById('bvModal');if(m)m.style.display='none';};
+window.bvSearch=async()=>{
+  const q=(document.getElementById('bv-q')?.value||'').trim(),g=document.getElementById('bv-grid');
+  if(g)g.innerHTML='<div class="lsx-hint">⏳ جاري التحميل...</div>';
+  try{
+    let items=[],page=1,total=0;
+    do{const r=await callFn('adminBunny',{action:'videos',...lsItemKey(),search:q,page});items=items.concat(r.items);total=r.total;page++;}while(items.length<total&&page<=10);
+    items.forEach(v=>{window._bvCache[v.guid.toLowerCase()]=v;});
+    window._bvList={key:window._bunny?.key,q,items,total};bvPaint();
+  }catch(e){if(g)g.innerHTML=`<div class="lsx-hint" style="color:var(--er)">❌ ${escH(e.message)}</div>`;}
+};
+window.bvPaint=()=>{
+  const g=document.getElementById('bv-grid');if(!g||!window._bvList)return;
+  const used=lsUsed(),hide=document.getElementById('bv-hide')?.checked,multi=window._bvOpt.mode==='multi';
+  const list=window._bvList.items.filter(v=>!(hide&&used.has(v.guid.toLowerCase())));
+  g.innerHTML=list.map(v=>{const u=used.has(v.guid.toLowerCase()),sel=window._bvSel.has(v.guid);
+    return `<button type="button" class="bv-card${sel?' sel':''}${u?' used':''}" onclick="bvPick('${v.guid}')">
+      <div class="bv-th">${v.thumb?`<img src="${escH(v.thumb)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="bv-len">${lsDur(v.length)||'—'}</span>${multi?`<span class="bv-chk">${sel?'✓':''}</span>`:''}</div>
+      <div class="bv-t">${escH(lsClean(v.title)||v.guid)}</div>
+      <div class="bv-s">${v.status===4?(u?'✓ مضاف للدورة':''):v.status===5||v.status===6?'❌ فشل الرفع/المعالجة':'⏳ قيد المعالجة'+(v.progress?` ${v.progress}%`:'')}</div></button>`;}).join('')
+    ||`<div class="lsx-hint">${window._bvList.items.length?'كل الفيديوهات مضافة ✓':'ما في فيديوهات'+(window._bvList.q?' بهالاسم':' بالمكتبة')}</div>`;
+  const go=document.getElementById('bv-go');if(go){go.textContent=`إضافة المحدد (${window._bvSel.size})`;go.disabled=!window._bvSel.size;}
+};
+window.bvPick=guid=>{
+  const v=window._bvList.items.find(x=>x.guid===guid);if(!v)return;
+  if(window._bvOpt.mode==='multi'){window._bvSel.has(guid)?window._bvSel.delete(guid):window._bvSel.add(guid);bvPaint();return;}
+  const l=window._lessons[window._bvOpt.i];if(!l)return;
+  l.video=v.guid;l.dur=v.length||0;l.type=l.type||'video';if(!String(l.title||'').trim())l.title=lsClean(v.title);
+  bvClose();lsRender();toast('✅ تم اختيار الفيديو');
+};
+window.bvAll=()=>{const used=lsUsed(),hide=document.getElementById('bv-hide')?.checked;const vis=window._bvList.items.filter(v=>!(hide&&used.has(v.guid.toLowerCase())));
+  if(vis.every(v=>window._bvSel.has(v.guid)))window._bvSel.clear();else vis.forEach(v=>window._bvSel.add(v.guid));bvPaint();};
+window.bvImport=()=>{
+  let sv=document.getElementById('bv-sec').value,sec;
+  if(sv==='new'){const n=prompt('اسم القسم الجديد',`القسم ${lsSections().filter(Boolean).length+1}`);if(!n||!n.trim())return;sec=n.trim().slice(0,120);}
+  else sec=lsSections()[+sv]??'';
+  let vids=window._bvList.items.filter(v=>window._bvSel.has(v.guid));
+  if(document.getElementById('bv-sort').checked)vids.sort((a,b)=>lsClean(a.title).localeCompare(lsClean(b.title),'ar',{numeric:true}));
+  const L=window._lessons;let at=-1;L.forEach((l,i)=>{if((l.section||'')===sec)at=i;});
+  const add=vids.map(v=>({lid:lsId(),title:lsClean(v.title),type:'video',section:sec,desc:'',video:v.guid,dur:v.length||0,link:'',files:[]}));
+  L.splice(at<0?L.length:at+1,0,...add);window._lsSecs=window._lsSecs.filter(s=>s!==sec);
+  bvClose();lsRender();toast(`✅ انضاف ${add.length} فيديو — لا تنسَ 💾 الحفظ`);
 };
 function splitTabs(){
   const body=document.getElementById('mBody');const am=document.getElementById('m-afterMsg');if(!body||!am)return;
@@ -1877,7 +2148,7 @@ window.openModal=(type,id=null)=>{
   _learns.length=0;_topics.length=0;_components.length=0;_requirements.length=0;
   const labels={product:'منتج',course:'دورة',book:'كتاب',project:'مشروع',testimonial:'رأي',section:'قسم'};
   document.getElementById('mTitle').textContent=(id?'تعديل ':'إضافة ')+(labels[type]||type);
-  document.getElementById('mBody').innerHTML=mForms[type]||'';addVisibilityBox(type);fillWsSelect();window._lessons=[];lsRender();splitTabs();
+  document.getElementById('mBody').innerHTML=mForms[type]||'';addVisibilityBox(type);fillWsSelect();window._lessons=[];window._lsOpen=new Set();window._lsSecs=[];lsRender();splitTabs();
   if(type==='testimonial')fillItemRefOptions();
   if(id){
     const colMap={product:window._prods,course:window._courses,book:window._books,project:window._projects,testimonial:window._tests,section:window._sections};
@@ -1913,7 +2184,7 @@ window.saveModal=async()=>{
   if(document.getElementById('m-workshopId'))data.workshopId=g('m-workshopId');
   const afterMsg=document.getElementById('m-afterMsg')?g('m-afterMsg').trim().slice(0,2000):null;
   const hasLs=!!document.getElementById('lsList');
-  const lessons=hasLs?window._lessons.map(l=>({lid:l.lid||Math.random().toString(36).slice(2,10),spec:String(l.spec||'').slice(0,20000),lang:l.type==='assignment'||l.type==='quiz'?(l.lang||'Arduino'):'',title:String(l.title||'').trim().slice(0,200),type:l.type||'video',section:String(l.section||'').trim().slice(0,120),link:String(l.link||'').trim().slice(0,600),desc:String(l.desc||'').trim().slice(0,3000),video:String(l.video||'').trim().slice(0,500),files:(l.files||[]).filter(f=>f&&f.url).map(f=>({name:String(f.name||'ملف').slice(0,120),url:f.url}))})).filter(l=>l.title||l.video||l.link||l.files.length):null;
+  const lessons=hasLs?window._lessons.map(l=>({lid:l.lid||Math.random().toString(36).slice(2,10),spec:String(l.spec||'').slice(0,20000),lang:l.type==='assignment'||l.type==='quiz'?(l.lang||'Arduino'):'',title:String(l.title||'').trim().slice(0,200),type:l.type||'video',section:String(l.section||'').trim().slice(0,120),link:String(l.link||'').trim().slice(0,600),desc:String(l.desc||'').trim().slice(0,3000),video:String(l.video||'').trim().slice(0,500),dur:Math.round(Number(l.dur)||0),files:(l.files||[]).filter(f=>f&&f.url).map(f=>({name:String(f.name||'ملف').slice(0,120),url:f.url}))})).filter(l=>l.title||l.video||l.link||l.files.length):null;
   const allowEmails=document.getElementById('m-allowEmails')?[...new Set(g('m-allowEmails').split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)))].slice(0,500):null;
   if(hasLs)data.lessonsOutline=lessons.map(l=>l.title||'محاضرة');
   const accessCode=document.getElementById('m-accessCode')?g('m-accessCode').trim().slice(0,40):null;
@@ -1952,7 +2223,7 @@ async function loadPrivateFileUrl(type,id){
     const inp=document.getElementById('m-fileUrl');
     if(snap.exists()&&inp&&!inp.value)inp.value=snap.data().fileUrl||'';
     const am=document.getElementById('m-afterMsg');if(snap.exists()&&am)am.value=snap.data().message||'';
-    if(snap.exists()&&document.getElementById('lsList')){window._lessons=JSON.parse(JSON.stringify(snap.data().lessons||[]));lsRender();}
+    if(snap.exists()&&document.getElementById('lsList')){window._lessons=JSON.parse(JSON.stringify(snap.data().lessons||[]));window._lsOpen=new Set();window._lsSecs=[];lsRender();}
     const ae=document.getElementById('m-allowEmails');if(snap.exists()&&ae)ae.value=(snap.data().allowEmails||[]).join('\n');
     const ac=document.getElementById('m-accessCode');if(snap.exists()&&ac)ac.value=snap.data().accessCode||'';
   }catch(e){console.error(e);}
