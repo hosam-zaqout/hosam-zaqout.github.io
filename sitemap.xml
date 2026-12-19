@@ -691,6 +691,34 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.3engs.com/tools/battery-runtime/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/tools/system-losses/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/tools/panel-temperature/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/tools/string-voltage/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/tools/iv-curve/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/tools/tilt-row-spacing/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.3engs.com/tools/panel-datasheet/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.3engs.com/topics/</loc>
     <priority>0.7</priority>
   </url>
