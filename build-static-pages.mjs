@@ -35,7 +35,9 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 // محوّل نصوص المقالات — نفس الملف اللي تستخدمه لوحة التحكم وصفحة 404
 await import(new URL("./assets/md.js", import.meta.url));
-import { TOOLS, TOOL_CATS } from "./tools-data.mjs";
+import { TOOLS as BASE_TOOLS, TOOL_CATS } from "./tools-data.mjs";
+import { SOLAR_TOOLS } from "./solar-tools-data.mjs";
+const TOOLS = [...BASE_TOOLS, ...SOLAR_TOOLS];
 const md = globalThis.md3;
 
 // ---------------- الإعدادات ----------------
@@ -1165,7 +1167,7 @@ function toolPage(t, all) {
   const body = `${bc.html}
 <h1>${esc(t.emoji)} ${esc(t.title)}</h1>
 <section class="box answer"><h2>${hd("check", "باختصار")}</h2><p>${ltr(t.answer)}</p></section>
-<section class="box calc" data-tool="${t.slug}"><h2>🧮 الحاسبة</h2>${t.form}<div class="out" aria-live="polite"></div></section>
+${t.style ? `<link rel="stylesheet" href="${t.style}">\n` : ""}<section class="box calc" data-tool="${t.slug}"><h2>🧮 الحاسبة</h2>${t.form}<div class="out" aria-live="polite"></div></section>
 ${t.warn ? TOOLS_DISCLAIMER : ""}
 <section class="box"><h2>📐 طريقة الحساب</h2>${ltr(t.how)}</section>
 <section class="box"><h2>📝 مثال</h2><p>${ltr(t.example)}</p></section>
@@ -1174,7 +1176,7 @@ ${related.length ? `<h2 class="sec-title">📚 تعلّم أكثر</h2><div clas
 <h2 class="sec-title">🧮 حاسبات أخرى</h2>
 <div class="tlinks">${siblings.map((x) => `<a href="/tools/${x.slug}/">${esc(x.emoji)} ${esc(x.name)}</a>`).join("")}</div>
 <script src="/assets/tools.js?v=4" defer></script>
-${t.script ? `<script src="${t.script}" defer></script>\n` : ""}<script type="module" src="/assets/tools-pro.js?v=2"></script>`;
+${[].concat(t.script || []).map((s) => `<script src="${s}" defer></script>\n`).join("")}<script type="module" src="/assets/tools-pro.js?v=2"></script>`;
   return layout({ title: `${t.title} | ${BRAND}`, description: t.desc, canonical: SITE + url, schemas: [app, faq, bc.schema], body });
 }
 function toolsHub() {

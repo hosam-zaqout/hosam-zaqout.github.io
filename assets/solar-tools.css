@@ -1,0 +1,29 @@
+/* 3ENG.s — حاسبات الطاقة الشمسية: بيانات اللوح، التنبيهات، الرسوم */
+.calc h3.part{font-size:1.02rem;margin:22px 0 10px;padding-top:18px;border-top:1px dashed var(--line)}
+.calc h3.part.first{margin-top:0;padding-top:0;border:0}
+.pnl{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:14px;background:#0f1528}
+.pnl summary{cursor:pointer;padding:12px 0;font-weight:700}
+.pnl-s{display:block;font-weight:400;font-size:.82rem;color:var(--mut);text-align:right}
+.pnl .clr{min-height:40px;margin-bottom:6px}.pnl .hint{margin:0 0 12px}
+.calc input[type=range]{padding:0;height:36px;border:0;background:none;accent-color:var(--acc)}
+.calc label b{color:var(--acc2)}
+.al{display:flex;gap:10px;border:1px solid;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.94rem}
+.box p.al{color:#fff}.al.bad{background:#3d1216;border-color:#f87171}.al.mid{background:#3b2a0a;border-color:#F59E0B}.al.ok{background:#0d2a22;border-color:#34d399}
+.box p.mean{background:#0f1528;border-inline-start:3px solid var(--acc);border-radius:10px;padding:10px 14px;margin:12px 0}
+.mean b:first-child{color:var(--acc2)}
+.calc h3.ft{font-size:.95rem;margin:16px 0 4px}
+.fig{max-width:720px;margin:6px auto}.fig svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.figs>div{min-width:0}
+.fig text{font:12px Cairo,system-ui,sans-serif;fill:var(--mut)}.fig .ml{fill:var(--txt);font-weight:700}.fig .rl{font-size:11px}
+.fig path{fill:none}.fig .g{stroke:var(--line)}.fig .ax{stroke:#56617f}.fig .ln{stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.fig .ref{stroke:#56617f;stroke-width:1.5}.fig .mk{fill:var(--acc2);stroke:#131a2e;stroke-width:2}
+.fig .ch{stroke:var(--mut);stroke-dasharray:3 3}.fig .tip rect{fill:#232c47}
+.fig .br{fill:var(--acc)}.fig .ls{fill:#b4484c}
+.fig .zl{fill:#3a4566}.fig .zo{fill:#14533f}.fig .zh{fill:#b4484c}.fig .tk{stroke:var(--mut)}
+.fig .sb{fill:var(--txt);stroke:#0b1020;stroke-width:1.5}.fig .sb.mid{fill:var(--acc2)}
+.fig .pn{stroke:#60a5fa;stroke-width:6;stroke-linecap:round}.fig .ray{stroke:var(--acc2);stroke-width:1.5;stroke-dasharray:6 4}.fig .sun{fill:var(--acc2)}.fig .sh{stroke:#05070f;stroke-width:5}.fig .dm{stroke:var(--mut)}
+.box p.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--mut)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.lg .k1{background:var(--acc)}.lg .k2{background:#b4484c}.lg .k3{background:#14533f}.lg .k4{background:#3a4566}
+.box bdi[dir=ltr],.res b{white-space:nowrap}
+.box p.note{background:#1c2542;border:1px solid var(--acc);border-radius:12px;padding:10px 14px}
+@media(max-width:640px){.figs{grid-template-columns:1fr}.calc .fields.two{grid-template-columns:1fr 1fr}.calc .tbl th,.calc .tbl td{padding:7px 8px}.res .r{flex-wrap:wrap}}

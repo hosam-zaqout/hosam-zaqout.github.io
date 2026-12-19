@@ -1,7 +1,7 @@
 // صفحات الحاسبات /tools/{slug}/ — المحتوى هنا، والحساب في assets/tools.js
 // كل أداة: slug، عنوان، وصف (meta)، باختصار، نموذج الإدخال، طريقة الحساب، مثال، أسئلة شائعة، تصنيفات مرتبطة
 
-const f = {
+export const f = {
   num: (name, label, ph = "", extra = "") => `<label><span>${label}</span><input name="${name}" type="number" step="any" inputmode="decimal" dir="ltr" placeholder="${ph}"${extra}></label>`,
   numu: (name, label, units, def, value = "") => `<label><span>${label}</span><div class="u"><input name="${name}" type="number" step="any" inputmode="decimal" dir="ltr" value="${value}"><select name="${name}u">${units.map((u) => `<option${u === def ? " selected" : ""}>${u}</option>`).join("")}</select></div></label>`,
   sel: (name, label, opts, extra = "") => `<label><span>${label}</span><select name="${name}"${extra}>${opts.map(([v, t, s]) => `<option value="${v}"${s ? " selected" : ""}>${t}</option>`).join("")}</select></label>`,
@@ -39,7 +39,7 @@ ${S.res(410, 30, 95)}${S.dot(410, 30)}${S.w("M410 95V110H340")}${S.dot(410, 110)
 };
 
 // معادلة بسطر مستقل (من اليسار لليمين) — عشان ما يتداخل ترتيبها مع النص العربي
-const eq = (...lines) => lines.map((l) => `<p class="eq">${l}</p>`).join("");
+export const eq = (...lines) => lines.map((l) => `<p class="eq">${l}</p>`).join("");
 
 export const TOOL_CATS = [
   { id: "basics", label: "أساسيات الإلكترونيات", emoji: "⚡" },
