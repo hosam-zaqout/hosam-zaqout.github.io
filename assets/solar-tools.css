@@ -37,3 +37,4 @@
 .calc .tbl td:has(.lbar){width:40%}.lbar{display:block;height:10px;min-width:2px;border-radius:5px;background:var(--acc)}
 .fig .b0{fill:#56617f}.fig .b1{fill:#60a5fa}.fig .b2{fill:var(--acc)}.lg .k5{background:#56617f}.lg .k6{background:#60a5fa}
 @media(max-width:640px){.calc .map{height:250px}}
+.calc table.months tbody tr{cursor:pointer}.calc table.months tr.sel td{background:#2a2410;color:var(--acc2);font-weight:700}.calc table.months th small{font-weight:400;color:var(--mut)}
