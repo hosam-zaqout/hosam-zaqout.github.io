@@ -1167,7 +1167,7 @@ function toolPage(t, all) {
   const body = `${bc.html}
 <h1>${esc(t.emoji)} ${esc(t.title)}</h1>
 <section class="box answer"><h2>${hd("check", "باختصار")}</h2><p>${ltr(t.answer)}</p></section>
-${t.style ? `<link rel="stylesheet" href="${t.style}">\n` : ""}<section class="box calc" data-tool="${t.slug}"><h2>🧮 الحاسبة</h2>${t.form}<div class="out" aria-live="polite"></div></section>
+${[].concat(t.style || []).map((s) => `<link rel="stylesheet" href="${s}">\n`).join("")}<section class="box calc" data-tool="${t.slug}"><h2>🧮 الحاسبة</h2>${t.form}<div class="out" aria-live="polite"></div></section>
 ${t.warn ? TOOLS_DISCLAIMER : ""}
 <section class="box"><h2>📐 طريقة الحساب</h2>${ltr(t.how)}</section>
 <section class="box"><h2>📝 مثال</h2><p>${ltr(t.example)}</p></section>
