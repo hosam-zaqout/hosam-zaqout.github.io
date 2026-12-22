@@ -1177,7 +1177,7 @@ ${related.length ? `<h2 class="sec-title">📚 تعلّم أكثر</h2><div clas
 <h2 class="sec-title">🧮 حاسبات أخرى</h2>
 <div class="tlinks">${siblings.map((x) => `<a href="/tools/${x.slug}/">${esc(x.emoji)} ${esc(x.name)}</a>`).join("")}</div>
 <script src="/assets/tools.js?v=4" defer></script>
-${[].concat(t.script || []).map((s) => `<script src="${s}" defer></script>\n`).join("")}<script type="module" src="/assets/tools-pro.js?v=2"></script>`;
+${[].concat(t.script || []).map((s) => `<script src="${s}" defer></script>\n`).join("")}<script type="module" src="/assets/tools-pro.js?v=3"></script>`;
   return layout({ title: `${t.title} | ${BRAND}`, description: t.desc, canonical: SITE + url, schemas: [app, faq, bc.schema], body });
 }
 function toolsHub() {

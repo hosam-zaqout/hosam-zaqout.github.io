@@ -38,3 +38,13 @@
 .fig .b0{fill:#56617f}.fig .b1{fill:#60a5fa}.fig .b2{fill:var(--acc)}.lg .k5{background:#56617f}.lg .k6{background:#60a5fa}
 @media(max-width:640px){.calc .map{height:250px}}
 .calc table.months tbody tr{cursor:pointer}.calc table.months tr.sel td{background:#2a2410;color:var(--acc2);font-weight:700}.calc table.months th small{font-weight:400;color:var(--mut)}
+/* مسار الشمس والظلال */
+.calc .ob{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;min-width:0;background:#0f1528}.calc .ob legend{padding:0 8px;font-weight:700;color:var(--acc2)}
+.calc .ob[hidden],.calc .ob-add[hidden]{display:none}.calc .ob-x{min-height:40px;margin-top:6px;color:#fca5a5}
+.calc .ob-add{min-height:44px;padding:0 16px;border:1px solid var(--acc);border-radius:12px;text-decoration:none;margin-bottom:10px}
+.calc label.tm{display:block;margin:12px 0 4px}.calc label.tm input{width:100%}
+.fig .sil{fill:#b4484c;fill-opacity:.6;stroke:#f87171;stroke-width:1}.fig .hr{fill:var(--acc2)}
+.fig .gnd{fill:#1a2340}.fig .shd{fill:#05070f;fill-opacity:.72}.fig .obs{fill:#56617f;stroke:#cbd3e6;stroke-width:1}.fig .arr{fill:#60a5fa;fill-opacity:.55;stroke:#60a5fa;stroke-width:1.5}.fig .edge{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.fig .h0{fill:#0b1020}.fig .h1{fill:var(--acc)}.fig .h2{fill:#8a5a3c}.fig .h3{fill:#b4484c}.fig text.hx{fill:#fff;font-weight:700}
+.lg .k7{background:#60a5fa}.lg .k8{background:#05070f;outline:1px solid #56617f}.lg .k9{background:var(--acc2);border-radius:50%}.lg .k10{background:#8a5a3c}.lg .k11{background:#0b1020;outline:1px solid #56617f}
+.calc .ob .fields{align-items:end}
