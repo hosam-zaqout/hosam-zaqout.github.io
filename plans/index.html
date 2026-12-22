@@ -92,7 +92,8 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 summary{cursor:pointer;font-weight:800}
 details p{margin-top:8px;color:#c8d0e4}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:20px;color:var(--mut);font-size:.8rem;text-align:center}
-@media(max-width:900px){.tiers,.grid2{grid-template-columns:1fr}.top-links{display:none}.tbl{overflow-x:auto}}
+@media(max-width:900px){.tiers,.grid2{grid-template-columns:minmax(0,1fr)}.row{flex-wrap:wrap}.row>*{min-width:0;flex:1 1 130px}input,select,textarea{width:100%;min-width:0}.top-links{display:none}.tbl{overflow-x:auto}}
+@media(max-width:768px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

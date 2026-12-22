@@ -55,6 +55,7 @@ body{font-family:'Cairo',sans-serif;background:var(--dk);color:var(--tx);min-hei
 @keyframes sp{to{transform:rotate(360deg)}}
 .spin-ov p{font-size:.92rem;color:var(--mt);font-weight:600;}
 @media(max-width:480px){.card{padding:28px 20px;}.frow{grid-template-columns:1fr;}}
+@media(max-width:768px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 </style>
 <script src="/assets/track.js?v=1" defer></script>
 </head>
@@ -118,18 +119,28 @@ const ADMINS=['hosam2564491@gmail.com','info@3engs.com'];
 const app=initializeApp(CFG); getAnalytics(app);
 const auth=getAuth(app); const db=getFirestore(app); const gp=new GoogleAuthProvider();
 
-// If already logged in redirect
-onAuthStateChanged(auth, async user => {
-  if(user) {
-    await saveUser(user, user.providerData?.[0]?.providerId||'email');
-    let isAdmin = ADMINS.includes(user.email) && user.emailVerified;
-    // أو حساب رفعه الأدمن الأساسي لدور "admin"
-    if (!isAdmin && user.emailVerified) { try { const s = await getDoc(doc(db,'users',user.uid)); isAdmin = s.exists() && s.data().role === 'admin'; } catch(e) {} }
-    const back = new URLSearchParams(location.search).get('redirect') || '';
-    const safeBack = back.startsWith('https://www.3engs.com/') ? back : '';
-    window.location.href = safeBack || (isAdmin ? 'admin.html' : '/');
-  }
-});
+// النقل بعد الدخول لا ينتظر Firestore بلا حد: لو علّق الحفظ أو فشل ننقل المستخدم على أي حال
+const within=(p,ms)=>Promise.race([p.catch(e=>{console.warn(e);}),new Promise(r=>setTimeout(r,ms))]);
+let leaving=false, signingUp=false;
+function backUrl(){
+  const back=new URLSearchParams(location.search).get('redirect'); if(!back)return '';
+  try{const u=new URL(back,location.origin);return [location.origin,'https://www.3engs.com'].includes(u.origin)&&!u.pathname.startsWith('/auth')?u.href:'';}catch(e){return '';}
+}
+async function enter(user){
+  if(leaving||!user)return; leaving=true;
+  showOv(true,'تم تسجيل الدخول، جارٍ نقلك...');
+  let isAdmin=ADMINS.includes(user.email)&&user.emailVerified;
+  const role=async()=>{ // حساب رفعه الأدمن الأساسي لدور "admin"
+    if(isAdmin||!user.emailVerified)return;
+    const s=await getDoc(doc(db,'users',user.uid)); isAdmin=s.exists()&&s.data().role==='admin';
+  };
+  await Promise.all([within(saveUser(user,user.providerData?.[0]?.providerId||'email'),4000),within(role(),4000)]);
+  window.location.replace(backUrl()||(isAdmin?'/admin.html':'/'));
+}
+onAuthStateChanged(auth,user=>{ if(!signingUp)enter(user); });
+// على الجوال قد تتجمد الصفحة أثناء نافذة Google: نعيد الفحص عند الرجوع إليها
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!signingUp)enter(auth.currentUser); });
+window.addEventListener('pageshow',e=>{ if(e.persisted){leaving=false;showOv(false);enter(auth.currentUser);} });
 
 async function saveUser(user, provider='email'){
   const ref=doc(db,'users',user.uid);
@@ -173,18 +184,24 @@ window.doSignup=async()=>{
   if(pass!==pass2){showAlert('كلمتا المرور غير متطابقتين');return;}
   if(pass.length<6){showAlert('كلمة المرور يجب أن تكون 6 أحرف على الأقل');return;}
   showOv(true,'جاري إنشاء الحساب...');
+  signingUp=true;
   try{
     const c=await createUserWithEmailAndPassword(auth,email,pass);
     // رابط تأكيد الإيميل — لازم لفتح الدورات المسجّلة على هذا الإيميل
     try{await sendEmailVerification(c.user,{url:"https://www.3engs.com/my-courses/"});}catch(e){}
-    await updateProfile(c.user,{displayName:`${fn} ${ln}`.trim()});
-    await saveUser(c.user,'email');
-  }catch(e){showOv(false);showAlert(errs[e.code]||e.message);}
+    try{await updateProfile(c.user,{displayName:`${fn} ${ln}`.trim()});}catch(e){}
+    signingUp=false; await enter(c.user);
+  }catch(e){signingUp=false;showOv(false);showAlert(errs[e.code]||e.message);}
 };
 window.doGoogle=async()=>{
   showOv(true,'جاري التسجيل عبر Google...');
-  try{ await signInWithPopup(auth,gp); }
-  catch(e){showOv(false);if(e.code!=='auth/popup-closed-by-user')showAlert('فشل الاتصال بـ Google');}
+  try{ const c=await signInWithPopup(auth,gp); await enter(c.user); }
+  catch(e){
+    if(auth.currentUser){enter(auth.currentUser);return;}
+    showOv(false);
+    if(e.code==='auth/popup-blocked')showAlert('المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.');
+    else if(!['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code))showAlert('فشل الاتصال بـ Google');
+  }
 };
 window.doForgot=async()=>{
   const email=document.getElementById('l-email').value.trim();

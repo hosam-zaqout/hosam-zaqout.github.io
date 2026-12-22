@@ -180,6 +180,26 @@ html,body{height:100%;font-family:'Cairo',sans-serif;background:var(--dk);color:
 .bv-chk{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:6px;background:rgba(0,0,0,.6);border:2px solid #fff;display:grid;place-items:center;font-weight:900;color:var(--p)}
 .bv-card.sel .bv-chk{background:var(--p);color:#111;border-color:var(--p)}
 .bv-t{font-size:.78rem;font-weight:700;padding:7px 8px 2px;line-height:1.4}.bv-s{font-size:.68rem;color:var(--mt);padding:0 8px 8px;min-height:14px}
+/* الجوال: كل الصفوف تلتف داخل الإطار، والخانات 16px حتى لا يكبّر iOS الصفحة عند الكتابة */
+.lsx-mv{display:none}
+.ls-tabs{display:flex;gap:6px;margin-bottom:14px;position:sticky;top:-16px;background:var(--d2);padding:6px 0;z-index:2}
+@media(min-width:1000px){.mbox:has(#tabPriv){max-width:880px}}
+@media(max-width:768px){
+.ci,.cs,.cta,.modal input,.modal select,.modal textarea,.content input,.content select,.content textarea{font-size:16px!important}
+.modal{padding:8px}.mbox{padding:14px 10px;min-width:0}.mbox *{min-width:0}.mbox .lsx-num{min-width:24px;flex:none}#tabPriv>.opt-section{padding:8px 6px}.lsx-sec{margin-inline:-2px}
+.mfoot{position:sticky;bottom:-8px;background:var(--d2);padding:10px 0;margin-top:12px;z-index:3}.mfoot button{flex:1;padding:11px 8px}
+.irow{flex-wrap:wrap}.irow .iinfo{flex:1 1 60%}.ititle{white-space:normal;overflow-wrap:anywhere}.irow .iacts{flex:1 1 100%;flex-wrap:wrap}.irow .iacts>*{flex:1 1 auto;padding:9px 10px;text-align:center}
+.ls-tabs{top:-8px}.ls-tabs button{flex:1;padding:9px 6px;font-size:.76rem}
+.tag-input-row{flex-wrap:wrap}.tag-input-row input{flex:1 1 160px}
+.lsx-items{padding:6px}.lsx-sh,.lsx-row,.lsx-vid,.lsx-file{flex-wrap:wrap}
+.lsx-sh .lsx-sname{flex:1 1 calc(100% - 40px)}.lsx-sh .lsx-cnt{flex:1 1 auto}.lsx-tx{display:none}
+.lsx-row .lsx-title{flex:1 1 calc(100% - 60px)}.lsx-h{display:none}.lsx-mv{display:inline-block}
+.lsx-row>.lsx-title~.btn-edit:first-of-type{margin-inline-start:auto}
+.lsx-mini{padding:8px 10px!important}select.lsx-mini{font-size:16px!important}.lsx-type{padding:7px 11px}
+.lsx-vid .ci,.lsx-file .ci{flex:1 1 100%}.lsx-add>*{flex:1 1 auto!important}
+.bv-ov{padding:8px}.bv-box{max-height:94vh;max-height:94dvh}.bv-head{flex-wrap:wrap}.bv-head b{flex:1}.bv-head .ci{order:3;flex:1 1 100%}.bv-head label{order:4}
+.bv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.bv-foot .btn-sm{flex:1 1 100%}
+}
 </style>
 <script>try{localStorage.setItem("3e-notrack","1")}catch(e){}</script>
 </head>
@@ -1561,7 +1581,8 @@ function lsRow(l,i){
     ${vb?.thumb?`<img class="lsx-th" src="${escH(vb.thumb)}" alt="" onerror="this.remove()">`:`<span class="lsx-ic">${LS_ICON[t]||'🎬'}</span>`}
     <input class="ci lsx-title" value="${escH(l.title||'')}" placeholder="عنوان ${(LS_TYPES.find(x=>x[0]===t)||['','العنصر'])[1].replace(/^\S+\s/,'')}" oninput="_lessons[${i}].title=this.value">
     ${meta}${files}
-    <button type="button" class="btn-edit lsx-mini" onclick="lsToggle('${l.lid}')">${open?'▲ إغلاق':'✏️ تفاصيل'}</button>
+    <button type="button" class="btn-edit lsx-mini lsx-mv" title="لفوق" onclick="lsMoveItem(${i},-1)">⬆️</button><button type="button" class="btn-edit lsx-mini lsx-mv" title="لتحت" onclick="lsMoveItem(${i},1)">⬇️</button>
+    <button type="button" class="btn-edit lsx-mini" onclick="lsToggle('${l.lid}')">${open?'▲<span class="lsx-tx"> إغلاق</span>':'✏️<span class="lsx-tx"> تفاصيل</span>'}</button>
     <button type="button" class="btn-del lsx-mini" onclick="if(confirm('حذف «${escH((l.title||'العنصر').replace(/['\\]/g,''))}»؟')){_lessons.splice(${i},1);lsRender()}">🗑️</button>
   </div>`;
   if(!open)return row;
@@ -1610,6 +1631,18 @@ window.lsRenameSec=(si,v)=>{
 window.lsMoveSec=(si,d)=>{
   const secs=lsSections(),j=si+d;if(j<0||j>=secs.length)return;[secs[si],secs[j]]=[secs[j],secs[si]];
   window._lessons=secs.flatMap(s=>window._lessons.filter(l=>(l.section||'')===s));lsRender();
+};
+// ترتيب بالأزرار (السحب لا يعمل باللمس): يتحرك داخل القسم، وعند طرفه ينتقل للقسم المجاور
+window.lsMoveItem=(i,d)=>{
+  const L=window._lessons,item=L[i],sec=item.section||'',ids=L.map((l,k)=>k).filter(k=>(L[k].section||'')===sec),to=ids[ids.indexOf(i)+d];
+  if(to!==undefined)[L[i],L[to]]=[L[to],L[i]];
+  else{
+    const secs=lsSections(),ns=secs[secs.indexOf(sec)+d];if(ns===undefined)return;
+    if(ids.length===1&&!window._lsSecs.includes(sec)&&sec)window._lsSecs.push(sec);
+    L.splice(i,1);item.section=ns;const t=L.map((l,k)=>k).filter(k=>(L[k].section||'')===ns);
+    L.splice(!t.length?L.length:d>0?t[0]:t[t.length-1]+1,0,item);window._lsSecs=window._lsSecs.filter(x=>x!==ns);
+  }
+  lsRender();
 };
 window.lsDelSec=si=>{
   const s=lsSections()[si],n=window._lessons.filter(l=>(l.section||'')===s).length;
@@ -1773,7 +1806,7 @@ function splitTabs(){
   t2.innerHTML='<div class="note-info" style="margin-bottom:12px">🔒 كل اللي هون بيوصل للي دفع بس (أو صاحب الكود / الإيميل المسموح) — ما بيظهر بالصفحة العامة أبداً.</div>';
   if(fu){const l=fu.querySelector('label');if(l)l.textContent='📦 الملف (المدفوع بيوصل للمشتركين بس — المجاني تحميل للكل)';t2.appendChild(fu);}
   t2.appendChild(priv);
-  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;margin-bottom:14px;position:sticky;top:-26px;background:var(--d2);padding:6px 0;z-index:2';
+  const bar=document.createElement('div');bar.className='ls-tabs';
   bar.innerHTML='<button type="button" class="btn-sm" id="tb1">📄 صفحة العرض (قبل الشراء)</button><button type="button" class="btn-edit" id="tb2">🔒 محتوى المشتركين (بعد الشراء)</button>';
   body.append(bar,t1,t2);
   const sw=(n)=>{t1.style.display=n===1?'':'none';t2.style.display=n===2?'':'none';document.getElementById('tb1').className=n===1?'btn-sm':'btn-edit';document.getElementById('tb2').className=n===2?'btn-sm':'btn-edit';};

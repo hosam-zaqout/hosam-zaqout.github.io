@@ -396,7 +396,8 @@ ol.lessons li::before{content:counter(l);min-width:26px;color:var(--mut);font-si
 .vd input{position:absolute;width:21%;padding:6px 8px;text-align:center;font-weight:700;background:#0a0f1d;border:1.5px solid var(--acc);border-radius:9px;color:var(--txt);font:inherit;font-size:.95rem}
 .vd input.auto{border-color:var(--ok);color:var(--ok);background:#0d2a22;box-shadow:0 0 0 3px #34d39933}
 .calc .clr{background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit}
-@media(max-width:480px){.vd input{font-size:.8rem;padding:4px}.vd .lbl{font-size:18px}}
+@media(max-width:480px){.vd input{padding:4px 2px}.vd .lbl{font-size:18px}}
+@media(max-width:768px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 @media(max-width:820px){.hero,.grid2{grid-template-columns:1fr}header.top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px;row-gap:4px}.nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:16px;padding:4px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}h1{font-size:1.4rem}.facts th{white-space:normal}}
 `;
 

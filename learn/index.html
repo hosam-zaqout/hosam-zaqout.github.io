@@ -38,7 +38,8 @@ h1{font-size:1.3rem;margin-bottom:12px}
 .extra{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:12px 14px;margin-top:14px;white-space:pre-line;font-size:.9rem}
 .extra a{color:var(--ok);font-weight:700;word-break:break-all}
 .spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s .8s linear infinite;margin:60px auto}@keyframes s{to{transform:rotate(360deg)}}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:12px}#now,.files a{overflow-wrap:anywhere}.files .btn{margin:2px;padding:10px 14px;flex:1 1 auto}#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}
+@media(max-width:768px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -120,7 +121,7 @@ function show(d) {
   }
   function renderQuiz(l) {
     const b = box(), r = (P_.quiz || {})[l.lid];
-    b.innerHTML = (l.quiz || []).map((q, n) => `<div class="extra" style="background:#0f1528;border-color:var(--line)"><b style="white-space:pre-line">${n + 1}. ${esc(q.q)}</b>${q.free ? `<textarea id="qa${n}" dir="ltr" rows="8" style="width:100%;margin-top:8px;background:#0a0f1d;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:Consolas,monospace"></textarea><div id="qf${n}" style="margin-top:6px;white-space:pre-line"></div>` : ""}${q.options.map((o, k) => `<label style="display:block;margin-top:6px;cursor:pointer"><input type="radio" name="q${n}" value="${k}"> ${esc(o)}</label>`).join("")}</div>`).join("") + `<button class="btn" id="qs" style="margin-top:10px">إرسال الإجابات</button><p id="qm" style="margin-top:8px">${r ? `أفضل نتيجة: ${r.best}% — المحاولات: ${r.tries}/3` : ""}</p>`;
+    b.innerHTML = (l.quiz || []).map((q, n) => `<div class="extra" style="background:#0f1528;border-color:var(--line)"><b style="white-space:pre-line">${n + 1}. ${esc(q.q)}</b>${q.free ? `<textarea id="qa${n}" dir="ltr" rows="8" style="width:100%;margin-top:8px;background:#0a0f1d;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:Consolas,monospace"></textarea><div id="qf${n}" style="margin-top:6px;white-space:pre-line"></div>` : ""}${(q.options || []).map((o, k) => `<label style="display:block;margin-top:6px;cursor:pointer"><input type="radio" name="q${n}" value="${k}"> ${esc(o)}</label>`).join("")}</div>`).join("") + `<button class="btn" id="qs" style="margin-top:10px">إرسال الإجابات</button><p id="qm" style="margin-top:8px">${r ? `أفضل نتيجة: ${r.best}% — المحاولات: ${r.tries}/3` : ""}</p>`;
     $("qs").onclick = async () => { const answers = (l.quiz || []).map((q, n) => { if (q.free) return $("qa" + n).value; const c = b.querySelector(`input[name=q${n}]:checked`); return c ? +c.value : -1; });
       $("qm").textContent = "⏳ جاري التصحيح..."; try { const x = await act({ action: "quiz", lid: l.lid, answers }); (P_.quiz = P_.quiz || {})[l.lid] = x; (x.results || []).forEach((y, n) => { const f = $("qf" + n); if (f) f.textContent = y.score + "% — " + y.feedback; }); $("qm").textContent = `نتيجتك ${x.last}% — ${x.passed ? "✅ ناجح" : "لم تنجح بعد"} — المحاولات ${x.tries}/3`; } catch (e) { $("qm").textContent = "⚠️ " + e.message; } };
   }
@@ -170,7 +171,7 @@ function show(d) {
     if (type === "quiz") renderQuiz(l); if (type === "assignment") renderTasks(l); if (type === "project") renderProject();
     try { localStorage.setItem("learn_" + col + id, i); } catch (e) {}
   };
-  document.querySelectorAll(".list button").forEach((b) => b.onclick = () => { play(+b.dataset.i); if (innerWidth < 860) $("now").scrollIntoView({ behavior: "smooth" }); });
+  document.querySelectorAll(".list button").forEach((b) => b.onclick = () => { play(+b.dataset.i); if (innerWidth < 860) $(L[cur].video ? "pl" : "now").scrollIntoView({ behavior: "smooth" }); });
   $("prev").onclick = () => cur > 0 && play(cur - 1);
   $("next").onclick = () => cur < L.length - 1 && play(cur + 1);
   $("mark").onclick = () => { const on = !done.includes(cur); done = on ? [...done, cur] : done.filter((x) => x !== cur); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} paint(); if (auth.currentUser && L[cur].lid) act({ action: "done", lid: L[cur].lid, value: on }).catch(() => {}); };
