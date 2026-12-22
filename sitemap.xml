@@ -723,6 +723,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.3engs.com/tools/sun-path/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.3engs.com/topics/</loc>
     <priority>0.7</priority>
   </url>
