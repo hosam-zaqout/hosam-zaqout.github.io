@@ -157,6 +157,8 @@ html,body{height:100%;font-family:'Cairo',sans-serif;background:var(--dk);color:
 .lsx-chip{font-size:.68rem;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.07);color:var(--mt);white-space:nowrap}
 .lsx-chip.ok{background:rgba(16,185,129,.13);color:var(--ok)}.lsx-chip.warn{background:rgba(239,68,68,.12);color:var(--er)}
 .lsx-det{border:1px solid rgba(245,158,11,.45);border-top:0;border-radius:0 0 9px 9px;padding:10px;margin-top:-5px;display:flex;flex-direction:column;gap:7px;background:rgba(15,23,42,.6)}
+.hw-imp{border:1px dashed var(--br);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;font-size:.8rem}.hw-imp label{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hw-imp input{max-width:100%}
+.hw-warn,.hw-ok{font-size:.78rem;line-height:1.9;border-radius:8px;padding:8px 10px;background:rgba(245,158,11,.1);overflow-wrap:anywhere}.hw-ok{background:rgba(16,185,129,.1)}
 .lsx-types{display:flex;gap:4px;flex-wrap:wrap}
 .lsx-type{background:transparent;border:1px solid var(--b2);color:var(--mt);border-radius:20px;padding:3px 10px;font-family:inherit;font-size:.74rem;cursor:pointer}
 .lsx-type.on{background:var(--p);color:#111;border-color:var(--p);font-weight:700}
@@ -1594,7 +1596,8 @@ function lsRow(l,i){
       ${l.video?`<button type="button" class="btn-del lsx-mini" onclick="_lessons[${i}].video='';_lessons[${i}].dur=0;lsRender()">✕</button>`:''}
     </div>${vk==='bunny'&&vb?`<div class="lsx-vinfo" dir="auto">🎬 ${escH(lsClean(vb.title))}${vb.length?' • '+lsDur(vb.length):''}${vb.status!==4?' • ⏳ لسّا بتتجهّز على Bunny':''}</div>`:''}`:''}
     ${t==='link'?`<input class="ci" dir="ltr" value="${escH(l.link||'')}" placeholder="رابط التحميل أو الموقع https://..." oninput="_lessons[${i}].link=this.value">`:''}
-    ${t==='assignment'||t==='quiz'?`<select class="cs" onchange="_lessons[${i}].lang=this.value">${['Arduino','ESP32','Python'].map(x=>`<option ${l.lang===x?'selected':''}>${x}</option>`).join('')}</select>
+    ${t==='assignment'?`<select class="cs" onchange="_lessons[${i}].lang=this.value;lsRender()"><option value="calc" ${l.lang==='calc'?'selected':''}>🔢 واجب حسابي (أرقام + شرح)</option>${['Arduino','ESP32','Python'].map(x=>`<option ${(l.lang||'Arduino')===x?'selected':''} value="${x}">💻 كود ${x}</option>`).join('')}</select>`:''}
+    ${t==='assignment'&&l.lang==='calc'?hwEditor(l,i):t==='assignment'||t==='quiz'?`${t==='quiz'?`<select class="cs" onchange="_lessons[${i}].lang=this.value">${['Arduino','ESP32','Python'].map(x=>`<option ${l.lang===x?'selected':''}>${x}</option>`).join('')}</select>`:''}
       <textarea class="cta" dir="auto" rows="7" placeholder="${t==='quiz'?'س: ما وظيفة delay؟&#10;- تشغيل LED&#10;* إيقاف البرنامج مؤقتاً&#10;&#10;س: سؤال كود (بدون خيارات = تصحيح AI)&#10;معيار: المطلوب بدقة':'س: اكتب كوداً يضيء LED كل ثانية&#10;معيار: يستخدم pinMode و digitalWrite و delay(1000)&#10;&#10;س: السؤال التالي...'}" oninput="_lessons[${i}].spec=this.value">${escH(l.spec||'')}</textarea>
       <div class="lsx-hint">${t==='quiz'?'كل سؤال يبدأ بـ «س:»، الخيارات بـ «-»، والصحيح بـ «*».':'كل مهمة تبدأ بـ «س:»، ومعيار التصحيح بـ «معيار:».'}</div>`:''}
     <textarea class="cta" rows="2" placeholder="${t==='text'?'النص / القراءة':'وصف قصير (اختياري)'}" oninput="_lessons[${i}].desc=this.value">${escH(l.desc||'')}</textarea>
@@ -1607,6 +1610,34 @@ function lsRow(l,i){
   return row;
 }
 window.lsRender=lsRender;
+// ═══ 🔢 الواجب الحسابي: استيراد من PDF + فحص قبل الحفظ (adminHomework) ═══
+window._hw={}; // lid → {busy, warnings, items, errors}
+function hwEditor(l,i){
+  const h=window._hw[l.lid]||{},ph='س: أربعة ألواح على التوالي، احسب جهد السلسلة. أي طريقة تحتاج كوابل أثخن؟ ولماذا؟\nرقم: جهد السلسلة [V] = 150 ± 2%\nرقم: عدد الألواح = 4 ± 0\nمعيار: يذكر أن تيار التوازي أكبر\nحل: V = 4 × 37.5 = 150 V';
+  return `<div class="hw-imp"><b>📄 استيراد من PDF</b>
+      <label>الواجب <input type="file" accept="application/pdf" id="hwQ${i}"></label>
+      <label>الحل (ما بيظهر للطالب إلا بعد ما يخلّص) <input type="file" accept="application/pdf" id="hwS${i}"></label>
+      <button type="button" class="btn-sm" ${h.busy?'disabled':''} onclick="hwImport(${i})">${h.busy?'⏳ الـ AI بيقرأ الملفين، ممكن ياخد دقيقة أو أكثر…':'🤖 اقرأ الملفين وجهّز الأسئلة'}</button></div>
+    <textarea class="cta" dir="rtl" rows="14" placeholder="${escH(ph)}" oninput="_lessons[${i}].spec=this.value;delete _hw['${escH(l.lid)}']">${escH(l.spec||'')}</textarea>
+    <div class="lsx-hint">كل سؤال يبدأ بـ «س:»، وكل ناتج بسطر «رقم: الاسم [الوحدة] = القيمة ± الهامش»، وتصحيح الشرح بـ «معيار:»، والحل بـ «حل:». الأرقام بيصلّحها الحساب، والشرح الـ AI.</div>
+    <button type="button" class="btn-edit lsx-mini" style="align-self:flex-start" onclick="hwCheck(${i})">🔍 افحص الواجب</button>
+    ${(h.warnings||[]).length?`<div class="hw-warn"><b>⚠️ راجع هاي النقاط:</b><br>${h.warnings.map(escH).join('<br>')}</div>`:''}
+    ${(h.errors||[]).length?`<div class="hw-warn"><b>❌ لازم تتصلّح:</b><br>${h.errors.map(escH).join('<br>')}</div>`:''}
+    ${h.items?`<div class="hw-ok">${h.errors.length?'':'✅ الواجب جاهز — '}${h.items.length} سؤال<br>${h.items.map((q,n)=>`<b>${n+1}.</b> ${q.nums.map(x=>`${escH(x.label)} = <bdi dir="ltr">${x.value} ${escH(x.unit)} (±${x.tol.v}${x.tol.pct?'%':''})</bdi>`).join(' • ')||'بدون أرقام'}${q.criteria?' • ✍️ شرح':''}${q.solution?'':' • <span style="color:var(--er)">بدون حل</span>'}`).join('<br>')}</div>`:''}`;
+}
+const hwB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>no(new Error('ما قدرت أقرأ الملف'));r.readAsDataURL(f);});
+window.hwImport=async i=>{
+  const l=window._lessons[i],q=document.getElementById('hwQ'+i).files[0],s=document.getElementById('hwS'+i).files[0];
+  if(!q||!s){toast('⚠️ اختار ملف الواجب وملف الحل','err');return;}
+  if(q.size+s.size>15*1024*1024){toast('⚠️ حجم الملفين مع بعض لازم يكون أقل من 15MB','err');return;}
+  if(String(l.spec||'').trim()&&!confirm('في أسئلة مكتوبة، بدك تستبدلها؟'))return;
+  window._hw[l.lid]={busy:true};lsRender();
+  try{const r=await callFn('adminHomework',{action:'extract',homework:await hwB64(q),solution:await hwB64(s)});
+    l.spec=r.spec;window._hw[l.lid]={items:r.items,errors:r.errors,warnings:r.warnings};toast('✅ جهزت الأسئلة، راجعها قبل الحفظ');
+  }catch(e){delete window._hw[l.lid];toast('⚠️ '+e.message,'err');}
+  lsRender();
+};
+window.hwCheck=async i=>{const l=window._lessons[i];try{window._hw[l.lid]=await callFn('adminHomework',{action:'check',spec:l.spec||''});lsRender();}catch(e){toast('⚠️ '+e.message,'err');}};
 window.lsToggle=k=>{window._lsOpen.has(k)?window._lsOpen.delete(k):window._lsOpen.add(k);lsRender();};
 window.lsToggleAll=()=>{if(window._lsOpen.size)window._lsOpen.clear();else window._lessons.forEach(l=>window._lsOpen.add(l.lid));lsRender();};
 window.lsAdd=(si,type='video')=>{
@@ -2351,10 +2382,10 @@ window.prLoad=async()=>{
 };
 window.prRender=()=>{const f=document.getElementById('prCourse').value,qq=document.getElementById('prQ').value.toLowerCase();const r=window._prog.filter(p=>(!f||p.col+'/'+p.id===f)&&(!qq||(p.email||'').includes(qq)));
   document.getElementById('prTable').innerHTML=r.map(p=>{const q=Object.values(p.quiz||{}),a=Object.values(p.asg||{});
-    return `<tr><td dir="ltr" style="font-size:.76rem">${escH(p.email)}</td><td style="font-size:.76rem">${escH(p.title)}</td><td>${(p.done||[]).length}/${p.total||0}</td><td>${(()=>{const w=Object.values(p.watch||{});return w.length?Math.round(w.reduce((s,x)=>s+(x.pct||0),0)/w.length)+'% ('+w.length+' فيديو)':'—';})()}</td><td>${q.map(x=>x.best+'%').join('، ')||'—'}</td><td>${Object.keys(p.asg||{}).map(k=>`<button class="btn-edit" style="font-size:.7rem" onclick="prAsg('${p._id}','${k}')">${p.asg[k].score}% ✏️</button>`).join(' ')||'—'}</td>
+    return `<tr><td dir="ltr" style="font-size:.76rem">${escH(p.email)}</td><td style="font-size:.76rem">${escH(p.title)}</td><td>${(p.done||[]).length}/${p.total||0}</td><td>${(()=>{const w=Object.values(p.watch||{});return w.length?Math.round(w.reduce((s,x)=>s+(x.pct||0),0)/w.length)+'% ('+w.length+' فيديو)':'—';})()}</td><td>${q.map(x=>x.best+'%').join('، ')||'—'}</td><td>${Object.keys(p.asg||{}).filter(k=>p.asg[k].results).map(k=>`<button class="btn-edit" style="font-size:.7rem" onclick="prAsg('${p._id}','${k}')">${p.asg[k].score}% ✏️</button>${(p.asg[k].photos||[]).map(u=>`<a href="${escH(u)}" target="_blank" rel="noopener" title="صورة خطوات الحل">📷</a>`).join('')}`).join(' ')||'—'}</td>
       <td style="font-size:.74rem">${p.project?`<a href="${escH(p.project.fileUrl)}" target="_blank" rel="noopener" style="color:var(--ac)">📎 ${escH(p.project.name)}</a><br>${({pending:'⏳ بانتظارك',approved:'✅ موافق',rejected:'⚠️ مرفوض'})[p.project.status]||''}<br><button class="btn-edit" style="font-size:.7rem" onclick="prProj('${p._id}','approved')">✅</button> <button class="btn-del" style="font-size:.7rem" onclick="prProj('${p._id}','rejected')">❌</button> <label class="btn-edit" style="font-size:.7rem;cursor:pointer">🎓 ${p.certUrl?'تغيير الشهادة':'رفع الشهادة'}<input type="file" style="display:none" onchange="prCert('${p._id}',this)"></label>`:'—'}</td></tr>`;}).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--mt);padding:20px">لا يوجد بعد</td></tr>';
 };
-window.prAsg=async(id,k)=>{const p=window._prog.find(x=>x._id===id),a=p.asg[k];const txt=(a.answers||[]).map((c,i)=>`── سؤال ${i+1} (${a.results?.[i]?.score??'?'}%) ──\n${c}\n${a.results?.[i]?.feedback||''}`).join('\n\n');const v=prompt('حل الطالب:\n\n'+txt.slice(0,1500)+'\n\nالعلامة النهائية:',a.score);if(v===null)return;const n=Math.max(0,Math.min(100,parseInt(v)||0));await updateDoc(doc(db,'course_progress',id),{['asg.'+k+'.score']:n});toast('✅ تم تعديل العلامة');prLoad();};
+window.prAsg=async(id,k)=>{const p=window._prog.find(x=>x._id===id),a=p.asg[k];const txt=(a.answers||[]).map((c,i)=>`── سؤال ${i+1} (${a.results?.[i]?.score??'?'}%) ──\n${typeof c==='string'?c:(c.nums||[]).map((x,k)=>(a.results?.[i]?.nums?.[k]?'✓ ':'✗ ')+(x||'(فارغ)')).join('  |  ')+(c.text?'\n'+c.text:'')}\n${a.results?.[i]?.feedback||''}`).join('\n\n');const v=prompt('حل الطالب:\n\n'+txt.slice(0,8000)+'\n\nالعلامة النهائية:',a.score);if(v===null)return;const n=Math.max(0,Math.min(100,parseInt(v)||0));await updateDoc(doc(db,'course_progress',id),{['asg.'+k+'.score']:n});toast('✅ تم تعديل العلامة');prLoad();};
 window.prProj=async(id,st)=>{const note=st==='rejected'?prompt('شو لازم يعدّل الطالب؟'):'';if(note===null)return;await updateDoc(doc(db,'course_progress',id),{'project.status':st,'project.adminNote':note||''});toast('✅ تم، وبيوصل الطالب إيميل');prLoad();};
 window.prCert=async(id,input)=>{const f=input.files[0];if(!f)return;const r=ref(storage,'section-files/cert_'+Date.now()+'_'+f.name.replace(/[^a-zA-Z0-9.]/g,'_'));await uploadBytesResumable(r,f);await updateDoc(doc(db,'course_progress',id),{certUrl:await getDownloadURL(r)});toast('🎓 تم رفع الشهادة وإبلاغ الطالب');prLoad();};
 // ─── 🏷️ أكواد الخصم (coupons/{CODE}) ───

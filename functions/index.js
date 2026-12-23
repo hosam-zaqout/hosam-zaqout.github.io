@@ -1510,6 +1510,7 @@ exports.getLessons = onRequest(
     const head = { title: item.title || item.name || "", emoji: item.emoji || "🎓", signedIn: !!user, email, hasCode: norm(priv.accessCode).length >= 4, codeWrong: !!code && !codeOk };
     if (!allowed) { res.status(403).json({ ...head, error: "غير مصرح" }); return; }
     const lib = (await db.collection("bunny_libs").doc(`${col}__${id}`).get()).data() || null;
+    const progress = user ? (await db.collection("course_progress").doc(`${col}__${id}__${user.uid}`).get()).data() || {} : {};
     const lessons = (Array.isArray(priv.lessons) ? priv.lessons : []).map((l) => ({
       title: String(l.title || "").substring(0, 200),
       type: String(l.type || "video").substring(0, 20),
@@ -1519,13 +1520,14 @@ exports.getLessons = onRequest(
       lang: String(l.lang || ""),
       // الأسئلة بدون الإجابات أو معايير التصحيح
       quiz: l.type === "quiz" ? parseQuiz(l.spec).map((x) => ({ q: x.q, options: x.options, free: !!x.free })) : undefined,
-      tasks: l.type === "assignment" ? parseTasks(l.spec).map((x) => ({ q: x.q })) : undefined,
+      tasks: l.type !== "assignment" ? undefined
+        : l.lang === HW.CALC ? HW.publicTasks(l.spec, HW.isFinished(progress.asg?.[l.lid], ASG_TRIES))
+          : parseTasks(l.spec).map((x) => ({ q: x.q })),
       desc: String(l.desc || "").substring(0, 3000),
       video: lessonVideo(l.video, lib),
       dur: Math.max(0, Math.min(86400, Math.round(Number(l.dur) || 0))),
       files: (Array.isArray(l.files) ? l.files : []).filter((f) => /^https?:\/\//.test(f.url || "")).map((f) => ({ name: String(f.name || "ملف").substring(0, 120), url: f.url })),
     }));
-    const progress = user ? (await db.collection("course_progress").doc(`${col}__${id}__${user.uid}`).get()).data() || {} : {};
     logger.info("Lessons opened", { col, id, by: email || (invoiceId ? "order-link" : "?") });
     res.status(200).json({ ...head, lessons, progress: { done: progress.done || [], quiz: progress.quiz || {}, asg: progress.asg || {}, project: progress.project || null, certUrl: progress.certUrl || "", watch: progress.watch || {}, bookmarks: progress.bookmarks || {} }, name: (user && user.name) || "", fileUrl: /^https?:\/\//.test(priv.fileUrl || "") ? priv.fileUrl : "", message: String(priv.message || "") });
   }
@@ -1691,6 +1693,7 @@ BUILD_DOCS.forEach((path) => {
 // ─────────────────────────────────────────────
 const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
 const GRADE_MODEL = "claude-haiku-4-5-20251001";
+const HW = require("./homework");
 const QUIZ_TRIES = 3, ASG_TRIES = 2, QUIZ_PASS = 60;
 // كل سؤال يبدأ بسطر "س:" — فنص السؤال يقدر يحتوي أسطراً فارغة
 const blocks = (t) => String(t || "").replace(/\r/g, "").split(/\n(?=\s*س\s*[:：])/).map((b) => b.trim()).filter(Boolean);
@@ -1727,6 +1730,65 @@ async function gradeTask(task, code, lang) {
   const o = JSON.parse(m[0]);
   return { score: Math.max(0, Math.min(100, Math.round(Number(o.score) || 0))), feedback: String(o.feedback || "").substring(0, 800) };
 }
+// 🔢 الواجب الحسابي: الأرقام بالحساب، والشرح بالذكاء الاصطناعي (functions/homework.js)
+async function gradeHomework({ req, res, ref, base, L, lid, col, id, user }) {
+  const { items, errors } = HW.parseHomework(L.spec);
+  if (errors.length) { logger.error("Homework spec invalid", { col, id, lid, errors: errors.slice(0, 5) }); res.status(400).json({ error: "الواجب غير جاهز بعد، راسل المدرّس" }); return; }
+  const answers = HW.cleanAnswers(items, req.body.answers);
+  if (!answers.some((a) => a.text || a.nums.some(Boolean))) { res.status(400).json({ error: "اكتب إجابة واحدة على الأقل" }); return; }
+  let photos;
+  try { photos = HW.readPhotos(req.body.photos); } catch (e) { res.status(400).json({ error: e.message }); return; }
+  const admin = await isAdmin(user); // المدرّس يجرّب واجبه بلا حد
+  // نحجز المحاولة قبل التصحيح حتى لا يتجاوز إرسالان معاً الحد، ونعيدها إذا فشل التصحيح
+  const bump = (d) => db.runTransaction(async (t) => {
+    const tries = (await t.get(ref)).data()?.asg?.[lid]?.tries || 0;
+    if (d > 0 && !admin && tries >= ASG_TRIES) return 0;
+    t.set(ref, { ...base, asg: { [lid]: { tries: Math.max(0, tries + d) } } }, { merge: true });
+    return tries + d;
+  });
+  const tries = await bump(1);
+  if (!tries) { res.status(400).json({ error: "استنفدت محاولات هذا الواجب" }); return; }
+  try {
+    const ai = HW.needsAI(items, answers, photos) ? await HW.gradeWithAI({ key: ANTHROPIC_API_KEY.value(), model: GRADE_MODEL, items, answers, photos }) : null;
+    const { results, score } = HW.scoreHomework(items, answers, ai);
+    const bucket = getStorage().bucket("engs-website.firebasestorage.app");
+    const urls = await Promise.all(photos.map(async (p, i) => {
+      const token = crypto.randomUUID(), path = `homework/${col}__${id}/${user.uid}/${lid}_${Date.now()}_${i + 1}.${p.type.split("/")[1]}`;
+      await bucket.file(path).save(p.buf, { contentType: p.type, metadata: { metadata: { firebaseStorageDownloadTokens: token } } });
+      return `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(path)}?alt=media&token=${token}`;
+    }));
+    const r = await db.runTransaction(async (t) => {
+      const prev = (await t.get(ref)).data()?.asg?.[lid] || {};
+      const x = { tries: Math.max(prev.tries || 0, tries), score: Math.max(prev.score || 0, score), last: score, results, answers, photos: urls };
+      t.set(ref, { ...base, asg: { [lid]: x } }, { merge: true });
+      return x;
+    });
+    res.status(200).json({ ...r, ...(HW.isFinished(r, ASG_TRIES) ? { tasks: HW.publicTasks(L.spec, true) } : {}) });
+  } catch (e) {
+    logger.error("Homework grading failed", { col, id, lid, msg: e.message });
+    await bump(-1).catch(() => {});
+    res.status(502).json({ error: "تعذّر التصحيح حالياً، حاول لاحقاً (لم تُحتسب المحاولة)" });
+  }
+}
+// 📄 أدمن: استيراد الواجب من PDF، وفحص نصه — extract {homework, solution} (base64) | check {spec}
+exports.adminHomework = onRequest(
+  { region: "us-central1", secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 300, memory: "512MiB" },
+  async (req, res) => {
+    setCORS(req, res);
+    if (req.method === "OPTIONS") { res.status(204).send(""); return; }
+    const user = await verifyToken(req);
+    if (!(await isAdmin(user))) { res.status(403).json({ error: "للأدمن فقط" }); return; }
+    const { action, spec, homework, solution } = req.body || {};
+    if (action === "check") { res.json(HW.parseHomework(spec)); return; }
+    if (action !== "extract") { res.status(400).json({ error: "إجراء غير معروف" }); return; }
+    const isPdf = (d) => typeof d === "string" && d.startsWith("JVBER"); // %PDF
+    if (!isPdf(homework) || !isPdf(solution)) { res.status(400).json({ error: "ارفع ملفين PDF: الواجب والحل" }); return; }
+    try {
+      const out = await HW.extractHomework({ key: ANTHROPIC_API_KEY.value(), homework, solution });
+      res.json({ ...out, ...HW.parseHomework(out.spec) });
+    } catch (e) { logger.error("Homework import failed", { msg: e.message }); res.status(502).json({ error: "تعذّرت قراءة الملفين، حاول مرة ثانية" }); }
+  }
+);
 exports.courseAction = onRequest(
   { region: "us-central1", secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 120 },
   async (req, res) => {
@@ -1783,6 +1845,7 @@ exports.courseAction = onRequest(
       await ref.set({ ...base, quiz: { [lid]: r } }, { merge: true });
       res.status(200).json(r); return;
     }
+    if (action === "assignment" && L?.type === "assignment" && L.lang === HW.CALC) { await gradeHomework({ req, res, ref, base, L, lid, col, id, user }); return; }
     if (action === "assignment" && L?.type === "assignment") {
       const T = parseTasks(L.spec), prev = cur.asg?.[lid] || { tries: 0 };
       if (prev.tries >= ASG_TRIES) { res.status(400).json({ error: "استنفدت محاولات هذا الواجب" }); return; }

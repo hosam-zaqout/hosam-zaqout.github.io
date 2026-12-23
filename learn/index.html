@@ -38,6 +38,15 @@ h1{font-size:1.3rem;margin-bottom:12px}
 .extra{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:12px 14px;margin-top:14px;white-space:pre-line;font-size:.9rem}
 .extra a{color:var(--ok);font-weight:700;word-break:break-all}
 .spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s .8s linear infinite;margin:60px auto}@keyframes s{to{transform:rotate(360deg)}}
+.hw{background:#0f1528;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;overflow-wrap:anywhere}
+.hwq{display:flex;gap:10px;align-items:flex-start}.hwq>div{min-width:0;flex:1}.hwn{background:var(--acc);color:#0b1020;border-radius:8px;min-width:28px;text-align:center}
+.eq{text-align:left;font-family:Consolas,"Courier New",monospace;color:var(--txt);opacity:.92}
+.hwf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}.hwf label,.hwe{font-size:.88rem;color:var(--mut)}.hwe{display:block;margin-top:14px}
+.hwf span{display:flex;align-items:center;gap:8px}.hwf i{font-style:normal;color:var(--txt)}.hwf em{font-style:normal;font-size:.8rem;white-space:nowrap}.hwf small{color:var(--ok)}
+.hwf input,.hwe textarea,.hwe input{width:100%;min-width:0;background:#0a0f1d;color:var(--txt);border:1px solid #3a4568;border-radius:8px;padding:9px;font:inherit}
+.hwf input:focus-visible,.hwe textarea:focus-visible{outline:2px solid var(--acc)}
+.hwf input.ok{border-color:var(--ok)}.hwf input.no{border-color:#f87171}em.ok{color:var(--ok)}em.no{color:#f87171}
+.hwr,.hws{margin-top:12px;border-radius:10px;padding:10px 12px;background:rgba(245,158,11,.08);font-size:.9rem}.hws{background:rgba(52,211,153,.08)}.hws summary{cursor:pointer;font-weight:700}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{padding:12px}#now,.files a{overflow-wrap:anywhere}.files .btn{margin:2px;padding:10px 14px;flex:1 1 auto}#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}
 @media(max-width:768px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 </style>
@@ -138,7 +147,42 @@ function show(d) {
       rd.readAsDataURL(f); };
   }
   const renderNow = () => play(cur);
+  // 🔢 واجب حسابي: خانة لكل ناتج، وشرح، وصور للخطوات
+  const LTR = /([A-Za-z0-9(][A-Za-z0-9 .,()°×÷+\-−*\/=%≈²<>]*[A-Za-z0-9)%°])/;
+  const line = (t) => String(t ?? "").split("\n").map((x) => /[\u0600-\u06FF]/.test(x) ? `<div>${x.split(LTR).map((y, k) => k % 2 ? `<bdi dir="ltr">${esc(y)}</bdi>` : esc(y)).join("")}</div>` : `<div dir="ltr" class="eq">${esc(x) || "&nbsp;"}</div>`).join("");
+  const shrink = (f) => new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.82).split(",")[1]); };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error("تعذّرت قراءة الصورة، جرّب صورة JPG أو PNG")); }; im.src = u; });
+  function renderHomework(l) {
+    const b = box(), r = (P_.asg || {})[l.lid], T = l.tasks || [], fin = T.some((t) => "solution" in t), DK = "hw_" + col + id + l.lid;
+    let draft = null; try { draft = JSON.parse(localStorage.getItem(DK)); } catch (e) {}
+    const A = (n) => (fin ? null : draft?.[n]) || r?.answers?.[n] || {};
+    b.innerHTML = T.map((t, n) => { const x = r?.results?.[n]; return `<section class="hw"><div class="hwq"><b class="hwn">${n + 1}</b><div>${line(t.q)}</div></div>
+      ${t.nums.length ? `<div class="hwf">${t.nums.map((m, k) => { const st = x ? (x.nums[k] ? "ok" : "no") : ""; return `<label>${line(m.label)}<span dir="ltr"><input id="n${n}_${k}" class="${st}" inputmode="decimal" autocomplete="off" maxlength="40" value="${esc(A(n).nums?.[k] || "")}" ${fin ? "disabled" : ""}><i>${esc(m.unit)}</i>${st ? `<em class="${st}">${st === "ok" ? "✓ صحيح" : "✗ خطأ"}</em>` : ""}</span>${"value" in m && st === "no" ? `<small>الصحيح: <bdi dir="ltr">${m.value} ${esc(m.unit)}</bdi></small>` : ""}</label>`; }).join("")}</div>` : ""}
+      ${t.explain ? `<label class="hwe">الشرح${x && x.explain !== null ? ` — ${x.explain}%` : ""}<textarea id="e${n}" rows="4" maxlength="4000" dir="auto" ${fin ? "disabled" : ""}>${esc(A(n).text || "")}</textarea></label>` : ""}
+      ${x ? `<div class="hwr"><b>علامة السؤال: ${x.score}%</b>${x.feedback ? "<br>" + line(x.feedback) : ""}</div>` : ""}
+      ${t.solution ? `<details class="hws"><summary>عرض الحل النموذجي</summary>${line(t.solution)}</details>` : ""}</section>`; }).join("")
+      + (fin ? "" : `<label class="hwe">📷 صور خطوات الحل (اختياري، حتى 3 صور)<input type="file" id="hp" accept="image/*" multiple></label><button class="btn" id="as" style="margin-top:10px">📝 تسليم وتصحيح</button>`)
+      + `<p id="am" role="status" style="margin-top:8px">${r?.results ? `أفضل علامة: ${r.score}% — آخر علامة: ${r.last}% — المحاولات: ${r.tries}/2` : "لديك محاولتان. تظهر العلامة والملاحظات فور التسليم، ويظهر الحل النموذجي بعد آخر محاولة."}</p>`;
+    if (fin) return;
+    const read = () => T.map((t, n) => ({ nums: t.nums.map((m, k) => $(`n${n}_${k}`).value.trim()), text: t.explain ? $("e" + n).value.trim() : "" }));
+    b.addEventListener("input", (e) => { if (e.target.id === "hp") return; e.target.classList.remove("ok", "no"); try { localStorage.setItem(DK, JSON.stringify(read())); } catch (x) {} });
+    $("as").onclick = async () => {
+      const answers = read(), empty = answers.reduce((s, a, n) => s + a.nums.filter((v) => !v).length + (T[n].explain && !a.text ? 1 : 0), 0), files = [...$("hp").files], say = (t) => { $("am").textContent = t; };
+      if (!auth.currentUser) return say("⚠️ سجّل الدخول لتسليم الواجب");
+      if (files.length > 3) return say("⚠️ أقصى عدد للصور 3");
+      if (empty && !confirm(`توجد ${empty} خانة فارغة، وستُحسب خطأً. هل تريد التسليم؟`)) return;
+      $("as").disabled = true; say("⏳ جاري التصحيح، قد يستغرق دقيقة...");
+      try {
+        const x = await act({ action: "assignment", lid: l.lid, answers, photos: await Promise.all(files.map(shrink)) });
+        if (x.tasks) l.tasks = x.tasks;
+        (P_.asg = P_.asg || {})[l.lid] = x; try { localStorage.removeItem(DK); } catch (e) {}
+        if (L[cur] === l) { b.remove(); renderHomework(l); $("am").scrollIntoView({ block: "center" }); }
+      } catch (e) { if ($("as")) { say("⚠️ " + e.message); $("as").disabled = false; } }
+    };
+  }
   function renderTasks(l) {
+    if (l.lang === "calc") return renderHomework(l);
     const b = box(), r = (P_.asg || {})[l.lid];
     b.innerHTML = (l.tasks || []).map((t, n) => `<div class="extra" style="background:#0f1528;border-color:var(--line)"><b>${n + 1}. ${esc(t.q)}</b><textarea id="t${n}" dir="ltr" rows="9" style="width:100%;margin-top:8px;background:#0a0f1d;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:Consolas,monospace">${esc(r?.answers?.[n] || "")}</textarea><div id="f${n}" style="margin-top:6px;white-space:pre-line">${r?.results?.[n] ? `${r.results[n].score}% — ${esc(r.results[n].feedback)}` : ""}</div></div>`).join("") + `<button class="btn" id="as" style="margin-top:10px">🤖 تسليم وتصحيح (${esc(l.lang)})</button><p id="am" style="margin-top:8px">${r ? `أفضل علامة: ${r.score}% — المحاولات: ${r.tries}/2` : ""}</p>`;
     $("as").onclick = async () => { const answers = (l.tasks || []).map((t, n) => $("t" + n).value); $("am").textContent = "⏳ جاري التصحيح، قد يستغرق دقيقة..."; $("as").disabled = true;
