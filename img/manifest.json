@@ -686,5 +686,13 @@
   "h": 675,
   "fromKB": 46,
   "toKB": 45
+ },
+ "courses/XvjqOgdPvNDHFWNTh8uH": {
+  "hash": "32317fc9306f",
+  "src": "https://firebasestorage.googleapis.com/v0/b/engs-website.firebasestorage.app/o/courses%2F1794176076037_Siemens_PLC_Basic_Training_Banner.webp?alt=media&token=0b6454d0-94dd-4b20-b824-1d073e20f212",
+  "w": 1200,
+  "h": 675,
+  "fromKB": 74,
+  "toKB": 44
  }
 }
