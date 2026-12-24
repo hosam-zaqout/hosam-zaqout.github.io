@@ -1,5 +1,5 @@
 // 3ENG.s — خطة المستخدم (مجاني / طالب / Pro) للواجهة فقط؛ الصلاحيات الفعلية يفرضها السيرفر وقواعد Firestore
-export const PLAN_DEFAULTS = { freeWeekly: 20, studentWeekly: 40, proWeekly: 200, freeSaves: 1, studentSaves: 5, coursePro: 10, courseStudent: 20, studentMonths: 12, grantMonths: 6 };
+export const PLAN_DEFAULTS = { freeWeekly: 20, studentWeekly: 40, proWeekly: 200, freeSaves: 3, studentSaves: 5, coursePro: 10, courseStudent: 20, studentMonths: 12, grantMonths: 6 };
 const ms = (t) => (t && typeof t.toMillis === "function" ? t.toMillis() : t && t.seconds ? t.seconds * 1000 : 0);
 
 export function tierOf(e) {

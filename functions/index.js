@@ -1091,7 +1091,7 @@ exports.grantToolsPro = onDocumentWritten(
 // entitlements/{uid}: toolsPro (مدى الحياة — المشترون القدامى)، proUntil، studentUntil، saves (عدد المحفوظات)
 // الحدود والأسعار في site_config/plans والخطط المدفوعة في plans/{id} {title, price, months}
 // ─────────────────────────────────────────────
-const PLAN_DEFAULTS = { freeWeekly: 20, studentWeekly: 40, proWeekly: 200, freeSaves: 1, studentSaves: 5, coursePro: 10, courseStudent: 20, studentMonths: 12, grantMonths: 6 };
+const PLAN_DEFAULTS = { freeWeekly: 20, studentWeekly: 40, proWeekly: 200, freeSaves: 3, studentSaves: 5, coursePro: 10, courseStudent: 20, studentMonths: 12, grantMonths: 6 };
 async function planCfg() {
   try { return { ...PLAN_DEFAULTS, ...((await db.collection("site_config").doc("plans").get()).data() || {}) }; } catch (e) { return { ...PLAN_DEFAULTS }; }
 }
@@ -1170,8 +1170,12 @@ exports.grantPlan = onDocumentWritten(
 async function countSave(event) {
   const was = event.data?.before?.exists, is = event.data?.after?.exists;
   if (was === is) return;
-  await db.collection("entitlements").doc(event.params.uid).set({ saves: FieldValue.increment(is ? 1 : -1) }, { merge: true });
+  const uid = event.params.uid || (is ? event.data.after : event.data.before).data().uid;
+  if (!uid) return;
+  await db.collection("entitlements").doc(uid).set({ saves: FieldValue.increment(is ? 1 : -1) }, { merge: true });
 }
+// مشاريع محاكي ESP32 (صاحبها في الحقل uid)
+exports.countSimSaves = onDocumentWritten({ document: "sim_projects/{id}", region: "us-central1" }, countSave);
 exports.countCadSaves = onDocumentWritten({ document: "cad_saves/{uid}/items/{id}", region: "us-central1" }, countSave);
 exports.countToolSaves = onDocumentWritten({ document: "tool_saves/{uid}/items/{id}", region: "us-central1" }, countSave);
 
@@ -1970,6 +1974,9 @@ function sectionOf(path) {
   if (/^(auth|privacy|payment-success|404)\.html$/.test(p[0])) return p[0].replace(".html", "").replace("-", "_");
   return "other";
 }
+// 🔌 رصيد المحاكي وإحصاءاته لخادم Hetzner (بدون مفتاح Google عليه)
+exports.simGate = onRequest({ region: "us-central1" }, require("./sim-gate")({ db, auth: getAuth(), FieldValue, admins: ADMINS }));
+
 exports.track = onRequest(
   { region: "us-central1", memory: "256MiB", maxInstances: 10, concurrency: 80 },
   async (req, res) => {

@@ -171,10 +171,10 @@ service cloud.firestore {
     function planCfg() {
       return get(/databases/$(database)/documents/site_config/plans).data;
     }
-    // المحفوظات (دوائر + حسابات معاً): Pro بلا حد، الطالب 5، المجاني 1 (القيم من site_config/plans)
+    // المحفوظات (دوائر + مشاريع المحاكي + حسابات معاً): Pro بلا حد، الطالب 5، المجاني 3 (القيم من site_config/plans)
     function canSave(uid) {
       return toolsPro(uid) || !hasEnt(uid) ||
-        ent(uid).get("saves", 0) < (isStudent(uid) ? planCfg().get("studentSaves", 5) : planCfg().get("freeSaves", 1));
+        ent(uid).get("saves", 0) < (isStudent(uid) ? planCfg().get("studentSaves", 5) : planCfg().get("freeSaves", 3));
     }
     match /entitlements/{uid} {
       allow read: if isOwner(uid) || isAdmin();
@@ -217,6 +217,26 @@ service cloud.firestore {
         request.resource.data.data is string && request.resource.data.data.size() <= 900000 &&
         request.resource.data.createdAt == request.time;
       allow update: if false;
+    }
+    // مشاريع محاكي ESP32: خاصة بصاحبها، ومن معه الرابط يقرأ المشروع فقط إذا شاركه صاحبه (shared)
+    match /sim_projects/{id} {
+      function simProjectOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(["uid","title","owner","data","shared","createdAt","updatedAt"]) &&
+          d.keys().hasAll(["uid","title","owner","data","shared","createdAt","updatedAt"]) &&
+          d.uid == request.auth.uid &&
+          shortStr(d.title, 80) && d.title.size() >= 1 &&
+          shortStr(d.owner, 80) &&
+          d.data is string && d.data.size() <= 900000 &&
+          d.shared is bool && d.updatedAt == request.time;
+      }
+      allow get: if isSignedIn() && (resource.data.uid == request.auth.uid || resource.data.shared == true);
+      allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn() && canSave(request.auth.uid) && simProjectOk() &&
+        request.resource.data.createdAt == request.time;
+      allow update: if isSignedIn() && resource.data.uid == request.auth.uid && simProjectOk() &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
     }
     match /tool_saves/{uid}/items/{doc} {
       allow read, delete: if isOwner(uid);

@@ -2392,7 +2392,7 @@ window.prCert=async(id,input)=>{const f=input.files[0];if(!f)return;const r=ref(
 window._coupons=[];
 function cpItems(){return moAllItems().filter(i=>i.price>0);}
 // ═══ 🎓 الاشتراكات والطلاب ═══
-const MB_DEF={freeWeekly:20,studentWeekly:40,proWeekly:200,freeSaves:1,studentSaves:5,coursePro:10,courseStudent:20,studentMonths:12,grantMonths:6};
+const MB_DEF={freeWeekly:20,studentWeekly:40,proWeekly:200,freeSaves:3,studentSaves:5,coursePro:10,courseStudent:20,studentMonths:12,grantMonths:6};
 const mbDay=t=>t&&t.toDate?t.toDate().toLocaleDateString('ar'):'';
 window.mbLoad=async()=>{
   try{

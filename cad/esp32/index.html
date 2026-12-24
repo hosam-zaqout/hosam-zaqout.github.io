@@ -107,8 +107,12 @@ footer a{color:var(--acc)}
 <div class="bar" id="bar" hidden>
   <span class="q" id="quota"></span>
   <button type="button" class="btn main" id="exBtn" data-t="exBtn"></button>
+  <button type="button" class="btn" id="pjSave" hidden></button>
+  <button type="button" class="btn" id="pjList" hidden></button>
+  <button type="button" class="btn" id="pjShare" hidden></button>
   <button type="button" class="btn" id="netBtn"><span data-t="netBtn"></span> <span id="netDot"></span></button>
   <span id="exCur"></span>
+  <span class="pj-cur" id="pjCur"></span>
   <span class="spacer" style="flex:1"></span>
   <a class="btn" id="upBtn" href="/plans/" data-t="upgrade" hidden></a>
   <a class="btn main" id="tabBtn" target="_blank" rel="noopener" data-t="full"></a>
@@ -163,7 +167,7 @@ const T = {
     upgrade: "⭐ رقِّ خطتك", full: "↗ نافذة مستقلة",
     quotaT: "انتهى رصيدك الأسبوعي", quotaP: (l) => `استخدمت ${l} ترجمة هذا الأسبوع. يتجدّد الرصيد يوم الاثنين، أو رقِّ خطتك: حساب الطالب مجاني بعد التحقق، و3ENG Pro يمنحك حداً أعلى مع حفظ المشاريع بلا حد.`,
     buy: "اطّلع على الخطط", close: "إغلاق",
-    expT: "انتهت الجلسة", expP: "أعد تحميل الصفحة لتجديد تسجيل الدخول.", reload: "إعادة التحميل", bootT: "جارٍ تشغيل المحاكي…", bootP: "عند أول فتح بعد فترة توقف يحتاج الخادم إلى نحو دقيقة ليعمل، وبعدها يعمل فوراً. لا تغلق الصفحة.", bootQuick: "يجري تحميل المحرر…", bootSlow: "ما زال الخادم يعمل على التشغيل، اقتربنا…", bootFail: "تأخر التشغيل أكثر من المعتاد. أعد تحميل الصفحة، وإن تكرر ذلك راسلنا.", bootSec: (n) => `مرّ ${n} ثانية`,
+    pjLogin: "📁 هذا مشروع مشترك من محاكي 3ENG CAD. سجّل الدخول لفتحه وتشغيله.", expT: "انتهت الجلسة", expP: "أعد تحميل الصفحة لتجديد تسجيل الدخول.", reload: "إعادة التحميل", bootT: "جارٍ تشغيل المحاكي…", bootP: "عند أول فتح بعد فترة توقف يحتاج الخادم إلى نحو دقيقة ليعمل، وبعدها يعمل فوراً. لا تغلق الصفحة.", bootQuick: "يجري تحميل المحرر…", bootSlow: "ما زال الخادم يعمل على التشغيل، اقتربنا…", bootFail: "تأخر التشغيل أكثر من المعتاد. أعد تحميل الصفحة، وإن تكرر ذلك راسلنا.", bootSec: (n) => `مرّ ${n} ثانية`,
     credit: "محرك المحاكاة مفتوح المصدر:", mods: "وتعديلات المنصة:",
     exBtn: "📚 أمثلة جاهزة", exT: "📚 أمثلة جاهزة — اضغط أي مثال لفتحه ثم ▶️ للتشغيل", exQ: "ابحث عن مثال…", exNone: "لا توجد أمثلة مطابقة.", exNow: "المثال الحالي:",
     exGate: (n) => `بعد تسجيل الدخول تجد ${n} مثالاً جاهزاً تفتحه وتشغّله بضغطة واحدة.`,
@@ -198,7 +202,7 @@ const T = {
     upgrade: "⭐ Upgrade", full: "↗ Open in new tab",
     quotaT: "Weekly limit reached", quotaP: (l) => `You used ${l} compiles this week. The quota resets on Monday, or upgrade: Student is free once verified, and 3ENG Pro gives a higher limit plus unlimited saved projects.`,
     buy: "See plans", close: "Close",
-    expT: "Session expired", expP: "Reload the page to sign in again.", reload: "Reload", bootT: "Starting the simulator…", bootP: "After a quiet period the server needs about a minute to start; after that it is instant. Please keep this page open.", bootQuick: "Loading the editor…", bootSlow: "The server is still starting, almost there…", bootFail: "Starting is taking longer than usual. Reload the page, and contact us if it happens again.", bootSec: (n) => `${n} s elapsed`,
+    pjLogin: "📁 This is a shared 3ENG CAD project. Sign in to open and run it.", expT: "Session expired", expP: "Reload the page to sign in again.", reload: "Reload", bootT: "Starting the simulator…", bootP: "After a quiet period the server needs about a minute to start; after that it is instant. Please keep this page open.", bootQuick: "Loading the editor…", bootSlow: "The server is still starting, almost there…", bootFail: "Starting is taking longer than usual. Reload the page, and contact us if it happens again.", bootSec: (n) => `${n} s elapsed`,
     credit: "Open-source simulation engine:", mods: "3ENG.s changes:",
     exBtn: "📚 Examples", exT: "📚 Ready examples — click one to open it, then ▶️ to run", exQ: "Search examples…", exNone: "No matching examples.", exNow: "Current example:",
     exGate: (n) => `After signing in you get ${n} ready examples that open and run in one click.`,
@@ -296,8 +300,11 @@ let exCat = "all", exBoard = "all";
 let lang = (() => { const q = new URLSearchParams(location.search).get("lang"); if (q === "ar" || q === "en") return q; try { return localStorage.getItem("cad-lang") || "ar"; } catch (e) { return "ar"; } })();
 const $ = (id) => document.getElementById(id);
 let user = null, pro = false, quota = null, frame = null, simSid = null, myWeekly = 0;
+let projects = null; // assets/sim-projects.js: حفظ المشاريع ومشاركتها
+const sharedId = (() => { const p = new URLSearchParams(location.search).get("p"); return p && /^[A-Za-z0-9]{10,40}$/.test(p) ? p : null; })();
+let asEditor = !!sharedId; // المحرر الفارغ الذي سيُفتح فيه مشروع محفوظ (p=1 يمنع نافذة «مشروع جديد»)
 
-function simUrl() { return `${SIM}/${lang === "ar" ? "ar/" : ""}${curEx ? "example/" + curEx : "editor"}`; }
+function simUrl() { return `${SIM}/${lang === "ar" ? "ar/" : ""}${asEditor ? "editor/?p=1" : curEx ? "example/" + curEx : "editor"}`; }
 const exName = (e) => (lang === "ar" ? e[4] : e[5]);
 function renderEx() {
   const t = T[lang];
@@ -310,7 +317,20 @@ function renderEx() {
   const c = EX.find((e) => e[0] === curEx);
   $("exCur").innerHTML = c ? `${t.exNow} <b style="color:var(--txt)">${exName(c)}</b>` : "";
 }
-function openEx(id) {
+function renderProjects() {
+  if (!projects) return;
+  const t = projects.text(), c = projects.current();
+  for (const [id, k] of [["pjSave", "save"], ["pjList", "mine"], ["pjShare", "share"]]) { $(id).textContent = t[k]; $(id).hidden = false; }
+  $("pjCur").replaceChildren();
+  if (c) { const b = document.createElement("b"); b.textContent = c.title; $("pjCur").append(t.project + " ", b, c.mine ? "" : " — " + t.by(c.owner || t.guest)); }
+  $("exCur").hidden = !!c;
+}
+$("pjSave").onclick = () => projects.save();
+$("pjList").onclick = () => projects.list();
+$("pjShare").onclick = () => projects.share();
+async function openEx(id) {
+  if (projects) { if (!(await projects.okToLeave())) return; projects.clear(); }
+  asEditor = false;
   curEx = id; $("drawer").hidden = true;
   const u = new URL(location.href); u.searchParams.set("ex", id); history.replaceState(null, "", u);
   if (frame) frame.src = simUrl();
@@ -332,16 +352,17 @@ function apply() {
   document.title = t.doc;
   document.querySelectorAll("[data-t]").forEach((el) => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
   document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
-  $("feat").innerHTML = t.feat.map((f) => `<li>${f}</li>`).join("");
+  if ($("feat")) $("feat").innerHTML = t.feat.map((f) => `<li>${f}</li>`).join("");
   $("tabBtn").href = simUrl();
-  renderGate(); renderQuota(); renderEx(); netRender(); hsRender();
+  renderGate(); renderQuota(); renderEx(); netRender(); hsRender(); renderProjects();
 }
 function renderGate() {
   const t = T[lang];
+  if (!$("gateAct")) return;
   if (user === null) { $("gateAct").innerHTML = "<p>⏳</p>"; return; }
   if (!user) {
     const back = encodeURIComponent(location.pathname + location.search);
-    $("gateAct").innerHTML = `<p>${t.loginNote}</p><p style="font-size:.85rem">${t.free(FREE)}</p><a class="btn main" href="/auth.html?redirect=${back}">🔐 ${t.login}</a><p style="font-size:.85rem;margin-top:12px">📚 ${t.exGate(EX.length)}</p>`;
+    $("gateAct").innerHTML = `<p>${sharedId ? t.pjLogin : t.loginNote}</p><p style="font-size:.85rem">${t.free(FREE)}</p><a class="btn main" href="/auth.html?redirect=${back}">🔐 ${t.login}</a><p style="font-size:.85rem;margin-top:12px">📚 ${t.exGate(EX.length)}</p>`;
   }
 }
 function renderQuota() {
@@ -356,8 +377,9 @@ function renderQuota() {
 function modal(title, text, actions) { $("mT").textContent = title; $("mP").textContent = text; $("mA").innerHTML = actions; $("modal").hidden = false; }
 $("modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.dataset.close != null) $("modal").hidden = true; if (e.target.dataset.reload != null) location.reload(); });
 
-document.querySelectorAll(".lang button").forEach((b) => b.onclick = () => {
+document.querySelectorAll(".lang button").forEach((b) => b.onclick = async () => {
   if (b.dataset.lang === lang) return;
+  if (projects && await projects.carry()) asEditor = true;
   lang = b.dataset.lang; try { localStorage.setItem("cad-lang", lang); } catch (e) {}
   apply(); if (frame) frame.src = simUrl();
 });
@@ -369,6 +391,7 @@ async function sendToken(force) {
 window.addEventListener("message", (ev) => {
   if (ev.origin !== SIM || !ev.data || typeof ev.data !== "object") return;
   const d = ev.data, t = T[lang];
+  if (projects) projects.onMessage(d);
   if (d.type === "3engs:ready") { boot.hide(); if (d.sid) simSid = d.sid; sendToken(false); if (warm.on) warm.ready(); }
   else if (d.type === "3engs:compiled") { if (warm.on) warm.done(d); }
   else if (d.type === "3engs:quota" && d.quota) { quota = d.quota; pro = !!d.quota.pro; renderQuota(); }
@@ -515,9 +538,15 @@ const app = initializeApp(CFG);
 const auth = A.getAuth(app), db = F.getFirestore(app);
 A.onAuthStateChanged(auth, async (u) => {
   user = u || false;
-  if (u) {
-    try { const { loadPlan } = await import("/assets/plan.js?v=1"); const p = await loadPlan(F, db, u.uid); pro = p.tier === "pro"; myWeekly = p.weekly; } catch (e) {}
+  if (u && !frame) {
+    try {
+      const { loadPlan } = await import("/assets/plan.js?v=2"); const p = await loadPlan(F, db, u.uid); pro = p.tier === "pro"; myWeekly = p.weekly;
+      const { createProjects } = await import("/assets/sim-projects.js?v=1");
+      projects = createProjects({ F, db, user: u, plan: p, sim: SIM, frame: () => frame, lang: () => lang, onProject: renderProjects });
+      renderProjects();
+    } catch (e) { console.warn(e); asEditor = false; }
     start();
+    if (projects && sharedId) projects.openId(sharedId, true);
     if (new URLSearchParams(location.search).get("warm") === "1" && u.emailVerified && ADMINS.includes((u.email || "").toLowerCase())) warm.begin();
   }
   renderGate(); renderQuota();
