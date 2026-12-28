@@ -108,6 +108,18 @@ body{font-family:'Cairo',sans-serif;background:var(--dk);color:var(--tx);min-hei
   <div style="text-align:center;margin-top:20px;font-size:.78rem;color:var(--mt)">بالتسجيل أنت توافق على <a href="#" style="color:var(--p);text-decoration:none;font-weight:700">شروط الاستخدام</a></div>
 </div>
 
+<script>
+// الإنجليزية لمن يأتي من محاكي 3ENG CAD بالإنجليزية (?lang=en)؛ العربية هي الأصل
+window.tr=(m)=>m;
+if(new URLSearchParams(location.search).get('lang')==='en'){
+  const EN={"جاري التحقق...": "Checking...", "← العودة للموقع": "← Back to the site", "Smart Idea • الهندسة الكهربائية": "Smart Idea • Electrical Engineering", "تسجيل الدخول": "Sign in", "حساب جديد": "New account", "البريد الإلكتروني": "Email", "كلمة المرور": "Password", "نسيت كلمة المرور؟": "Forgot your password?", "تسجيل الدخول ⚡": "Sign in ⚡", "أو": "or", "الدخول بـ Google": "Sign in with Google", "الاسم الأول *": "First name *", "اسم العائلة": "Last name", "البريد الإلكتروني *": "Email *", "كلمة المرور *": "Password *", "تأكيد المرور *": "Repeat password *", "إنشاء الحساب 🚀": "Create account 🚀", "التسجيل بـ Google": "Sign up with Google", "بالتسجيل أنت توافق على": "By signing up you agree to the", "شروط الاستخدام": "terms of use", "تم تسجيل الدخول، جارٍ نقلك...": "Signed in, taking you back...", "يرجى ملء جميع الحقول": "Please fill in all fields", "جاري تسجيل الدخول...": "Signing in...", "يرجى ملء الحقول الإلزامية (*)": "Please fill in the required fields (*)", "كلمتا المرور غير متطابقتين": "The passwords do not match", "كلمة المرور يجب أن تكون 6 أحرف على الأقل": "The password must be at least 6 characters", "جاري إنشاء الحساب...": "Creating your account...", "جاري التسجيل عبر Google...": "Signing in with Google...", "المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.": "Your browser blocked the Google window. Allow pop-ups for this site and try again.", "فشل الاتصال بـ Google": "Could not connect to Google", "أدخل بريدك في حقل البريد أولاً": "Enter your email first", "✅ تم إرسال رابط إعادة التعيين": "✅ Password reset link sent", "البريد غير مسجل": "This email is not registered", "كلمة المرور غير صحيحة": "Wrong password", "البريد أو كلمة المرور غير صحيحة": "Wrong email or password", "تجاوزت عدد المحاولات": "Too many attempts, try again later", "البريد مسجل مسبقاً": "This email already has an account", "كلمة المرور ضعيفة جداً": "The password is too weak", "البريد غير صحيح": "Invalid email"};
+  window.tr=(m)=>EN[m]||m;
+  document.documentElement.lang='en'; document.documentElement.dir='ltr'; document.title='Sign in — 3ENG.s';
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(EN[k])n.data=n.data.replace(k,EN[k]);}
+  for(const [id,v] of [['s-fname','Alex'],['s-lname','Smith']])document.getElementById(id).placeholder=v;
+}
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
@@ -154,12 +166,12 @@ async function saveUser(user, provider='email'){
 }
 
 function showOv(show,msg='جاري التحقق...'){
-  document.getElementById('ovMsg').textContent=msg;
+  document.getElementById('ovMsg').textContent=tr(msg);
   document.getElementById('ov').classList.toggle('show',show);
 }
 function showAlert(msg,type='er'){
   const b=document.getElementById('alertBox');
-  document.getElementById('alertMsg').textContent=msg;
+  document.getElementById('alertMsg').textContent=tr(msg);
   document.getElementById('alertIcon').textContent=type==='ok'?'✅':'⚠️';
   b.className='alert '+type+' show';
   if(type!=='ok') setTimeout(()=>b.classList.remove('show'),5000);

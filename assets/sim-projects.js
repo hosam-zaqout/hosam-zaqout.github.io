@@ -237,6 +237,8 @@ export function createProjects(ctx) {
   }
 
   return {
+    // عمل بدأه الزائر قبل تسجيل الدخول: يُفتح كعمل غير محفوظ
+    adopt: (data) => load(data, true, true),
     onMessage, save, list, share, openId, okToLeave,
     text: t,
     current: () => cur,

@@ -97,6 +97,7 @@ footer ul{margin:8px 18px 0;line-height:1.9}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}.tile .b{padding:10px}.tile p{display:none}.tile h3{font-size:.92rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script src="/assets/cad-lang.js?v=1"></script>
 </head>
 <body>
 <header>
@@ -226,7 +227,7 @@ footer ul{margin:8px 18px 0;line-height:1.9}
     }
   };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var lang = (function () { var q = new URLSearchParams(location.search).get("lang"); if (q === "ar" || q === "en") return q; try { return localStorage.getItem("cad-lang") || "ar"; } catch (e) { return "ar"; } })();
+  var lang = window.cadLang();
   var $ = function (id) { return document.getElementById(id); };
 
   // تشغيل خادم محاكي اللوحات مسبقاً عند نية الدخول (مرور الفأرة أو اللمس) لتقليل الانتظار

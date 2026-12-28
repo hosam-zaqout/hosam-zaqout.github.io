@@ -95,6 +95,7 @@ footer a{color:var(--acc)}
 @media(max-width:560px){.brand b{display:none}header{padding:0 8px;gap:6px}.parts{min-width:0;overflow-x:auto;scrollbar-width:none}.parts a{white-space:nowrap;padding:6px 7px;font-size:.72rem}header .spacer{display:none}.parts{flex:1}.lang{flex:none}}
 </style>
 <script src="/assets/visit.js" defer></script>
+<script src="/assets/cad-lang.js?v=1"></script>
 </head>
 <body>
 <header>
@@ -160,6 +161,8 @@ const T = {
     h1: "📡 محاكي ESP32 و Arduino",
     intro: "اكتب الكود وشغّله على لوحة افتراضية في المتصفح، دون أي قطعة حقيقية.",
     feat: ["لوحات ESP32 و ESP32-S3 و ESP32-C3 و Arduino Uno و Raspberry Pi Pico", "حساسات وشاشات OLED و LCD ومحركات و LED وأزرار", "اتصال Wi-Fi حقيقي بالإنترنت لتجارب MQTT و HTTP", "شاشة المنفذ التسلسلي (Serial Monitor) والمكتبات الشائعة"],
+    guest: "🎁 تجربة دون حساب: شغّل الأمثلة الجاهزة", pjSave: "💾 حفظ", pjList: "📁 مشاريعي", pjShare: "🔗 مشاركة", signIn: "🔐 دخول / حساب مجاني",
+    needT: "تحتاج إلى حساب مجاني", needP: "الحساب المجاني يتيح لك تشغيل كودك المعدّل، وحفظ مشروعك ومشاركته. وسيبقى عملك الحالي كما هو بعد تسجيل الدخول.",
     login: "سجّل الدخول للبدء", loginNote: "المحاكي يتطلب حساباً مجانياً في 3ENG.s.",
     free: (l) => `الخطة المجانية: ${l} ترجمة أسبوعياً. حساب الطالب (مجاني بعد التحقق) و3ENG Pro يمنحانك حداً أعلى.`,
     used: (u, l) => `الترجمات هذا الأسبوع: <b>${u}</b> من <b>${l}</b>`,
@@ -195,6 +198,8 @@ const T = {
     h1: "📡 ESP32 & Arduino Simulator",
     intro: "Write code and run it on a virtual board in your browser — no hardware needed.",
     feat: ["ESP32, ESP32-S3, ESP32-C3, Arduino Uno and Raspberry Pi Pico boards", "Sensors, OLED and LCD displays, motors, LEDs and buttons", "Real Wi-Fi internet access for MQTT and HTTP experiments", "Serial Monitor and popular libraries"],
+    guest: "🎁 Try it without an account: run any ready example", pjSave: "💾 Save", pjList: "📁 My projects", pjShare: "🔗 Share", signIn: "🔐 Sign in / free account",
+    needT: "You need a free account", needP: "A free account lets you run your own code, and save and share your project. Your current work stays as it is after you sign in.",
     login: "Sign in to start", loginNote: "The simulator needs a free 3ENG.s account.",
     free: (l) => `Free plan: ${l} compiles per week. Student (free once verified) and 3ENG Pro get a higher limit.`,
     used: (u, l) => `Compiles this week: <b>${u}</b> of <b>${l}</b>`,
@@ -247,6 +252,12 @@ const EX = [
 
   ["uno-potentiometer","uno","sensors",1,"قراءة مقاومة متغيرة (ADC)","Potentiometer → Serial","قراءة الجهد التماثلي وعرضه في شاشة المنفذ التسلسلي.","Read an analog voltage and print it to the Serial Monitor."],
   ["uno-dht22","uno","sensors",1,"حساس الحرارة والرطوبة DHT22","DHT22 Temperature & Humidity (Uno)","قراءة درجة الحرارة والرطوبة وعرضهما.","Read temperature and humidity."],
+  ["3engs-rfid-door","uno","sensors",2,"قفل باب ببطاقة RFID","RFID door lock (RC522)","ضع بطاقة على قارئ RC522: البطاقة المسموح لها تفتح الباب، وغيرها يُرفض.","Put a card on the RC522 reader: the allowed one opens the door, the others are refused."],
+  ["3engs-rfid-esp32","esp32","sensors",1,"قراءة بطاقات RFID على ESP32","RFID reader on ESP32 (RC522)","قراءة رقم البطاقة (UID) بقارئ RC522.","Read a card's UID with an RC522 reader."],
+  ["3engs-dht11","uno","sensors",1,"حساس الحرارة والرطوبة DHT11","DHT11 Temperature & Humidity","قراءة الحرارة والرطوبة كل ثانيتين.","Read temperature and humidity every two seconds."],
+  ["3engs-ds18b20","uno","sensors",1,"ميزان حرارة DS18B20","DS18B20 thermometer","قراءة الحرارة عبر سلك بيانات واحد.","Read a 1-Wire thermometer."],
+  ["3engs-plant","uno","sensors",1,"ريّ النبات تلقائياً","Automatic plant watering","حساس رطوبة التربة يشغّل المضخة عبر ريليه عند الجفاف.","A soil sensor starts the pump relay when the soil is dry."],
+  ["3engs-door-alarm","uno","sensors",1,"جهاز إنذار للباب","Door alarm","حساس مغناطيسي وحساس اهتزاز وطنّان.","A magnet switch, a vibration sensor and a buzzer."],
   ["esp32-dht22","esp32","sensors",1,"حساس DHT22 على ESP32","ESP32 DHT22","قراءة الحرارة والرطوبة على لوحة ESP32.","Temperature and humidity on an ESP32."],
   ["uno-hcsr04","uno","sensors",1,"قياس المسافة بالموجات فوق الصوتية","HC-SR04 Ultrasonic (Uno)","قياس المسافة بالسنتيمتر بالحساس HC-SR04.","Measure distance in centimetres with an HC-SR04."],
   ["esp32-hcsr04","esp32","sensors",1,"حساس المسافة HC-SR04 على ESP32","ESP32 HC-SR04","قياس المسافة على لوحة ESP32.","Distance measurement on an ESP32."],
@@ -297,7 +308,7 @@ const EX = [
 ];
 let curEx = (() => { const q = new URLSearchParams(location.search).get("ex"); return EX.some((e) => e[0] === q) ? q : null; })();
 let exCat = "all", exBoard = "all";
-let lang = (() => { const q = new URLSearchParams(location.search).get("lang"); if (q === "ar" || q === "en") return q; try { return localStorage.getItem("cad-lang") || "ar"; } catch (e) { return "ar"; } })();
+let lang = window.cadLang();
 const $ = (id) => document.getElementById(id);
 let user = null, pro = false, quota = null, frame = null, simSid = null, myWeekly = 0;
 let projects = null; // assets/sim-projects.js: حفظ المشاريع ومشاركتها
@@ -317,7 +328,32 @@ function renderEx() {
   const c = EX.find((e) => e[0] === curEx);
   $("exCur").innerHTML = c ? `${t.exNow} <b style="color:var(--txt)">${exName(c)}</b>` : "";
 }
+// ── التجربة دون حساب: الأمثلة الجاهزة فقط، وعمل الزائر ينتقل معه بعد تسجيل الدخول ──
+let guest = false;
+const authUrl = () => `/auth.html?${lang === "en" ? "lang=en&" : ""}redirect=${encodeURIComponent(location.pathname + location.search)}`;
+function guestWork() {
+  return new Promise((res) => {
+    const rid = Math.random().toString(36).slice(2), done = (v) => { clearTimeout(tm); window.removeEventListener("message", on); res(v); };
+    const on = (ev) => { if (ev.origin === SIM && ev.data && ev.data.type === "3engs:project" && ev.data.rid === rid) done(ev.data.dirty ? ev.data.data : null); };
+    const tm = setTimeout(() => done(null), 3000);
+    window.addEventListener("message", on);
+    frame.contentWindow.postMessage({ type: "3engs:project-export", rid }, SIM);
+  });
+}
+async function stashWork() {
+  const data = await guestWork();
+  try { if (data) sessionStorage.setItem("3eng-guest-work", data); else sessionStorage.removeItem("3eng-guest-work"); } catch (e) { console.warn(e); }
+}
+function takeWork() {
+  try { const d = sessionStorage.getItem("3eng-guest-work"); sessionStorage.removeItem("3eng-guest-work"); return d; } catch (e) { return null; }
+}
+async function goLogin() { await stashWork(); location.href = authUrl(); }
+function needLogin() {
+  const t = T[lang];
+  modal(t.needT, t.needP, `<button type="button" class="btn main" data-login>${t.signIn}</button> <button type="button" class="btn" data-close>${t.close}</button>`);
+}
 function renderProjects() {
+  if (guest) for (const id of ["pjSave", "pjList", "pjShare"]) { $(id).textContent = T[lang][id]; $(id).hidden = false; }
   if (!projects) return;
   const t = projects.text(), c = projects.current();
   for (const [id, k] of [["pjSave", "save"], ["pjList", "mine"], ["pjShare", "share"]]) { $(id).textContent = t[k]; $(id).hidden = false; }
@@ -325,9 +361,9 @@ function renderProjects() {
   if (c) { const b = document.createElement("b"); b.textContent = c.title; $("pjCur").append(t.project + " ", b, c.mine ? "" : " — " + t.by(c.owner || t.guest)); }
   $("exCur").hidden = !!c;
 }
-$("pjSave").onclick = () => projects.save();
-$("pjList").onclick = () => projects.list();
-$("pjShare").onclick = () => projects.share();
+$("pjSave").onclick = () => (guest ? needLogin() : projects.save());
+$("pjList").onclick = () => (guest ? needLogin() : projects.list());
+$("pjShare").onclick = () => (guest ? needLogin() : projects.share());
 async function openEx(id) {
   if (projects) { if (!(await projects.okToLeave())) return; projects.clear(); }
   asEditor = false;
@@ -361,12 +397,12 @@ function renderGate() {
   if (!$("gateAct")) return;
   if (user === null) { $("gateAct").innerHTML = "<p>⏳</p>"; return; }
   if (!user) {
-    const back = encodeURIComponent(location.pathname + location.search);
-    $("gateAct").innerHTML = `<p>${sharedId ? t.pjLogin : t.loginNote}</p><p style="font-size:.85rem">${t.free(FREE)}</p><a class="btn main" href="/auth.html?redirect=${back}">🔐 ${t.login}</a><p style="font-size:.85rem;margin-top:12px">📚 ${t.exGate(EX.length)}</p>`;
+    $("gateAct").innerHTML = `<p>${sharedId ? t.pjLogin : t.loginNote}</p><p style="font-size:.85rem">${t.free(FREE)}</p><a class="btn main" href="${authUrl()}">🔐 ${t.login}</a><p style="font-size:.85rem;margin-top:12px">📚 ${t.exGate(EX.length)}</p>`;
   }
 }
 function renderQuota() {
   const t = T[lang];
+  if (guest) { $("bar").hidden = false; $("quota").textContent = t.guest; $("upBtn").hidden = false; $("upBtn").textContent = t.signIn; $("upBtn").href = authUrl(); return; }
   if (!user) return;
   $("bar").hidden = false;
   $("upBtn").hidden = pro;
@@ -375,7 +411,8 @@ function renderQuota() {
   else el.innerHTML = t.weekly(myWeekly || FREE);
 }
 function modal(title, text, actions) { $("mT").textContent = title; $("mP").textContent = text; $("mA").innerHTML = actions; $("modal").hidden = false; }
-$("modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.dataset.close != null) $("modal").hidden = true; if (e.target.dataset.reload != null) location.reload(); });
+$("modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.dataset.close != null) $("modal").hidden = true; if (e.target.dataset.reload != null) location.reload(); if (e.target.dataset.login != null) goLogin(); });
+$("upBtn").addEventListener("click", (e) => { if (guest) { e.preventDefault(); goLogin(); } });
 
 document.querySelectorAll(".lang button").forEach((b) => b.onclick = async () => {
   if (b.dataset.lang === lang) return;
@@ -385,6 +422,7 @@ document.querySelectorAll(".lang button").forEach((b) => b.onclick = async () =>
 });
 
 async function sendToken(force) {
+  if (guest && frame) { frame.contentWindow.postMessage({ type: "3engs:guest" }, SIM); return; }
   if (!user || !frame) return;
   try { const token = await user.getIdToken(!!force); frame.contentWindow.postMessage({ type: "3engs:token", token }, SIM); } catch (e) { console.warn(e); }
 }
@@ -392,13 +430,14 @@ window.addEventListener("message", (ev) => {
   if (ev.origin !== SIM || !ev.data || typeof ev.data !== "object") return;
   const d = ev.data, t = T[lang];
   if (projects) projects.onMessage(d);
+  if (guest && d.type === "3engs:save") needLogin();
   if (d.type === "3engs:ready") { boot.hide(); if (d.sid) simSid = d.sid; sendToken(false); if (warm.on) warm.ready(); }
   else if (d.type === "3engs:compiled") { if (warm.on) warm.done(d); }
   else if (d.type === "3engs:quota" && d.quota) { quota = d.quota; pro = !!d.quota.pro; renderQuota(); }
   else if (d.type === "3engs:gate" && d.info) {
     if (d.info.code === "quota") { quota = { used: d.info.used, limit: d.info.limit, pro: d.info.pro }; renderQuota();
       modal(t.quotaT, t.quotaP(d.info.limit), (d.info.pro ? "" : `<a class="btn main" href="/plans/">${t.buy}</a>`) + `<button type="button" class="btn" data-close>${t.close}</button>`); }
-    else if (d.info.code === "login") { sendToken(true); }
+    else if (d.info.code === "login") { if (guest) needLogin(); else sendToken(true); }
   }
 });
 
@@ -494,7 +533,7 @@ async function netStart() {
   const lost = () => { if (net.gw === gw) netStop("lost"); };
   gw.onclose = lost; srv.onclose = lost; srv.onerror = lost;
 }
-$("netBtn").onclick = () => { $("netBox").hidden = false; netRender(); };
+$("netBtn").onclick = () => { if (guest) { needLogin(); return; } $("netBox").hidden = false; netRender(); };
 $("netClose").onclick = () => { $("netBox").hidden = true; };
 $("netGo").onclick = () => { (net.state === "idle" || net.state === "nogw" || net.state === "lost") ? netStart() : netStop("idle"); };
 
@@ -538,14 +577,20 @@ const app = initializeApp(CFG);
 const auth = A.getAuth(app), db = F.getFirestore(app);
 A.onAuthStateChanged(auth, async (u) => {
   user = u || false;
+  if (guest) { if (u) { await stashWork(); location.reload(); } return; } // دخل من تبويب آخر
+  // الرابط المشترك يحتاج حساباً لقراءة المشروع، فتبقى بطاقة الدخول ظاهرة
+  if (!u && !frame && !sharedId) { guest = true; if (!curEx) curEx = "blink-led"; apply(); start(); return; }
   if (u && !frame) {
     try {
       const { loadPlan } = await import("/assets/plan.js?v=2"); const p = await loadPlan(F, db, u.uid); pro = p.tier === "pro"; myWeekly = p.weekly;
-      const { createProjects } = await import("/assets/sim-projects.js?v=1");
+      const { createProjects } = await import("/assets/sim-projects.js?v=2");
       projects = createProjects({ F, db, user: u, plan: p, sim: SIM, frame: () => frame, lang: () => lang, onProject: renderProjects });
       renderProjects();
     } catch (e) { console.warn(e); asEditor = false; }
+    const work = !sharedId && projects ? takeWork() : null;
+    if (work) asEditor = true;
     start();
+    if (work) projects.adopt(work);
     if (projects && sharedId) projects.openId(sharedId, true);
     if (new URLSearchParams(location.search).get("warm") === "1" && u.emailVerified && ADMINS.includes((u.email || "").toLowerCase())) warm.begin();
   }
