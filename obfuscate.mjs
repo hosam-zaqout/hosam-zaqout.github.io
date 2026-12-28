@@ -15,8 +15,7 @@ const HTML = ["cad/breadboard/index.html", "cad/circuit/index.html"];
 // متوسط القوة: الأسماء العامة (window.*، onclick) بتضل زي ما هي عشان الصفحات تشتغل
 const OPTS = {
   compact: true,
-  controlFlowFlattening: true,
-  controlFlowFlatteningThreshold: 0.4,
+  controlFlowFlattening: false, // ⚠️ لا تفعّله: يخرّب أحياناً [شرط ? ["أ","ب"] : ["ج","د"]] فتظهر undefined
   deadCodeInjection: false,
   identifierNamesGenerator: "hexadecimal",
   renameGlobals: false,

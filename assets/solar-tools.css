@@ -57,7 +57,7 @@
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:10px 0}
 .pc{border:1px solid var(--line);border-inline-start:4px solid #60a5fa;border-radius:12px;padding:8px 12px 12px;margin:0;min-width:0;background:#0f1528}.pc[hidden],.pc [hidden]{display:none}.pc legend{font-weight:700;color:var(--acc2);padding:0 6px}
 .pc[data-s=weak]{border-inline-start-color:#fbbf24}.pc[data-s=third]{border-inline-start-color:#fb923c}.pc[data-s=open],.pc[data-s=short]{border-inline-start-color:#f87171}.pc[data-s=rev]{border-inline-start-color:#c084fc}
-.pc-v{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-w{margin-top:8px}.pc select,.pc input{padding-inline:8px}
+.pc-v{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-w{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pc-w p,.pc-v p{grid-column:1/-1;margin:0;font-size:.82rem;color:var(--mut)}.pc select,.pc input{padding-inline:8px}
 .calc .all-ok{min-height:40px}
 .wfig{overflow-x:auto;background:#0f1528;border:1px solid var(--line);border-radius:12px;margin:14px 0 4px}.wfig svg{display:block;height:auto}
 .wfig text{font:12px Cairo,system-ui,sans-serif;fill:var(--mut)}.wfig .ml{fill:var(--txt);font-weight:700}.wfig .pv-v{fill:var(--acc2);font-weight:700}.wfig .pl{font-size:13px;font-weight:700}
