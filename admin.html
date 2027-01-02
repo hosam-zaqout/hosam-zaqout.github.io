@@ -1515,9 +1515,44 @@ const AFTER_PAY=()=>`
       <div class="cg"><label>🔑 كود الدخول للمحاضرات (اختياري)</label>
         <div style="display:flex;gap:6px"><input class="ci" id="m-accessCode" dir="ltr" maxlength="40" placeholder="مثلاً BOOT-2026" style="flex:1"><button type="button" class="btn-edit" onclick="document.getElementById('m-accessCode').value='3E-'+Math.random().toString(36).slice(2,8).toUpperCase()">🎲 كود عشوائي</button><button type="button" class="btn-del" onclick="document.getElementById('m-accessCode').value=''">مسح</button></div>
         <div style="font-size:.72rem;color:var(--mt);margin-top:4px">أي حد بيكتب هالكود بصفحة المحاضرات بيدخل بدون دفع أو حساب. غيّره بأي وقت (والقديم بيبطل فوراً). 4 أحرف على الأقل — اتركه فاضي لإلغائه.</div></div>
-      <div class="cg"><label>📧 إيميلات مسموح لها (دفعوا يدوياً) — كل إيميل بسطر</label><textarea class="cta" id="m-allowEmails" rows="3" dir="ltr" placeholder="student1@gmail.com&#10;student2@gmail.com"></textarea>
+      <div class="cg"><label>📧 إيميلات مسموح لها (دفعوا يدوياً) — كل إيميل بسطر</label><textarea class="cta" id="m-allowEmails" rows="3" dir="ltr" placeholder="student1@gmail.com&#10;student2@gmail.com" onchange="aeCheck()"></textarea>
+        <div id="aeBox" style="margin-top:6px"></div>
         <div style="font-size:.72rem;color:var(--mt);margin-top:4px">صاحب الإيميل بيسجّل دخول بالموقع بنفس الإيميل (جوجل أسهل) وبيفتح المحاضرات. أو سجّله "طلب يدوي" من 🧾 الطلبات فيوصله إيميل برابط خاص بدون حساب.</div></div>
     </div></div>`;
+// ═══ حالة الإيميلات المسموح لها ═══
+const aeEmails=()=>[...new Set((document.getElementById('m-allowEmails')?.value||'').split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)))].slice(0,500);
+let _aeRun=0;window._aeList=[];
+window.aeCheck=async()=>{
+  const run=++_aeRun,box=document.getElementById('aeBox');if(!box)return;
+  const col=LS_COL[window._mType],id=window._mId,emails=aeEmails();
+  const note=t=>{box.innerHTML='<div style="font-size:.75rem;color:var(--mt)">'+t+'</div>';};
+  if(!emails.length){box.innerHTML='';return;}
+  if(!col||!id){note('احفظ العنصر أولاً، وبعدها بتظهر حالة كل إيميل هون.');return;}
+  note('⏳ بفحص حالة الإيميلات...');
+  try{
+    const r=await callFn('adminAccess',{action:'status',col,id,emails});
+    if(run!==_aeRun||!box.isConnected)return;
+    window._aeList=r.list||[];aeRender(box);
+  }catch(e){if(run===_aeRun&&box.isConnected)box.innerHTML='<div style="font-size:.75rem;color:var(--er)">⚠️ '+escH(e.message)+' <button type="button" class="btn-edit" onclick="aeCheck()">🔄 حاول مرة ثانية</button></div>';}
+};
+function aeRender(box){
+  const T={unverified:['⚠️ إيميله مش مؤكَّد — الفيديوهات مسكّرة عنده','var(--p)'],none:['❌ ما عنده حساب بهاد الإيميل','var(--er)'],disabled:['🚫 حسابه موقوف','var(--er)'],ready:['✅ جاهز','var(--ok)']};
+  const HOW={activated:' (فعّلته إنت)',order:' (عنده طلب مدفوع)'};
+  const ord=['unverified','none','disabled','ready'];
+  const L=window._aeList.map((x,i)=>({...x,i})).sort((a,b)=>ord.indexOf(a.state)-ord.indexOf(b.state));
+  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--mt);margin-bottom:4px"><span>حالة الإيميلات: '+L.filter(x=>x.state==='ready').length+' جاهز من '+L.length+'</span><button type="button" class="btn-edit" onclick="aeCheck()">🔄 افحص</button></div><div style="max-height:220px;overflow:auto">'+
+    L.map(x=>{const[t,c]=T[x.state]||['؟','var(--mt)'];return '<div style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--br);font-size:.78rem"><b dir="ltr" style="overflow-wrap:anywhere">'+escH(x.email)+'</b><span style="color:'+c+';flex:1;min-width:150px">'+t+(HOW[x.how]||'')+'</span>'+(x.state==='unverified'?'<button type="button" class="btn-edit" onclick="aeActivate('+x.i+',this)">🔓 فعّله</button>':'')+'</div>';}).join('')+'</div>';
+}
+window.aeActivate=async(i,btn)=>{
+  const x=window._aeList[i];if(!x)return;
+  const col=LS_COL[window._mType],id=window._mId;
+  const when=x.created?new Date(x.created).toLocaleDateString('en-GB'):'غير معروف';
+  if(!confirm('تفتح هاي الدورة لهاد الحساب بدون تأكيد الإيميل؟\n\nالإيميل: '+x.email+'\nالاسم: '+(x.name||'بدون اسم')+'\nانعمل الحساب: '+when+'\n\nتأكد من الطالب إنه هو اللي عمل الحساب.'))return;
+  btn.disabled=true;
+  try{await callFn('adminAccess',{action:'activate',col,id,email:x.email,uid:x.uid});toast('✅ انفتحت الدورة للطالب — خليه يحدّث الصفحة');}
+  catch(e){toast('⚠️ '+e.message,'err');}
+  aeCheck();
+};
 // ═══ محرر محتوى الدورة ═══
 // window._lessons = [{lid, title, type, section, video, dur, desc, link, spec, lang, files:[{name,url}]}] — مصفوفة مسطّحة، القسم حقل نصي
 window._lessons=[];window._lsOpen=new Set();window._lsSecs=[];
@@ -2261,7 +2296,7 @@ window.saveModal=async()=>{
     // الملف المدفوع ← private_files (للأدمن فقط). المجاني ← يبقى عام للتحميل المباشر
     if('fileUrl' in data && !isFreeItem(data)){
       const fu=data.fileUrl; data.fileUrl=deleteField();
-      await setDoc(doc(db,'private_files',colMap[type]+'__'+ref.id),{fileUrl:fu,col:colMap[type],title:data.title||'',updatedAt:serverTimestamp()});
+      await setDoc(doc(db,'private_files',colMap[type]+'__'+ref.id),{fileUrl:fu,col:colMap[type],title:data.title||'',updatedAt:serverTimestamp()},{merge:true});
       await setDoc(ref,data,{merge:true});
     }else{
       await setDoc(ref,data,{merge:true});
@@ -2292,7 +2327,7 @@ async function loadPrivateFileUrl(type,id){
     if(snap.exists()&&inp&&!inp.value)inp.value=snap.data().fileUrl||'';
     const am=document.getElementById('m-afterMsg');if(snap.exists()&&am)am.value=snap.data().message||'';
     if(snap.exists()&&document.getElementById('lsList')){window._lessons=JSON.parse(JSON.stringify(snap.data().lessons||[]));window._lsOpen=new Set();window._lsSecs=(snap.data().sections||[]).filter(x=>x&&!window._lessons.some(l=>(l.section||'')===x));lsRender();}
-    const ae=document.getElementById('m-allowEmails');if(snap.exists()&&ae)ae.value=(snap.data().allowEmails||[]).join('\n');
+    const ae=document.getElementById('m-allowEmails');if(snap.exists()&&ae){ae.value=(snap.data().allowEmails||[]).join('\n');aeCheck();}
     const ac=document.getElementById('m-accessCode');if(snap.exists()&&ac)ac.value=snap.data().accessCode||'';
   }catch(e){console.error(e);}
 }

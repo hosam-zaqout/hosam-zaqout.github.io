@@ -37,6 +37,9 @@
 - الأرقام تُصحَّح بالحساب، والشرح بالـ AI (`GRADE_MODEL`، نداء واحد لكل تسليم)، والصور (حتى 3، Storage `homework/`) للملاحظات فقط. وزن الشرح 40% عند وجود أرقام. محاولتان للطالب (تُحجز المحاولة قبل التصحيح وتُعاد عند الفشل)، والأدمن بلا حد.
 - `getLessons` لا يرسل القيم أو المعيار، ويرسل الحل فقط بعد آخر محاولة أو علامة 100. `adminHomework`: `extract` (ملفا PDF ← spec) و`check`. **لا تضع حلول الواجبات في المستودع (عام).**
 
+## صلاحية الإيميلات المسموح لها
+- `private_files/{col}__{id}.allowEmails` يفتح الدورة لإيميل مؤكَّد فقط، أو لحساب فعّله الأدمن لهذه الدورة (`activated: {uid: email}`). المنطق في `functions/access.js` (`emailAllowed`)، وتستخدمه `getLessons` و`courseAction` و`myCourses`. الحالة وزر «فعّله» عبر `adminAccess`. الاختبارات: `node --test src/tests/access.test.mjs` و`node src/tests/admin-access.test.cjs`.
+
 ## 3ENG CAD `/cad/`
 - **`/cad/` صفحة بداية على نمط Wokwi** (`cad/index.html`، مكتوبة يدوياً، غير معقّدة، عربي/إنجليزي): «ابدأ مشروعاً جديداً» بصور لوحات حقيقية من Wikimedia (`img/cad/*.webp`، الإسناد في التذييل) تفتح `/cad/esp32/?ex=<مثال وميض>` (esp32-blink-led، blink-led، nano-blink، mega-blink، pico-blink، c3-blink)، ثم الإلكترونيات (لقطات حقيقية من أدواتنا `img/cad/shot-*.webp`)، وأمثلة جاهزة. الروابط القديمة `/cad/?c=` و`?ctz=` تتحوّل إلى `/cad/circuit/`. لا تستخدم صوراً من تصميمك — صور حقيقية مفتوحة الترخيص مع الإسناد (طلب حسام).
 

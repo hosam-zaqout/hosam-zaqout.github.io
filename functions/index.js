@@ -8,6 +8,7 @@ const { getAuth } = require("firebase-admin/auth");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const logger = require("firebase-functions/logger");
+const { emailAllowed, low } = require("./access");
 
 initializeApp();
 const db = getFirestore();
@@ -1509,7 +1510,7 @@ exports.getLessons = onRequest(
       if (!codeOk) { logger.warn("Wrong access code", { col, id }); await new Promise((r) => setTimeout(r, 1200)); }
     }
     const allowed = codeOk || (user && await isAdmin(user)) ||
-      (!!email && user.email_verified === true && (priv.allowEmails || []).map((e) => String(e).toLowerCase()).includes(email)) ||
+      emailAllowed(priv, user) ||
       await hasPaidItem(col, id, { user });
     const head = { title: item.title || item.name || "", emoji: item.emoji || "🎓", signedIn: !!user, email, hasCode: norm(priv.accessCode).length >= 4, codeWrong: !!code && !codeOk };
     if (!allowed) { res.status(403).json({ ...head, error: "غير مصرح" }); return; }
@@ -1804,7 +1805,7 @@ exports.courseAction = onRequest(
     if (!SELLABLE.includes(String(col)) || !/^[A-Za-z0-9_-]{1,64}$/.test(String(id || ""))) { res.status(400).json({ error: "عنصر غير صحيح" }); return; }
     const priv = (await db.collection("private_files").doc(`${col}__${id}`).get()).data() || {};
     const email = String(user.email || "").toLowerCase();
-    const ok = await isAdmin(user) || (user.email_verified === true && (priv.allowEmails || []).map((e) => String(e).toLowerCase()).includes(email)) || await hasPaidItem(col, id, { user });
+    const ok = await isAdmin(user) || emailAllowed(priv, user) || await hasPaidItem(col, id, { user });
     if (!ok) { res.status(403).json({ error: "غير مصرح" }); return; }
     const ref = db.collection("course_progress").doc(`${col}__${id}__${user.uid}`);
     const cur = (await ref.get()).data() || {};
@@ -1912,7 +1913,10 @@ exports.myCourses = onRequest(
     (await db.collection("orders").where("userId", "==", user.uid).limit(100).get()).forEach((d) => addOrder(d.data()));
     if (email) {
       (await db.collection("orders").where("userEmail", "==", email).limit(100).get()).forEach((d) => addOrder(d.data()));
-      (await db.collection("private_files").where("allowEmails", "array-contains", email).limit(100).get()).forEach((d) => {
+    }
+    if (user.email) {
+      (await db.collection("private_files").where("allowEmails", "array-contains", low(user.email)).limit(100).get()).forEach((d) => {
+        if (!emailAllowed(d.data(), user)) return;
         const m = d.id.match(/^(.+?)__(.+)$/); if (m) keys.add(m[1] + "/" + m[2]);
       });
     }
@@ -1928,6 +1932,59 @@ exports.myCourses = onRequest(
       courses.push({ col, id, title: it.title || it.name || "", emoji: it.emoji || "🎓", imageUrl: it.imageUrl || "", pct: Math.min(100, Math.round((p.done || []).length / total * 100)) });
     }
     res.status(200).json({ courses });
+  }
+);
+
+// 🔎 أدمن: حالة كل إيميل بقائمة "إيميلات مسموح لها"، وتفعيل حساب إيميله غير مؤكَّد لهذه الدورة فقط
+// actions: status {emails} | activate {email, uid}
+// state: ready | unverified | none | disabled
+exports.adminAccess = onRequest(
+  { region: "us-central1" },
+  async (req, res) => {
+    setCORS(req, res);
+    if (req.method === "OPTIONS") { res.status(204).send(""); return; }
+    const admin = await verifyToken(req);
+    if (!(await isAdmin(admin))) { res.status(403).json({ error: "للأدمن فقط" }); return; }
+    const { action, col, id } = req.body || {};
+    if (!SELLABLE.includes(String(col)) || !/^[A-Za-z0-9_-]{1,64}$/.test(String(id || ""))) { res.status(400).json({ error: "عنصر غير صحيح" }); return; }
+    const ref = db.collection("private_files").doc(`${col}__${id}`);
+    try {
+      if (action === "status") {
+        const raw = Array.isArray(req.body.emails) ? req.body.emails : [];
+        const emails = [...new Set(raw.map(low).filter((e) => EMAIL_RE.test(e)))].slice(0, 500);
+        const priv = (await ref.get()).data() || {};
+        const users = new Map();
+        for (let i = 0; i < emails.length; i += 100) {
+          const r = await getAuth().getUsers(emails.slice(i, i + 100).map((email) => ({ email })));
+          r.users.forEach((u) => users.set(low(u.email), u));
+        }
+        const list = await Promise.all(emails.map(async (email) => {
+          const u = users.get(email);
+          if (!u) return { email, state: "none" };
+          const out = { email, uid: u.uid, name: u.displayName || "", created: Date.parse(u.metadata.creationTime) || null };
+          if (u.disabled) return { ...out, state: "disabled" };
+          if (u.emailVerified) return { ...out, state: "ready" };
+          if (emailAllowed({ allowEmails: [email], activated: priv.activated }, { uid: u.uid, email })) return { ...out, state: "ready", how: "activated" };
+          if (await hasPaidItem(col, id, { user: { uid: u.uid } })) return { ...out, state: "ready", how: "order" };
+          return { ...out, state: "unverified" };
+        }));
+        res.status(200).json({ list }); return;
+      }
+      if (action === "activate") {
+        const email = low(req.body.email);
+        if (!EMAIL_RE.test(email)) { res.status(400).json({ error: "إيميل غير صحيح" }); return; }
+        const item = (await db.collection(col).doc(id).get()).data();
+        if (!item) { res.status(404).json({ error: "احفظ العنصر أولاً" }); return; }
+        let u = null;
+        try { u = await getAuth().getUserByEmail(email); } catch (e) { if (e.code !== "auth/user-not-found") throw e; }
+        // نفس الحساب اللي شافه الأدمن قبل الضغط، وليس حساباً انعمل بعده
+        if (!u || u.disabled || u.uid !== req.body.uid) { res.status(409).json({ error: "تغيّر حساب هذا الإيميل، افحص الحالة مرة ثانية" }); return; }
+        await ref.set({ allowEmails: FieldValue.arrayUnion(email), activated: { [u.uid]: email }, col, title: String(item.title || item.name || ""), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+        logger.info("Course access activated", { col, id, uid: u.uid, by: admin.uid });
+        res.status(200).json({ success: true }); return;
+      }
+      res.status(400).json({ error: "إجراء غير معروف" });
+    } catch (e) { logger.error("adminAccess failed", { msg: e.message }); res.status(500).json({ error: "تعذّر الفحص، حاول مرة ثانية" }); }
   }
 );
 
