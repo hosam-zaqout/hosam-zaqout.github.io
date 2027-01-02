@@ -1943,7 +1943,7 @@ ${GEO_FIELDS}${AFTER_PAY()}
     <div class="g4">
       <div class="cg"><label>المدة</label><input class="ci" id="m-duration" placeholder="30 ساعة"></div>
       <div class="cg"><label>عدد الدروس</label><input class="ci" id="m-lessons" placeholder="90 درس"></div>
-      <div class="cg"><label>🎬 سعر المسجّلة ($) *</label><input class="ci" id="m-price" type="number" min="0" placeholder="75"></div>
+      <div class="cg"><label>🎬 سعر المسجّلة ($) *</label><input class="ci" id="m-price" type="number" min="0" placeholder="75"><div id="lvNote" hidden style="font-size:.74rem;color:#f59e0b;margin-top:4px;line-height:1.7">الدورة «لايف فقط»: هاد السعر ما بيظهر للزوار. عدّل 🔴 سعر اللايف تحت.</div></div>
       <div class="cg"><label>السعر القديم ($)</label><input class="ci" id="m-oldPrice" type="number" min="0" placeholder="99"></div>
     </div>
     <div class="pay-card" style="padding:12px">
@@ -1952,7 +1952,7 @@ ${GEO_FIELDS}${AFTER_PAY()}
         <div class="cg"><label>موعد اللايف (يظهر للزوار)</label><input class="ci" id="m-liveInfo" placeholder="تبدأ السبت 15/11 — 3 لقاءات أسبوعياً"></div>
       </div>
       <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer"><input type="checkbox" id="m-liveOpen" style="accent-color:var(--p);width:16px;height:16px"> 🔴 اللايف متاح للشراء الآن</label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer;margin-top:6px"><input type="checkbox" id="m-liveOnly" style="accent-color:var(--p);width:16px;height:16px"> الدورة لايف فقط (بدون نسخة مسجّلة للبيع)</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer;margin-top:6px"><input type="checkbox" id="m-liveOnly" onchange="syncLiveOnly()" style="accent-color:var(--p);width:16px;height:16px"> الدورة لايف فقط (بدون نسخة مسجّلة للبيع)</label>
       <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer;margin-top:6px"><input type="checkbox" id="m-hidden" style="accent-color:var(--p);width:16px;height:16px"> 📄 مسودة — مخفية عن الموقع</label>
       <div style="font-size:.72rem;color:var(--mt);margin-top:4px">لما تشيل الصح، زر اللايف بيختفي فوراً والشراء بينقفل. مشتري اللايف بيوصله محتوى الدورة كمان.</div>
     </div>
@@ -2242,6 +2242,12 @@ function fillForm(item){
   if(item.requirements){_requirements.length=0;_requirements.push(...item.requirements);renderTags(_requirements,'m-requirements','Requirement');}
 }
 
+// دورة لايف فقط: السعر الظاهر للزوار هو سعر اللايف، فنقفل خانة سعر المسجّلة (قيمتها بتضل محفوظة)
+window.syncLiveOnly=()=>{
+  const c=document.getElementById('m-liveOnly'),p=document.getElementById('m-price'),l=document.getElementById('m-livePrice'),n=document.getElementById('lvNote');
+  if(!c||!p||!l||!n)return;
+  p.disabled=c.checked;n.hidden=!c.checked;p.style.opacity=c.checked?'.5':'';l.style.borderColor=c.checked?'#f59e0b':'';
+};
 window.openModal=(type,id=null)=>{
   window._mType=type; window._mId=id;
   _learns.length=0;_topics.length=0;_components.length=0;_requirements.length=0;
@@ -2253,6 +2259,7 @@ window.openModal=(type,id=null)=>{
     const colMap={product:window._prods,course:window._courses,book:window._books,project:window._projects,testimonial:window._tests,section:window._sections};
     const item=colMap[type]?.find(i=>i.id===id);
     if(item){fillForm(item);loadPrivateFileUrl(type,id);}
+    syncLiveOnly();
     const pr=document.getElementById('m-price'),fr=document.getElementById('m-isFree');
     if(pr&&fr&&type==='project')pr.disabled=fr.checked;
   }

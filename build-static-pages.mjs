@@ -75,7 +75,10 @@ const SECTIONS = [
 // ⚠️ حقول ممنوع تطلع بالصفحات أبداً (روابط ملفات مدفوعة وغيرها)
 // fileUrl يبقى فقط للعناصر المجانية — عشان زر "تحميل مجاني" المباشر
 const PRIVATE_FIELDS = ["downloadUrl", "driveUrl", "secret", "email"];
-const isFree = (d) => d.isFree === true || !(Number(d.price) > 0);
+// دورة لايف فقط: سعرها الوحيد هو سعر اللايف، وسعر المسجّلة لا يظهر للزائر
+const isLiveOnly = (d) => d.liveOnly === true && Number(d.livePrice) > 0;
+const priceOf = (d) => Number(isLiveOnly(d) ? d.livePrice : d.price) || 0;
+const isFree = (d) => !isLiveOnly(d) && (d.isFree === true || !(Number(d.price) > 0));
 function stripPrivate(d) {
   for (const p of PRIVATE_FIELDS) delete d[p];
   if (!isFree(d) || !/^https?:\/\//i.test(d.fileUrl || "")) delete d.fileUrl;
@@ -700,7 +703,7 @@ function fitMeta(head, middle, cta, max = 155) {
 function metaDescription(sec, item) {
   const title = cut(clean(item.title).split("|")[0].trim(), 60);
   const free = isFree(item);
-  const price = num(item.price) ?? 0;
+  const price = priceOf(item);
   const L = arr(item.learns).map(clean).filter((x) => x.length < 70);
   const first = firstSent;
   if (sec.type === "Course") {
@@ -727,7 +730,7 @@ function itemPage(sec, item, siblings, all) {
   const url = `/${sec.dir}/${item._slug}/`;
   const canonical = SITE + url;
   const desc = cut(item.shortDesc || item.desc || `${sec.one} ${title} من منصة ${BRAND}`, 155);
-  const price = num(item.price) ?? 0;
+  const price = priceOf(item);
   const liveOnly = sec.col === "courses" && item.liveOnly === true && num(item.livePrice) > 0;
   const free = isFree(item) && !liveOnly;
   const oldPrice = num(item.oldPrice);
@@ -987,7 +990,7 @@ ${list.length ? `<div class="cards">${list.map((it) => card(sec, it)).join("")}<
 const SEC_IC = { courses: "module", projects: "bench", products: "package", books: "book" };
 function card(sec, it, showType = false) {
   const img = it._thumb || it.imageUrl || it.coverUrl || it.image;
-  const price = num(it.price) ?? 0;
+  const price = priceOf(it);
   const h = it._w && it._h ? Math.round((480 * it._h) / it._w) : 225;
   const live = num(it.livePrice) > 0, liveOnly = it.liveOnly === true && live;
   const paid = (price > 0 && !isFree(it)) || liveOnly;
@@ -1297,7 +1300,7 @@ function ssrReplace(html, key, content) {
 function ssrItems(sec, items) {
   if (!items.length) return `<div class="loading-ph">لا توجد عناصر حالياً — قريباً!</div>`;
   return `<div class="ssr-list">${items.slice(0, 6).map((it) => {
-    const price = num(it.price) ?? 0;
+    const price = priceOf(it);
     return `<a href="/${sec.dir}/${it._slug}/">${esc(cut(it.title, 70))}<b>${sec.type === "Article" ? "مقال" : price > 0 && !isFree(it) ? "$" + price : "مجاني"}</b></a>`;
   }).join("")}${items.length > 6 ? `<a class="ssr-all" href="/${sec.dir}/">عرض الكل (${items.length})</a>` : ""}</div>`;
 }
@@ -1450,7 +1453,7 @@ ${TEAM.map((m) => `- ${m.name} (${SITE}/team/${m.slug}/) — ${m.role.replace(/\
     if (!items.length) continue;
     t += `\n## ${sec.label}\n`;
     for (const it of items) {
-      const price = num(it.price) ?? 0;
+      const price = priceOf(it);
       const tp = itemTopics(it).map((x) => x.ar);
       t += `- [${clean(it.title)}](${SITE}/${sec.dir}/${it._slug}/): ${cut(it.shortDesc || it.desc || "", 140)} (${price > 0 && !isFree(it) ? "$" + price : "مجاني"}${tp.length ? " — " + tp.join("، ") : ""})\n`;
     }
