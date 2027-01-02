@@ -75,7 +75,7 @@
 - [العصا الذكية للمكفوفين (Smart Blind Stick)](https://www.3engs.com/projects/blind-stick-project/): العصا الذكية للمكفوفين (Smart Blind Stick) ($5 — أردوينو Arduino، الأنظمة المدمجة، الروبوتات، الإلكترونيات، الطاقة المتجددة)
 
 ## المنتجات الرقمية
-- [باكيج اردوينو + دورة تعلم انجليزية](https://www.3engs.com/products/package-arduino/): دورة لغة انجليزية + باكيج اردوينو ($179)
+- [باكيج اردوينو](https://www.3engs.com/products/package-arduino/): دورة لغة انجليزية + باكيج اردوينو ($79)
 - [CH340 DRIVER](https://www.3engs.com/products/ch340-driver/): بصراحة إذا اشتغلت على الأردوينو قبل، أكيد مرّت عليك مشكلة إنو الكمبيوتر ما يتعرّف على اللوحة 😅 هون بيجي دور CH340 DRIVER. هذا الدرايفر… (مجاني — تعريفات وأدوات، أردوينو Arduino)
 - [CP210 Driver](https://www.3engs.com/products/cp210-driver/): ### CP210 Driver – تعريف محول USB إلى Serial برنامج **CP210 Driver** هو التعريف اللازم لتشغيل شرائح **Silicon Labs CP210x USB to UART… (مجاني — تعريفات وأدوات، ESP32، ESP8266 / NodeMCU)
 - [باكيج اردوينو + دورة تعلم انجليزية](https://www.3engs.com/products/package-arduino-kyxo/): دورة لغة انجليزية + باكيج اردوينو ($179)
